@@ -1101,40 +1101,14 @@
 
         <div id="attendingFields">
           <div class="field">
-            <label>是否攜伴</label>
-            <div class="choices">
-              <button type="button" class="choice active" data-group="companion" data-value="no">單獨出席</button>
-              <button type="button" class="choice" data-group="companion" data-value="yes">我要攜伴</button>
-            </div>
-          </div>
-
-          <div class="field" id="companionCountField" style="display:none">
-            <label for="companionCount">攜伴人數</label>
-            <select class="input" id="companionCount">
+            <label for="totalGuests">總出席人數（含本人）</label>
+            <select class="input" id="totalGuests">
               <option value="1">1 位</option>
               <option value="2">2 位</option>
               <option value="3">3 位</option>
               <option value="4">4 位</option>
               <option value="5">5 位</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="childSeats">兒童椅需求</label>
-            <select class="input" id="childSeats">
-              <option value="0">不需要</option>
-              <option value="1">需要 1 張</option>
-              <option value="2">需要 2 張</option>
-              <option value="3">需要 3 張</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="parking">停車位需求</label>
-            <select class="input" id="parking">
-              <option value="0">不需要</option>
-              <option value="1">需要 1 個</option>
-              <option value="2">需要 2 個</option>
+              <option value="6">6 位</option>
             </select>
           </div>
         </div>
@@ -1167,8 +1141,8 @@
 
   <script>
     const WEDDING_DATE = new Date('2027-03-21T12:30:00+08:00');
-    const RSVP_API = 'https://script.google.com/macros/s/AKfycbyn4gRL1N8nNnmPjxVSBpdA6WS2YDqQ6PexYGk2Y9ifRSRpmjI6bqbb1y9frUaZ_k14Iw/exec';
-    const state = { attending: 'yes', companion: 'no' };
+    const RSVP_API = 'https://script.google.com/macros/s/AKfycbwsFrN3Va0RhjIeQ5wQQf4233J4mSmbQUZrwFYTfbYQGF88VUk-f_WrTn1IX3ehWviSYw/exec';
+    const state = { attending: 'yes' };
     const $ = id => document.getElementById(id);
     const bgm = $('bgm');
     const musicBtn = $('musicBtn');
@@ -1340,9 +1314,6 @@
         if (group === 'attending') {
           $('attendingFields').style.display = state.attending === 'yes' ? 'block' : 'none';
         }
-        if (group === 'companion') {
-          $('companionCountField').style.display = state.companion === 'yes' ? 'block' : 'none';
-        }
       });
     });
 
@@ -1394,13 +1365,7 @@
       const payload = {
         name,
         attending: state.attending,
-        companion: state.attending === 'yes' ? state.companion : 'no',
-        companionCount:
-          state.attending === 'yes' && state.companion === 'yes'
-            ? $('companionCount').value
-            : '0',
-        childSeats: state.attending === 'yes' ? $('childSeats').value : '0',
-        parking: state.attending === 'yes' ? $('parking').value : '0',
+        totalGuests: state.attending === 'yes' ? Number($('totalGuests').value) : 0,
         message: $('message').value.trim(),
         website: $('website').value
       };
