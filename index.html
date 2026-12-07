@@ -1,1439 +1,887 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#f6edf9" />
-  <title>Cyrus & Sherlyn｜Wedding Invitation</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#541018">
+<title>Cyrus & Sherlyn 婚禮邀請 暨 雙寶周歲宴</title>
+<meta name="description" content="誠摯邀請您 2027.03.21 與我們一起相聚。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=LXGW+WenKai+TC&family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#5f131c; --red-deep:#430c13; --red-ink:#541018;
+  --gold:#c2a36b; --gold-light:#e9dcc0; --gold-ink:#8a6226;
+  --paper:#fdf8f0; --paper-2:#f7ecdc; --ink:#3d2723; --muted:#775c50;
+  --serif:"Noto Serif TC","Microsoft JhengHei",serif;
+  --latin:"Cormorant Garamond","Noto Serif TC",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#330910;color:var(--ink);font-family:var(--serif);line-height:1.9}
+body.locked{overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+img{display:block;max-width:100%}
+h1,h2,h3,p,dl,dd{margin:0}
+.phone{position:relative;max-width:430px;margin:auto;background:var(--paper);overflow:hidden;box-shadow:0 0 70px rgba(0,0,0,.45)}
 
-    :root{
-      --bg:#fffaf7;
-      --blush:#f7e2e7;
-      --blush-deep:#efd1d9;
-      --lavender:#ece5f8;
-      --lavender-deep:#d9cbe9;
-      --pearl:#fffdf9;
-      --mist:#faf5ef;
-      --frame:#dbcab7;
-      --frame-strong:#c9ad85;
-      --ink:#6a5263;
-      --muted:#9d8391;
-      --gold:#d8bd8d;
-      --gold-deep:#b8925f;
-      --panel:rgba(255,252,248,.74);
-      --panel-2:rgba(255,249,243,.82);
-      --shadow:0 26px 80px rgba(184,154,120,.18);
-      --radius:30px;
-    }
+/* 開場：朱紅雙門 */
+.intro{position:fixed;inset:0;z-index:50;overflow:hidden;perspective:1400px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;--o:0;transition:opacity .45s}
+.intro.leaving{opacity:0;pointer-events:none}
+.introLight{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff6dc,#f3cf87 45%,#a8371f);opacity:calc(1 - var(--o)*var(--o))}
+.door{position:absolute;top:0;bottom:0;width:50.1%;overflow:hidden;backface-visibility:hidden;
+  background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 18% 82%,rgba(0,0,0,.22)),repeating-linear-gradient(90deg,transparent 0 62px,rgba(0,0,0,.12) 62px 63px),linear-gradient(180deg,#651520,#541018 55%,#430c13)}
+.intro.open .door{transition:transform 2.6s cubic-bezier(.4,0,.2,1)}
+.door.l{left:0;transform-origin:0 50%;transform:rotateY(calc(var(--o)*-100deg));border-right:1px solid #4a060a}
+.door.r{right:0;transform-origin:100% 50%;transform:rotateY(calc(var(--o)*100deg));border-left:1px solid #4a060a}
+.studs{position:absolute;inset:5% 12%;opacity:.85;background:radial-gradient(circle at 50% 50%,#fff0c4 0 2px,#d4a95a 5px,#83581d 8px,transparent 9px) 50% 0/33.33% 12.5%}
+.studs::after{content:"";position:absolute;inset:34% -30%;background:linear-gradient(180deg,#941920,#7f1218)}
+.ring{position:absolute;top:calc(50% + 100px);width:48px;height:48px;border-radius:50%;background:radial-gradient(circle,#fff0c4 0 4px,#b98a3c 14px,#7a521c 24px)}
+.ring::after{content:"";position:absolute;left:4px;top:22px;width:40px;height:40px;border:5px solid #dcb469;border-radius:50%;box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.l .ring{right:22px}.r .ring{left:22px}
+.seal{position:absolute;top:50%;width:132px;height:132px;transform:translateY(-50%);display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;background:#541018;box-shadow:inset 0 0 0 6px #541018,inset 0 0 0 7px var(--gold),0 6px 24px rgba(0,0,0,.4);color:var(--gold-light);font-size:86px;font-weight:900;line-height:1}
+.l .seal{right:-66px}.r .seal{left:-66px}
+.tag{position:absolute;top:14%;left:50%;transform:translateX(-50%);writing-mode:vertical-rl;padding:14px 8px;max-height:30%;border:1px solid var(--gold);background:#430c13;color:var(--gold-light);letter-spacing:.15em;line-height:1.5;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.introText{position:absolute;left:0;right:0;bottom:max(40px,7vh);text-align:center;color:var(--gold-light);transition:opacity .25s;opacity:calc(1 - var(--o)*3)}
+.introText b{display:block;font-size:22px;letter-spacing:.35em;margin-right:-.35em;text-shadow:0 2px 6px #400}
+.introOpen{border:1px solid var(--gold);border-radius:99px;background:rgba(74,6,10,.8);color:var(--gold-light);padding:8px 20px;margin-top:10px;font-size:14px;letter-spacing:.08em}
+/* 門上的螢火蟲：由下往上飄、閃爍，開門時淡出 */
+.flies{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;opacity:calc(1 - var(--o)*2.5)}
+.flies i{position:absolute;bottom:-12px;left:var(--x);opacity:0;animation:flyUp var(--d) linear var(--w) infinite}
+.flies b{display:block;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fffbe6 0 22%,#ffe08a 45%,rgba(255,205,100,0) 72%);box-shadow:0 0 calc(var(--s)*2) calc(var(--s)*.6) rgba(255,214,120,.6);animation:flySway var(--sw) ease-in-out infinite alternate,flyBlink var(--bl) ease-in-out infinite alternate}
+@keyframes flyUp{0%{transform:translateY(0);opacity:0}12%{opacity:1}80%{opacity:.9}100%{transform:translateY(calc(-100vh - 40px));opacity:0}}
+@keyframes flySway{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+@keyframes flyBlink{from{opacity:.45}to{opacity:1}}
+/* 點擊時囍字閃金光 */
+.intro.flash .seal{animation:sealFlash .8s ease-out forwards}
+@keyframes sealFlash{
+  0%{color:var(--gold-light);text-shadow:none}
+  30%{color:#fffbe8;border-color:#fff3c8;text-shadow:0 0 10px #fff4c4,0 0 26px #f6d277,0 0 48px #e7b24c;box-shadow:inset 0 0 0 6px #541018,inset 0 0 0 7px #fff0c0,0 0 34px 12px rgba(255,214,120,.85)}
+  100%{color:#fff1c8;border-color:#f3d590;text-shadow:0 0 8px #f6d277,0 0 22px #e7b24c;box-shadow:inset 0 0 0 6px #541018,inset 0 0 0 7px #f3d590,0 0 26px 8px rgba(255,214,120,.6)}}
+.sealBurst{position:absolute;z-index:4;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,rgba(255,240,190,0) 0 36%,rgba(255,240,190,.75) 44%,rgba(246,210,119,.4) 54%,rgba(231,178,76,0) 70%)}
+.intro.flash .sealBurst{animation:burst .85s ease-out forwards}
+@keyframes burst{0%{transform:scale(.6);opacity:0}25%{opacity:1}100%{transform:scale(3.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.flies{display:none}}
+.introSkip{position:absolute;z-index:5;right:16px;top:max(16px,env(safe-area-inset-top));border:0;border-radius:99px;min-height:44px;padding:0 18px;background:rgba(50,4,8,.6);color:var(--gold-light);font-size:14px}
 
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      background:
-        radial-gradient(circle at top, rgba(255,255,255,.96), transparent 24%),
-        radial-gradient(circle at 18% 16%, rgba(247,226,231,.92), transparent 34%),
-        radial-gradient(circle at 82% 14%, rgba(236,229,248,.86), transparent 30%),
-        linear-gradient(180deg, #fffdfa 0%, #fbf5f0 52%, #fffefb 100%);
-      color:var(--ink);
-      font-family:"Noto Serif TC","Cormorant Garamond",Georgia,"Microsoft JhengHei",serif;
-    }
-    button,input,select,textarea{font:inherit}
-    button{cursor:pointer}
-    img{max-width:100%;display:block}
+.music{position:fixed;z-index:40;right:max(16px,calc(50% - 199px));bottom:64px;width:46px;height:46px;border:1px solid var(--gold);border-radius:50%;background:rgba(109,13,19,.92);color:var(--gold-light);font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 
-    .phone{
-      position:relative;
-      width:100%;
-      max-width:430px;
-      min-height:100vh;
-      margin:auto;
-      overflow:hidden;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(255,255,255,.92), transparent 22%),
-        radial-gradient(circle at 18% 12%, rgba(247,226,231,.9), transparent 30%),
-        radial-gradient(circle at 80% 20%, rgba(236,229,248,.78), transparent 32%),
-        linear-gradient(180deg, #fffdfb 0%, #fcf5ee 32%, #f9f3fa 68%, #fffefb 100%);
-      box-shadow:0 26px 100px rgba(190,161,126,.2);
-      border-inline:1px solid rgba(201,173,133,.18);
-    }
-    .phone::before,
-    .phone::after{
-      display:none;
-    }
+/* 封面：封套設計 */
+.phone{background:#541018}
+/* 金絲線 */
+:root{
+  --thread:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='430' height='900' fill='none' stroke='%23d9b46e' stroke-linecap='round'%3E%3Cstyle%3E.w{animation:w 9s ease-in-out infinite alternate}.v{animation:w 12s ease-in-out infinite alternate-reverse}@keyframes w{from{transform:translateY(-6px)}to{transform:translateY(6px)}}.g{stroke:%23ffe6a8;stroke-width:1.5;stroke-dasharray:70 1100;animation:f 8s linear infinite}.d1{animation-delay:-2s}.d2{animation-delay:-4.5s}.d3{animation-delay:-6.5s}@keyframes f{from{stroke-dashoffset:1170}to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){*{animation:none!important}.g{display:none}}%3C/style%3E%3Cg class='w'%3E%3Cg stroke-width='.9' opacity='.6'%3E%3Cpath d='M-20 130C90 60 190 230 300 150S420 70 450 130'/%3E%3Cpath d='M-20 520C80 610 220 420 330 515S430 610 450 570'/%3E%3C/g%3E%3Cg stroke-width='.7' opacity='.5'%3E%3Cpath d='M300 150c18-14 40-8 38 10s-26 18-30 4'/%3E%3Cpath d='M330 515c-16 14-12 38 6 38s20-24 6-30'/%3E%3C/g%3E%3Cpath class='g' d='M-20 130C90 60 190 230 300 150S420 70 450 130'/%3E%3Cpath class='g d2' d='M-20 520C80 610 220 420 330 515S430 610 450 570'/%3E%3C/g%3E%3Cg class='v'%3E%3Cg stroke-width='.6' opacity='.4'%3E%3Cpath d='M-20 148C95 85 185 250 300 172S418 98 450 152'/%3E%3Cpath d='M-20 540C85 630 215 445 330 538S428 632 450 592'/%3E%3Cpath d='M40 330C130 290 170 370 240 340S330 290 400 320'/%3E%3Cpath d='M-20 780C100 720 200 840 300 770S420 740 450 760'/%3E%3C/g%3E%3Cpath d='M240 340c10-12 28-8 26 6s-18 12-20 2' stroke-width='.7' opacity='.5'/%3E%3Cpath class='g d1' d='M40 330C130 290 170 370 240 340S330 290 400 320' opacity='.8'/%3E%3Cpath class='g d3' d='M-20 780C100 720 200 840 300 770S420 740 450 760'/%3E%3C/g%3E%3C/svg%3E");
+}
+.phone{background:var(--thread) 50% 0/430px 900px repeat-y,#541018}
+.paper::after,.sec.note::after,.album::after,.rsvp::after{content:"";position:absolute;z-index:-1;inset:40px 26px;background:var(--thread) 50% 0/430px 900px repeat-y;pointer-events:none}
+.paper::after{inset:30px 14px 0;opacity:.45}
+.sec.note::after{opacity:.4}
+.album::after,.rsvp::after{opacity:.55}
+.cvThreads{position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none}
+.cvThreads path{fill:none;stroke:#e2c07a;stroke-linecap:round}
+.cvThreads .base{stroke-width:.9;opacity:.55}
+.cvThreads .thin{stroke-width:.6;opacity:.35}
+.cvThreads .glint{stroke:#fff1c8;stroke-width:1.6;stroke-dasharray:40 900;animation:glint 6s linear infinite;filter:drop-shadow(0 0 3px #ffd98a)}
+.cvThreads .glint.b{animation-delay:-3s}
+@keyframes glint{from{stroke-dashoffset:940}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.cvThreads .glint{animation:none;opacity:0}}
+.emb{display:block;width:44px;height:42px;margin:auto;fill:#541018}
+/* 封面：滿版照片 + 金框 + 金囍 */
+.cover{position:relative;aspect-ratio:9/16;min-height:620px;overflow:hidden;background:#430c13;color:#fdf1dc;text-align:center}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,4,8,.45),transparent 20% 46%,rgba(67,12,19,.55) 62%,rgba(52,7,13,.9) 82%,#3d0a11)}
+.cvPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.cvFrame{position:absolute;z-index:2;inset:14px;border:1px solid rgba(214,177,108,.85);pointer-events:none}
+.cvFrame::before{content:"";position:absolute;inset:5px;border:1px solid rgba(214,177,108,.45)}
+.cvCorner{position:absolute;width:46px;height:46px;color:#d9b46e;background:#4a0d15;padding:4px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.cvCorner.tl{left:-6px;top:-6px}.cvCorner.tr{right:-6px;top:-6px;transform:scaleX(-1)}
+.cvCorner.bl{left:-6px;bottom:-6px;transform:scaleY(-1)}.cvCorner.br{right:-6px;bottom:-6px;transform:scale(-1)}
+.cvTag{position:absolute;z-index:3;top:86px;writing-mode:vertical-rl;padding:10px 5px;border:1px solid rgba(214,177,108,.85);background:rgba(74,13,21,.82);color:#f4dfb0;font-size:17px;font-weight:500;letter-spacing:.22em;line-height:1.3;box-shadow:inset 0 0 0 3px rgba(74,13,21,.82),inset 0 0 0 4px rgba(214,177,108,.4)}
+.cvTag.l{left:30px}.cvTag.r{right:30px}
+.cvXi{position:absolute;z-index:3;left:50%;top:3.6%;width:22%;max-width:96px;height:auto;transform:translateX(-50%);filter:drop-shadow(0 2px 2px rgba(50,0,0,.7)) drop-shadow(0 0 14px rgba(255,214,140,.45))}
+.cvText{position:absolute;z-index:3;left:14px;right:14px;bottom:14px;padding:0 18px 26px}
+.cvText .greet{color:var(--gold-light);font-size:15px;letter-spacing:.08em}
+.cvNames{display:flex;justify-content:center;align-items:center;gap:.5em;font-family:var(--serif);font-size:clamp(46px,14vw,60px);font-weight:900;line-height:1.15;letter-spacing:.06em;color:#fbf1de;text-shadow:0 3px 14px rgba(30,0,4,.55)}
+.cvNames span{margin-right:-.06em}
+.cvNames i{font:400 .55em/1 "Great Vibes",var(--latin);letter-spacing:0;color:#d9b46e;text-shadow:none}
+.cvEn{margin-top:6px;font-family:var(--latin);font-size:15px;font-weight:500;letter-spacing:.32em;text-indent:.32em;color:#d9b46e}
+.cvSub{margin-top:8px;font-size:15px;letter-spacing:.12em;color:#f4e6cc;text-shadow:0 1px 6px rgba(30,0,4,.6)}
+.cvDate{margin-top:10px;font-size:18px;letter-spacing:.2em;color:#fbf1de;font-variant-numeric:lining-nums;text-shadow:0 1px 6px rgba(30,0,4,.6)}
+.cvDate i{font-style:normal;margin:0 .6em;color:#d9b46e}
+.cvCd{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 8px 0;padding:4px 0}
+.cvCd p{font-size:14px;color:#fbf1de;line-height:1.6;letter-spacing:.1em}
+.cvCd p+p{border-left:1px solid rgba(214,177,108,.45)}
+.cvCd b{display:block;font-family:var(--latin);font-size:38px;font-weight:500;line-height:1.15;letter-spacing:0;color:#d9b46e;font-variant-numeric:lining-nums tabular-nums}
+@media (max-width:370px){.cvTag{font-size:15px;top:76px}.cvEn{font-size:13px;letter-spacing:.24em}.cvDate{font-size:16px;letter-spacing:.14em}.cvCd b{font-size:32px}}
+.pocket{position:relative;display:block;width:100%;pointer-events:none;overflow:visible;z-index:2}
+.pk{fill:#541018;filter:drop-shadow(0 -5px 8px rgba(50,10,0,.4))}
+.greet{margin-bottom:4px;font-weight:500}
+/* 封套卡片 */
+.env{position:relative;padding:24px 0 0;overflow:hidden;text-align:center;color:#541018}
+.paper{position:relative;width:82%;margin:auto;padding:46px 14px 0;isolation:isolate}
+.paper::before{content:"";position:absolute;z-index:-1;inset:0 0 -235px;border:72px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpath d='M1 190V40A39 39 0 0 0 40 1H140A39 39 0 0 0 179 40V190Z' fill='%23f9f5ed' stroke='%23c2a36b' stroke-width='1.4'/%3E%3Cpath d='M9 190V46A46 46 0 0 0 46 9H134A46 46 0 0 0 171 46V190Z' fill='none' stroke='%23c2a36b' stroke-width='.7'/%3E%3C/svg%3E") 72 fill / 72px stretch}
+.paper h2{font-size:22px;letter-spacing:.06em}
+.paper .emb{margin-top:26px}
+.env .pocket{margin-top:-29%}
+.parents{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:20px}
+.parents small{display:block;margin-bottom:4px;font-size:12px;color:#8a6f45;letter-spacing:.2em;text-indent:.2em}
+.parents b{display:block;font-size:17px;line-height:1.7;letter-spacing:.15em;text-indent:.15em}
+.parents .and{font-size:14px;color:#8a6f45}
+.respect{margin-top:12px;font-size:13px;color:#8a6f45;letter-spacing:.6em;text-indent:.6em}
+.names{display:flex;justify-content:center;align-items:center;gap:.35em;margin-top:18px;font-family:"LXGW WenKai TC","DFKai-SB","BiauKai",var(--serif);font-size:34px;line-height:1.4;letter-spacing:.1em}
+.names i{font:26px/1 "Great Vibes",var(--latin);color:#b08a4a;letter-spacing:0}
+.event{margin-top:6px;font-size:16px;letter-spacing:.3em;text-indent:.3em;color:#541018}
+.rule{display:block;width:130px;height:9px;margin:26px auto 0;background:linear-gradient(#c79a4d,#c79a4d) 0 50%/52px 1px no-repeat,linear-gradient(#c79a4d,#c79a4d) 100% 50%/52px 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 9'%3E%3Cpath d='M9 0L13.5 4.5L9 9L4.5 4.5Z' fill='%23c79a4d'/%3E%3C/svg%3E") center/18px 9px no-repeat}
+.invite{margin-top:20px;font-size:15px;line-height:2}
+.place{margin-top:20px;font-size:19px;letter-spacing:.1em;line-height:1.6}
+.place small{display:block;margin-bottom:2px;font-size:13px;color:#8a6f45;letter-spacing:.2em}
+.bigDate{display:flex;justify-content:center;align-items:center;margin-top:14px;font-family:var(--latin);text-align:left}
+.bigDate b{padding-right:12px;border-right:1px solid #541018;font-size:58px;font-weight:500;line-height:1;font-variant-numeric:lining-nums}
+.bigDate span{padding-left:12px;font-size:20px;line-height:1.2;font-variant-numeric:lining-nums}
+.lunar{margin-top:8px;font-size:13px}
+.times{display:flex;justify-content:center;gap:34px;margin-top:20px;font-size:22px;font-weight:700;line-height:1.4}
+.times small{display:block;font-size:13px;font-weight:400}
+.links{margin-top:22px;font-size:15px}
+.links a,.links button{display:inline-block;padding:8px 9px;border:0;background:none;color:#541018;text-decoration:underline;text-underline-offset:4px}
+.join{display:inline-block;margin-top:8px;padding:9px 24px;border-radius:6px;background:#541018;color:#fff3d8;text-decoration:none;font-weight:700}
+/* 其他段落：缺角卡片 */
+.sec.note{padding:76px 46px 72px;isolation:isolate}
+.sec.note::before{content:"";position:absolute;z-index:-1;inset:20px 18px;border:72px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpath d='M1 40A39 39 0 0 0 40 1H140A39 39 0 0 0 179 40V140A39 39 0 0 0 140 179H40A39 39 0 0 0 1 140Z' fill='%23f9f5ed' stroke='%23c2a36b' stroke-width='1.4'/%3E%3Cpath d='M9 46A46 46 0 0 0 46 9H134A46 46 0 0 0 171 46V134A46 46 0 0 0 134 171H46A46 46 0 0 0 9 134Z' fill='none' stroke='%23c2a36b' stroke-width='.7'/%3E%3C/svg%3E") 72 fill / 72px stretch}
+.album,.rsvp{background:#541018!important}
+.album+.album{border:0}
 
-    .grain,
-    .petals{
-      position:absolute;
-      inset:0;
-      pointer-events:none;
-    }
-    .grain{
-      opacity:.08;
-      background-image:
-        linear-gradient(rgba(201,173,133,.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(201,173,133,.04) 1px, transparent 1px);
-      background-size:4px 4px,4px 4px;
-      mix-blend-mode:soft-light;
-    }
-    .petals::before,
-    .petals::after{
-      content:"";
-      position:absolute;
-      width:320px;
-      height:320px;
-      border-radius:50%;
-      filter:blur(18px);
-      opacity:.45;
-    }
-    .petals::before{
-      left:-150px;
-      top:90px;
-      background:radial-gradient(circle, rgba(251,233,226,.95), transparent 68%);
-    }
-    .petals::after{
-      right:-150px;
-      top:470px;
-      background:radial-gradient(circle, rgba(235,226,247,.95), transparent 70%);
-    }
-    .petalRain{
-      position:absolute;
-      inset:0;
-      z-index:2;
-      pointer-events:none;
-      overflow:hidden;
-      opacity:.95;
-    }
-    .petal{
-      position:absolute;
-      top:-12%;
-      width:7px;
-      height:10px;
-      border-radius:0 100% 0 100%;
-      background:linear-gradient(135deg, rgba(255,244,248,.96), rgba(242,180,194,.97) 50%, rgba(219,152,168,.96));
-      box-shadow:0 0 12px rgba(235,170,184,.2);
-      opacity:0;
-      transform:translate3d(0,0,0) rotate(var(--angle)) scale(var(--scale, 1));
-      animation:petalFall var(--dur) linear forwards;
-    }
-    .petal:nth-child(odd){
-      background:linear-gradient(135deg, rgba(255,248,233,.96), rgba(239,198,145,.96) 52%, rgba(201,155,97,.96));
-    }
-    @keyframes petalFall{
-      0% {
-        opacity:0;
-        transform:translate3d(0,-8%,0) rotate(var(--angle)) scale(var(--scale, 1));
-      }
-      12% { opacity:.9; }
-      28% {
-        transform:translate3d(var(--drift-a), 28svh, 0) rotate(75deg) scale(var(--scale, 1));
-      }
-      56% {
-        transform:translate3d(var(--drift-b), 58svh, 0) rotate(155deg) scale(var(--scale, 1));
-      }
-      82% {
-        opacity:.82;
-        transform:translate3d(var(--drift-c), 88svh, 0) rotate(225deg) scale(var(--scale, 1));
-      }
-      100% {
-        opacity:0;
-        transform:translate3d(var(--drift), 110svh, 0) rotate(290deg) scale(calc(var(--scale,1) * 1.06));
-      }
-    }
 
-    .opening{
-      position:fixed;
-      inset:0;
-      z-index:50;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:24px;
-      background:
-        radial-gradient(circle at center, rgba(255,255,255,.72), transparent 36%),
-        linear-gradient(180deg, rgba(255,250,245,.95), rgba(244,236,229,.97));
-      transition:.8s ease;
-      backdrop-filter:blur(10px);
-    }
-    .opening.hide{
-      opacity:0;
-      pointer-events:none;
-      transform:scale(1.03);
-    }
-    .invitation{
-      position:relative;
-      width:min(370px,100%);
-      padding:54px 28px;
-      border:1px solid rgba(216,189,141,.34);
-      border-radius:38px;
-      background:
-        radial-gradient(circle at top, rgba(255,255,255,.95), transparent 34%),
-        linear-gradient(180deg, rgba(255,253,249,.97), rgba(249,241,234,.96));
-      color:var(--ink);
-      text-align:center;
-      box-shadow:0 28px 75px rgba(185,153,118,.22), inset 0 0 0 1px rgba(255,255,255,.82);
-    }
-    .invitation::before,
-    .invitation::after{
-      content:"";
-      position:absolute;
-      inset:14px;
-      border:1px solid rgba(216,189,141,.2);
-      border-radius:30px;
-      pointer-events:none;
-    }
-    .invitation::after{
-      inset:22px;
-      border-style:dashed;
-      border-color:rgba(201,173,133,.36);
-    }
+.sec{position:relative;padding:72px 26px;text-align:center}
+.sec.alt{background:var(--paper-2)}
+.mark{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:6px;background:var(--red);color:var(--gold-light);font-size:25px;font-weight:700;box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 4px var(--gold)}
+.sec h2{margin-top:14px;font-size:28px;font-weight:700;letter-spacing:.12em;line-height:1.5;color:var(--red-ink)}
+.sec h2::after{content:"";display:block;width:90px;height:7px;margin:12px auto 0;border-block:1px solid var(--gold)}
+.lead{margin:16px auto 0;font-size:15px;color:var(--muted)}
+.letter{margin-top:28px;padding:34px 22px;border:1px solid var(--gold);outline:1px solid rgba(217,179,108,.5);outline-offset:-7px;background:#fffdf8;font-size:16px;line-height:2.2}
+.nav{display:flex;justify-content:center;align-items:center;gap:20px;color:var(--muted);font-size:15px}
+.nav button{width:46px;height:46px;border:1px solid var(--gold);border-radius:50%;background:#fffdf8;color:var(--red);font-size:22px;line-height:1}
+.cal{margin:24px auto 0;max-width:280px;border:1px solid #dcc3ac;border-radius:6px}
+.cal>b{display:block;padding:8px;font-size:21px;letter-spacing:.06em;border-bottom:1px solid #dcc3ac}
+.days{display:grid;grid-template-columns:repeat(7,1fr);padding-bottom:8px;font-size:14px;line-height:34px;color:#6d4a44}
+.days .wk{border-bottom:1px solid #541018;margin-bottom:4px}
+.days .on{position:relative;isolation:isolate;color:#fff;font-weight:700;font-size:13px}
+.days .on::before{content:"";position:absolute;z-index:-1;left:50%;top:1px;width:34px;height:34px;margin-left:-17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23541018' d='M12 22C5 16 1 12 1 8a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 4-4 8-11 14z'/%3E%3C/svg%3E")}
+.info{margin-top:24px;text-align:left}
+.info div{display:flex;gap:18px;padding:14px 4px;border-bottom:1px solid rgba(217,179,108,.6)}
+.info dt{flex:none;color:var(--red);font-weight:700}
+.btns{display:grid;gap:12px;margin-top:26px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:8px 18px;border:1px solid var(--red);border-radius:4px;background:var(--red);color:#fff3d8;text-decoration:none;font-size:16px;letter-spacing:.08em}
+.btn.ghost{background:transparent;color:var(--red-ink)}
+.map{display:block;width:100%;height:260px;margin-top:26px;border:6px solid var(--red)}
+.swatches{display:flex;justify-content:center;gap:26px;margin-top:22px;font-size:14px}
+.swatches i{display:block;width:52px;height:52px;margin:0 auto 6px;border-radius:50%;border:1px solid var(--gold)}
+.scratch{position:relative;margin-top:28px;min-height:190px;display:grid;place-items:center;padding:28px;border:1px solid var(--gold);background:#fffdf8;font-size:17px;overflow:hidden}
+.scratch .invite{margin:0;font-size:16px;line-height:2.1}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer;transition:opacity .6s}
+.scratch canvas.done{opacity:0;pointer-events:none}
+.textBtn{min-height:44px;margin-top:8px;border:0;background:none;text-decoration:underline;color:var(--muted);font-size:14px}
 
-    .eyebrow{
-      font-size:10px;
-      letter-spacing:.42em;
-      color:var(--gold-deep);
-      opacity:.9;
-    }
-    .crest{
-      width:92px;
-      height:92px;
-      margin:26px auto 18px;
-      border-radius:50%;
-      display:grid;
-      place-items:center;
-      color:#fff;
-      border:1px solid rgba(216,189,141,.34);
-      background:radial-gradient(circle at 30% 30%, #fffefc, #f7e7d3 48%, #d8bd8d 100%);
-      box-shadow:inset 0 1px 12px rgba(255,255,255,.7), 0 16px 34px rgba(190,161,126,.22);
-      font-size:30px;
-    }
-    .opening .names,
-    .footer .names{
-      font-family:"Cormorant Garamond","Noto Serif TC",serif;
-      font-size:38px;
-      font-weight:500;
-      letter-spacing:.08em;
-      color:#6f5660;
-    }
-    .accent{
-      color:#fef9f4;
-      text-shadow:
-        0 1px 0 rgba(255,255,255,.72),
-        0 2px 0 rgba(214,176,122,.52),
-        0 6px 16px rgba(112,83,57,.38),
-        0 12px 30px rgba(70,42,20,.34),
-        0 0 18px rgba(216,189,141,.28);
-    }
-    .rule{
-      position:relative;
-      width:126px;
-      height:1px;
-      margin:24px auto;
-      background:linear-gradient(90deg, transparent, rgba(216,189,141,.9), transparent);
-    }
-    .rule::before{
-      content:"✦";
-      position:absolute;
-      left:50%;
-      top:-11px;
-      transform:translateX(-50%);
-      color:var(--gold);
-      font-size:12px;
-    }
-    .date{
-      font-size:12px;
-      letter-spacing:.3em;
-      color:#9c7a52;
-    }
-    .hint{
-      margin-top:24px;
-      font-size:11px;
-      color:#a18462;
-      line-height:1.9;
-    }
+/* 立體相簿 */
+.album{padding-inline:0;background:#541018;color:#fbe9c8;overflow:hidden}
+.album+.album{border-top:1px solid rgba(217,179,108,.5)}
+.album h2,.album .lead{color:var(--gold-light)}
+.album>*{position:relative}
+.album .flora{position:absolute;width:330px;height:330px;opacity:.4;pointer-events:none}
+.flora.f1{right:-90px;top:20px}.flora.f2{left:-110px;bottom:10px;transform:rotate(180deg)}
+.ring3d{--w:min(56vw,236px);height:calc(var(--w)*1.5 + 50px);margin-top:26px;perspective:1000px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden}
+.ring3d.drag{cursor:grabbing}
+.ring3d:focus-visible{outline-offset:-4px}
+.ring3d img{position:absolute;left:50%;top:25px;width:var(--w);height:calc(var(--w)*1.5);margin-left:calc(var(--w)/-2);object-fit:cover;border-radius:12px;background:#a63a30;box-shadow:0 10px 26px rgba(40,0,0,.4);will-change:transform;-webkit-user-drag:none;-webkit-touch-callout:none}
+.ring3d button{position:absolute;z-index:200;top:50%;width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:rgba(35,6,5,.78);color:#fff;font-size:22px;line-height:1}
+.aPrev{left:10px}.aNext{right:10px}
+.aBar{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px;font-size:15px;color:var(--gold-light)}
+.aBar{display:none}   /* 不顯示張數與暫停鍵，只自動輪播 */
+.aPlay{width:44px;height:44px;border:0;background:none;font-size:12px}
+.aCap{padding:0 26px;min-height:64px;font-size:15px}
+.aCap b{display:block;font-family:var(--latin);font-size:23px;line-height:1.4;color:var(--gold-light)}
+.viewer{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(30,3,6,.96)}
+.viewer[open]{display:grid;place-items:center}
+.viewer img{max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
+.viewer button{position:absolute;min-width:48px;height:48px;border:1px solid var(--gold);border-radius:99px;background:rgba(80,8,13,.85);color:var(--gold-light);font-size:22px}
+.vClose{right:14px;top:14px}.vPrev{left:14px;bottom:24px}.vNext{right:14px;bottom:24px}
 
-    .music{
-      position:absolute;
-      right:16px;
-      top:16px;
-      z-index:40;
-      width:46px;
-      height:46px;
-      border:1px solid rgba(216,189,141,.34);
-      border-radius:50%;
-      background:rgba(255,255,255,.74);
-      color:#9d7a4d;
-      box-shadow:0 12px 28px rgba(190,161,126,.18), inset 0 0 0 1px rgba(255,255,255,.55);
-      display:none;
-      backdrop-filter:blur(10px);
-    }
-    .music.show{display:block}
+/* 抓周抽獎 */
+.prize{position:relative;overflow:hidden;margin-top:26px;padding:22px 16px 18px;border:1px solid #d9b46e;border-radius:14px;background:radial-gradient(circle at 50% 0,#9b2331,#5f131c 70%);color:#fbe9c8;line-height:1.6;box-shadow:0 10px 24px rgba(84,16,24,.25),inset 0 0 0 4px #5f131c,inset 0 0 0 5px rgba(217,180,110,.6)}
+.prize::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,236,190,.28),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+.prizeTag{display:inline-block;padding:2px 14px;border-radius:99px;background:#d9b46e;color:#541018;font-size:13px;letter-spacing:.2em;text-indent:.2em}
+.prize b{display:block;margin-top:6px;font-size:30px;font-weight:700;letter-spacing:.12em;color:#ffe7ad;text-shadow:0 2px 8px rgba(0,0,0,.3)}
+.prize small{display:block;font-size:13px;color:#f1d6a6;letter-spacing:.1em}
+.baby{margin:32px 0 2px;font-size:18px;letter-spacing:.2em;color:var(--red-ink)}
+.tapHint{font-size:13px;color:#b08a4a;letter-spacing:.08em}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin:16px 0 0;padding:0;list-style:none}
+.pick{display:grid;place-content:center;width:100%;aspect-ratio:1;max-width:96px;margin:auto;padding:0;border:1px solid #e0c28a;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,#fdf3e3 55%,#f5dfc0);color:var(--red-ink);font-size:14px;line-height:1.3;box-shadow:0 6px 14px rgba(120,60,20,.14),inset 0 0 0 4px #fffaf1,inset 0 0 0 5px rgba(217,180,110,.45);animation:bob 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.37s);transition:background .25s,color .25s}
+.pick i{display:block;font-style:normal;font-size:30px;line-height:1.2}
+.pick.on{background:radial-gradient(circle at 35% 28%,#a52a36,#5f131c);color:#ffe7ad;border-color:#d9b46e;animation:wiggle .6s ease}
+.pickMeaning{min-height:56px;margin-top:20px;font-size:16px;line-height:1.7;color:var(--red-ink)}
+.pickMeaning b{display:inline-block;margin-right:6px;padding:0 10px;border-radius:99px;background:#541018;color:#ffe7ad;font-size:14px;font-weight:500}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes wiggle{0%{transform:scale(1)}30%{transform:scale(1.12) rotate(-8deg)}60%{transform:scale(1.08) rotate(6deg)}100%{transform:scale(1)}}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.pick,.pick.on,.prize::after{animation:none}}
+/* 婚禮資訊：活潑細節 */
+.names i{display:inline-block;animation:beat 2.4s ease-in-out infinite}
+.place a{display:inline-flex;align-items:center;gap:4px;padding:4px 14px 4px 10px;border:1px solid #e0c28a;border-radius:99px;background:#fffaf0;color:var(--red-ink);text-decoration:none;box-shadow:0 3px 10px rgba(120,60,20,.1)}
+.place a span:first-child{display:inline-block;animation:hop 2.4s ease-in-out infinite}
+.place .go{color:#b08a4a;font-size:20px;line-height:1}
+.bigDate b{background:linear-gradient(110deg,#541018 35%,#c79a4d 50%,#541018 65%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldSweep 5s ease-in-out infinite}
+.times{align-items:flex-end;gap:14px}
+.times>span:not(.dots){display:grid;justify-items:center;min-width:96px;padding:12px 8px 8px;border-radius:16px;background:linear-gradient(180deg,#fffaf1,#f8ead2);box-shadow:0 6px 14px rgba(120,60,20,.12),inset 0 0 0 1px #ecd5a8}
+.times i{font-style:normal;font-size:26px;line-height:1.2;animation:hop 3s ease-in-out infinite}
+.times span:last-child i{animation-delay:-1.5s}
+.times .dots{align-self:center;width:30px;height:2px;background:radial-gradient(circle,#c79a4d 1px,transparent 1.5px) 0 0/6px 2px}
+.days .on::before{animation:beat 1.6s ease-in-out infinite}
+.join{animation:glow 2.6s ease-in-out infinite}
+.fx .reveal{transition-delay:.1s}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+@keyframes hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-5px)}90%{transform:translateY(0)}}
+@keyframes goldSweep{0%,40%{background-position:100% 0}100%{background-position:0 0}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(199,154,77,.5)}50%{box-shadow:0 0 0 8px rgba(199,154,77,0)}}
+@media (prefers-reduced-motion:reduce){.names i,.place a span,.bigDate b,.times i,.days .on::before,.join{animation:none}}
 
-    .hero{
-      position:relative;
-      min-height:100svh;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:0 0 76px;
-      text-align:center;
-      overflow:hidden;
-    }
-    .hero::before{
-      content:"";
-      position:absolute;
-      inset:0;
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.02) 28%, rgba(104,79,55,.18) 68%, rgba(54,35,24,.38) 100%),
-        url('hero-background.png');
-      background-position:center;
-      background-size:cover;
-    }
-    .heroCard{
-      position:relative;
-      width:100%;
-      z-index:1;
-      min-height:calc(100svh - 76px);
-      padding:34px 24px 54px;
-      display:flex;
-      flex-direction:column;
-      justify-content:flex-end;
-      align-items:center;
-      gap:14px;
-      transform:none;
-    }
-    .heroPortraitShell{
-      position:relative;
-      width:min(340px, 86vw);
-      padding:0;
-      border-radius:180px 180px 34px 34px / 200px 200px 34px 34px;
-      background:transparent;
-      box-shadow:none;
-      overflow:visible;
-    }
-    .heroPortraitShell::before,
-    .heroPortraitShell::after{
-      display:none;
-    }
-    .heroPortrait{
-      position:relative;
-      z-index:2;
-      width:100%;
-      aspect-ratio:4 / 5;
-      border-radius:150px 150px 18px 18px / 172px 172px 18px 18px;
-      overflow:hidden;
-      border:0;
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.12), rgba(85,60,36,.12)),
-        url('hero-background.png');
-      background-size:cover;
-      background-position:center 32%;
-      box-shadow:
-        inset 0 0 0 1px rgba(255,255,255,.3),
-        0 12px 26px rgba(74,51,27,.16);
-    }
-    .hero h1{
-      margin:0;
-      font-family:"Cormorant Garamond","Noto Serif TC",serif;
-      font-size:36px;
-      font-weight:500;
-      line-height:1.12;
-      letter-spacing:.04em;
-      color:#fef9f4;
-      text-shadow:
-        0 1px 1px rgba(255,255,255,.52),
-        0 3px 6px rgba(77,45,25,.72),
-        0 8px 18px rgba(49,27,14,.58),
-        0 14px 32px rgba(38,20,10,.46);
-      -webkit-text-stroke:0.7px rgba(200,170,120,.34);
-    }
-    .heroTitleMain,
-    .heroTitleSub{
-      display:block;
-    }
-    .heroTitleSub{
-      margin-top:14px;
-      font-family:"Noto Serif TC","Cormorant Garamond",serif;
-      font-size:20px;
-      line-height:1.6;
-      letter-spacing:.05em;
-    }
-    .heroDate{
-      margin-top:18px;
-      color:#fff6ee;
-      text-shadow:
-        0 1px 1px rgba(255,255,255,.42),
-        0 2px 5px rgba(66,38,20,.82),
-        0 6px 14px rgba(48,27,14,.62);
-    }
-    .heroLead{
-      margin:18px auto 0;
-      max-width:320px;
-      font-size:12px;
-      line-height:1.9;
-      color:#fffaf5;
-      text-shadow:
-        0 1px 1px rgba(255,255,255,.34),
-        0 2px 5px rgba(62,35,18,.9),
-        0 6px 16px rgba(43,23,12,.72);
-      padding-bottom:12px;
-    }
-    .heroLead span{
-      display:block;
-    }
-    .heroLead span + span{
-      margin-top:10px;
-    }
-    .hero .eyebrow{
-      color:#fffaf5;
-      text-shadow:
-        0 2px 4px rgba(61,34,18,.9),
-        0 6px 14px rgba(42,22,11,.68);
-    }
-    .down{
-      position:absolute;
-      bottom:22px;
-      left:50%;
-      transform:translateX(-50%);
-      font-size:26px;
-      color:var(--gold);
-      animation:bob 1.8s infinite;
-    }
-    @keyframes bob{50%{transform:translateX(-50%) translateY(7px)}}
+/* 回覆 */
+.rsvp{background:radial-gradient(circle at 50% 0,#a51e26,transparent 60%),var(--red-deep);color:#fff3dc}
+.rsvp h2,.rsvp .lead{color:var(--gold-light)}
+.rsvp form,.done{margin-top:28px;padding:26px 20px;border:1px solid var(--gold);background:var(--paper);color:var(--ink);text-align:left}
+.field{margin:0 0 20px;padding:0;border:0}
+.field>label,.field legend{display:block;margin-bottom:6px;font-size:15px;font-weight:700;color:var(--red-ink);padding:0}
+.input{width:100%;padding:12px 14px;border:1px solid #c9ab7c;border-radius:4px;background:#fff;font-size:16px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{min-height:50px;border:1px solid #c9ab7c;border-radius:4px;background:#fff;font-size:16px}
+.choice[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff3d8}
+.hint{margin-top:8px;font-size:12px;line-height:1.7;color:var(--muted)}
+.submit{width:100%}.submit:disabled{opacity:.6}
+.error{margin-bottom:14px;padding:10px 12px;background:#fbe3df;color:#8d1218;font-size:15px}
+.done{text-align:center}
+.done h3{margin:12px 0;font-size:23px;color:var(--red-ink)}
+.done .btn{width:100%;margin-top:18px}
+.stamp{display:inline-grid;place-items:center;width:84px;height:84px;border:3px solid var(--red);border-radius:8px;color:var(--red);font-size:54px;font-weight:900;line-height:1;transform:rotate(-8deg)}
+.honeypot{position:absolute!important;left:-9999px!important;opacity:0!important}
 
-    .section{
-      position:relative;
-      padding:68px 20px;
-      background:linear-gradient(180deg, rgba(255,253,249,.82), rgba(249,242,235,.96));
-    }
-    .section::before{
-      content:"";
-      position:absolute;
-      left:26px;
-      right:26px;
-      top:0;
-      height:1px;
-      background:linear-gradient(90deg, transparent, rgba(216,189,141,.62), transparent);
-    }
-    .sectionHeader{
-      text-align:center;
-    }
-    .sectionHeader::after{
-      content:"✦";
-      display:block;
-      margin:12px auto 0;
-      color:var(--gold);
-      font-size:13px;
-    }
-    .title{
-      margin:10px 0 0;
-      font-family:"Cormorant Garamond","Noto Serif TC",serif;
-      font-size:35px;
-      font-weight:500;
-      letter-spacing:.04em;
-      color:#745c65;
-    }
-    .sub{
-      margin:14px auto 0;
-      max-width:280px;
-      font-size:12px;
-      line-height:1.95;
-      color:#9d8391;
-    }
+/* 頁尾、點燈 */
+.footer{padding:72px 26px 96px;text-align:center;background:#330910;color:#fbe9c8}
+.lantern{--p:0;position:relative;display:block;width:120px;height:184px;margin:74px auto 10px;padding:0;border:0;background:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transform:translateY(calc(var(--p)*-46px))}
+.body{position:absolute;left:4px;right:4px;top:14px;height:104px;border-radius:50%/46%;display:grid;place-items:center;background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 1px,transparent 1px 16px),radial-gradient(circle,#c9262e,#7a0f15);color:var(--gold-light);font-size:40px;font-weight:700}
+.body::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle,#fff0b0,#ff9d3c 48%,#d4302a);opacity:calc(var(--p)*.85);box-shadow:0 0 60px 16px #ff9d3c}
+.body span{position:relative}
+.lantern::before{content:"";position:absolute;left:36px;right:36px;top:6px;height:112px;padding:0;border-block:10px solid var(--gold)}
+.lantern::after{content:"";position:absolute;left:50%;top:128px;width:14px;height:50px;margin-left:-7px;background:repeating-linear-gradient(90deg,#d9b36c 0 2px,#9e1b22 2px 4px)}
+.footXi{margin-top:56px;font-size:46px;line-height:1.2;color:var(--gold)}
+.footNames{font-family:var(--latin);font-size:34px}
+.footEn{margin-top:6px;font-family:var(--latin);font-size:16px;letter-spacing:.06em;color:var(--gold-light)}
 
-    .countdown{
-      background:
-        radial-gradient(circle at top, rgba(255,255,255,.78), transparent 24%),
-        linear-gradient(180deg, rgba(252,243,232,.92), rgba(245,236,227,.96));
-      color:#745c65;
-    }
-    .countGrid{
-      display:grid;
-      grid-template-columns:repeat(4,1fr);
-      gap:10px;
-      margin-top:30px;
-    }
-    .count{
-      min-height:92px;
-      padding:14px 4px;
-      border:1px solid rgba(216,189,141,.22);
-      border-radius:20px;
-      background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(250,243,235,.82));
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
-    }
-    .num{
-      font-family:"Cormorant Garamond","Noto Serif TC",serif;
-      font-size:30px;
-      line-height:1;
-      color:#7e6448;
-    }
-    .label{
-      margin-top:6px;
-      font-size:8px;
-      letter-spacing:.24em;
-      color:#b08e60;
-    }
+/* 中式奢華底框 */
+.album,.rsvp{padding:84px 40px 80px;isolation:isolate;background:none!important}
+.album{padding-inline:0}
+.album::before,.rsvp::before{content:"";position:absolute;z-index:-1;inset:16px 10px;border:72px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpath d='M1 40A39 39 0 0 0 40 1H140A39 39 0 0 0 179 40V140A39 39 0 0 0 140 179H40A39 39 0 0 0 1 140Z' fill='%23430c13' stroke='%23c2a36b' stroke-width='1.4'/%3E%3Cpath d='M9 46A46 46 0 0 0 46 9H134A46 46 0 0 0 171 46V134A46 46 0 0 0 134 171H46A46 46 0 0 0 9 134Z' fill='none' stroke='%23c2a36b' stroke-width='.7'/%3E%3C/svg%3E") 72 fill / 72px stretch;filter:drop-shadow(0 8px 16px rgba(30,0,0,.4))}
+.album .ring3d{margin-inline:27px;--w:min(50vw,214px)}
+.album .flora{opacity:.28}
+.album .f1{right:-60px}.album .f2{left:-60px}
+.sec.note{padding:88px 46px 84px}
+.sec.note::before{inset:16px 10px;filter:drop-shadow(0 8px 16px rgba(30,0,0,.4))}
+.paper{width:90%;padding:60px 30px 0}
+.paper::before{filter:drop-shadow(0 8px 16px rgba(30,0,0,.4))}
+.sec h2::after{width:130px;height:13px;border:0;background:linear-gradient(#c79a4d,#c79a4d) 0 50%/48px 1px no-repeat,linear-gradient(#c79a4d,#c79a4d) 100% 50%/48px 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 13'%3E%3Cpath d='M13 1L18.5 6.5L13 12L7.5 6.5ZM3 4L5.5 6.5L3 9L.5 6.5ZM23 4L25.5 6.5L23 9L20.5 6.5Z' fill='%23d6a752'/%3E%3C/svg%3E") center/26px 13px no-repeat}
+.map,.swatches i{border-color:#c79a4d}
+.map{border-width:3px}
+@media (max-width:370px){.paper{padding-inline:22px}.sec.note{padding-inline:38px}}
 
-    .gallerySec{
-      background:
-        radial-gradient(circle at top left, rgba(247,226,231,.84), transparent 34%),
-        linear-gradient(180deg, #fffefb 0%, #f9f2ea 100%);
-    }
-    .galleryShell{
-      position:relative;
-      margin-top:32px;
-    }
-    .galleryTrack{
-      display:flex;
-      gap:14px;
-      overflow-x:auto;
-      padding:6px 4px 14px;
-      scroll-snap-type:x mandatory;
-      scrollbar-width:none;
-      -webkit-overflow-scrolling:touch;
-    }
-    .galleryTrack::-webkit-scrollbar{display:none}
-    .gallerySlide{
-      position:relative;
-      flex:0 0 76%;
-      min-height:0;
-      padding:8px 8px 18px;
-      border-radius:30px;
-      scroll-snap-align:center;
-      background:transparent;
-    }
-    .galleryVisual{
-      position:relative;
-      aspect-ratio:3 / 4;
-      border-radius:26px;
-      overflow:hidden;
-      background-image:url('hero-background.png');
-      background-size:cover;
-      background-position:center;
-      box-shadow:0 18px 40px rgba(190,161,126,.22);
-    }
-    .galleryVisual.visualTwo{
-      background-position:center 32%;
-    }
-    .galleryVisual.visualThree{
-      background-position:center 68%;
-    }
-    .galleryMeta{
-      position:relative;
-      margin-top:18px;
-      text-align:center;
-    }
-    .galleryMeta strong{
-      display:block;
-      font-family:"Cormorant Garamond","Noto Serif TC",serif;
-      font-size:24px;
-      font-weight:500;
-      color:#745a47;
-    }
-    .galleryMeta span{
-      display:block;
-      margin-top:8px;
-      font-size:12px;
-      line-height:1.8;
-      color:#92786d;
-    }
-    .galleryControls{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      gap:14px;
-      margin-top:16px;
-    }
-    .galleryArrow{
-      width:40px;
-      height:40px;
-      border:1px solid rgba(216,189,141,.26);
-      border-radius:50%;
-      background:rgba(255,255,255,.82);
-      color:#a37a4b;
-      box-shadow:0 10px 22px rgba(190,161,126,.18);
-    }
-    .galleryDots{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      gap:8px;
-    }
-    .galleryDot{
-      width:9px;
-      height:9px;
-      border:0;
-      padding:0;
-      border-radius:50%;
-      background:rgba(201,173,133,.35);
-    }
-    .galleryDot.active{
-      width:26px;
-      border-radius:999px;
-      background:linear-gradient(90deg, #f4e4cd, #d8bd8d);
-    }
+/* 低調奢華 */
+.studs,.ring{display:none}
+.seal{font-size:66px;font-weight:500}
+.introText b{font-weight:500;font-size:20px}
+.introOpen{background:transparent;border-color:rgba(194,163,107,.6)}
+.emb{width:34px;height:33px;fill:#c2a36b}
+.pk{filter:drop-shadow(0 -4px 10px rgba(40,5,10,.28))}
+.paper::before,.sec.note::before,.album::before,.rsvp::before{filter:none}
+.sec.note::before,.album::before,.rsvp::before{inset:18px 16px}
+.sec h2,.paper h2{font-size:23px;font-weight:500;letter-spacing:.22em;text-indent:.22em}
+.sec h2::after{width:1px;height:30px;margin-top:16px;background:#c2a36b}
+.mark{width:auto;height:auto;background:none;box-shadow:none;color:#c2a36b;font-size:15px;font-weight:400}
+.mark::before,.mark::after{content:none}
+.sec.note,.album,.rsvp{padding-top:96px;padding-bottom:92px}
+.sec.note{padding-inline:50px}.rsvp{padding-inline:46px}
+.album+.album{border:0}
+.album .flora{opacity:.12}
+.ring3d img{border-radius:3px;box-shadow:0 14px 34px rgba(20,0,4,.45)}
+.ring3d button{background:rgba(30,5,9,.55);border:1px solid rgba(233,220,192,.4)}
+.times,.join,.parents b{font-weight:500}
+.lead,.invite{letter-spacing:.04em}
+.btn,.join{border-radius:0;background:#541018;border:1px solid #541018;letter-spacing:.2em;font-size:15px}
+.btn.ghost{background:transparent;color:#541018}
+.input,.choice,.cal{border-radius:0;border-color:#d9c9ac}
+.choice[aria-pressed=true]{background:#541018;border-color:#541018}
+.field>label,.field legend{font-weight:500}
+.map{border:1px solid #c2a36b;filter:saturate(.45)}
+.rsvp form,.done{background:#f9f5ed;border:0}
+.stamp{border-width:1px;border-radius:50%;font-size:44px;font-weight:400;transform:none}
+.body{background:radial-gradient(circle,#7a1a25,#430c13);font-weight:400}
+.music{background:rgba(67,12,19,.85);border-color:rgba(194,163,107,.6)}
+.scratch{border-color:#d9c9ac}
+@media (max-width:370px){.sec.note,.rsvp{padding-inline:38px}}
 
-    .infoSec{
-      background:
-        radial-gradient(circle at top right, rgba(247,226,231,.8), transparent 34%),
-        linear-gradient(180deg, #fffdfb 0%, #fbf4ed 100%);
-    }
-    .cards{
-      display:grid;
-      gap:0;
-      margin-top:34px;
-      padding:6px 0;
-    }
-    .card{
-      display:flex;
-      gap:16px;
-      align-items:flex-start;
-      padding:18px 2px;
-      border-radius:0;
-      background:none;
-      box-shadow:none;
-    }
-    .card + .card{
-      border-top:1px solid rgba(216,189,141,.24);
-    }
-    .icon{
-      width:34px;
-      height:34px;
-      flex:0 0 34px;
-      display:grid;
-      place-items:center;
-      border-radius:50%;
-      border:0;
-      background:linear-gradient(180deg, rgba(252,238,217,.92), rgba(241,224,193,.94));
-      color:#8a6a43;
-      box-shadow:none;
-      font-size:14px;
-    }
-    .small{
-      font-size:9px;
-      letter-spacing:.22em;
-      color:#aa8a61;
-    }
-    .value{
-      margin-top:6px;
-      font-size:15px;
-      line-height:1.8;
-      color:#6d5852;
-    }
-
-    .highlightGrid{
-      display:grid;
-      grid-template-columns:repeat(2,1fr);
-      gap:12px;
-      margin-top:24px;
-    }
-    .mapCard{
-      margin-top:20px;
-      padding:16px;
-      border:1px solid rgba(216,189,141,.18);
-      border-radius:26px;
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.9), rgba(250,242,234,.84)),
-        var(--panel);
-      box-shadow:0 14px 30px rgba(190,161,126,.15);
-    }
-    .mapFrame{
-      overflow:hidden;
-      border-radius:20px;
-      border:1px solid rgba(216,189,141,.18);
-      background:rgba(255,255,255,.88);
-      box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
-    }
-    .mapFrame iframe{
-      display:block;
-      width:100%;
-      height:240px;
-      border:0;
-    }
-    .mapActions{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:12px;
-      margin-top:14px;
-    }
-    .mapText{
-      min-width:0;
-    }
-    .mapText .small{
-      display:block;
-      margin-bottom:6px;
-    }
-    .mapNote{
-      font-size:12px;
-      line-height:1.8;
-      color:#92766b;
-    }
-    .mapLink{
-      flex:0 0 auto;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      padding:12px 16px;
-      border:1px solid rgba(216,189,141,.26);
-      border-radius:999px;
-      background:linear-gradient(180deg, #fff8ec, #ebd3a5);
-      color:#7c603c;
-      text-decoration:none;
-      font-size:12px;
-      letter-spacing:.08em;
-      white-space:nowrap;
-      box-shadow:0 10px 22px rgba(190,161,126,.18);
-    }
-    .highlight{
-      padding:18px 14px;
-      border-radius:24px;
-      background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(247,239,230,.94));
-      border:1px solid rgba(216,189,141,.2);
-      text-align:center;
-      box-shadow:0 12px 30px rgba(190,161,126,.14);
-    }
-    .highlight strong{
-      display:block;
-      margin-top:8px;
-      font-family:"Cormorant Garamond","Noto Serif TC",serif;
-      font-size:18px;
-      font-weight:500;
-      color:#735947;
-    }
-    .highlight span{
-      font-size:11px;
-      line-height:1.9;
-      color:#91796c;
-    }
-
-    .story{
-      background:
-        radial-gradient(circle at bottom left, rgba(247,226,231,.76), transparent 34%),
-        linear-gradient(180deg, #fffefc 0%, #faf3ec 100%);
-    }
-    .quoteBox{
-      margin-top:34px;
-      padding:34px 24px;
-      border-radius:30px;
-      border:1px solid rgba(216,189,141,.18);
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.92), rgba(249,241,233,.86)),
-        var(--panel-2);
-      text-align:center;
-      box-shadow:var(--shadow);
-    }
-    .quote{
-      font-family:"Cormorant Garamond","Noto Serif TC",serif;
-      font-size:18px;
-      line-height:1.9;
-      color:#735947;
-    }
-    .quoteNote{
-      margin-top:14px;
-      font-size:11px;
-      letter-spacing:.24em;
-      color:#b08b59;
-    }
-
-    .rsvp{
-      background:
-        radial-gradient(circle at top, rgba(255,255,255,.78), transparent 28%),
-        linear-gradient(180deg, #fffefb 0%, #fbf4ed 100%);
-    }
-    .centerMark{
-      font-size:24px;
-      color:var(--gold-deep);
-    }
-    .rsvp form{
-      margin-top:34px;
-      padding:24px 20px;
-      border:1px solid rgba(216,189,141,.2);
-      border-radius:32px;
-      background:linear-gradient(180deg, rgba(255,255,255,.94), rgba(250,242,234,.95));
-      box-shadow:0 14px 40px rgba(190,161,126,.16);
-      text-align:left;
-    }
-    .field{margin-bottom:16px}
-    .field label{
-      display:block;
-      margin-bottom:8px;
-      font-size:11px;
-      color:#9a8062;
-    }
-    .input{
-      width:100%;
-      padding:14px 15px;
-      border:1px solid rgba(216,189,141,.18);
-      border-radius:18px;
-      background:rgba(255,255,255,.96);
-      color:#6b544f;
-      outline:none;
-      transition:border-color .2s, box-shadow .2s, transform .2s;
-    }
-    .input:focus{
-      border-color:rgba(216,189,141,.5);
-      box-shadow:0 0 0 4px rgba(216,189,141,.12);
-    }
-    .choices{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:8px;
-    }
-    .choice{
-      padding:12px;
-      border:1px solid rgba(216,189,141,.18);
-      border-radius:18px;
-      background:rgba(255,249,243,.92);
-      color:#8f7051;
-      transition:.2s ease;
-    }
-    .choice.active{
-      border-color:rgba(216,189,141,.46);
-      background:linear-gradient(180deg, rgba(255,246,234,.98), rgba(244,226,194,.95));
-      color:#7e613d;
-      box-shadow:0 8px 18px rgba(190,161,126,.16);
-    }
-    .ghostButton{
-      margin-top:15px;
-    }
-    .submit{
-      width:100%;
-      margin-top:4px;
-      padding:15px;
-      border:1px solid rgba(216,189,141,.26);
-      border-radius:999px;
-      background:linear-gradient(180deg, #fff7ea, #e8cf9f);
-      color:#7c603c;
-      letter-spacing:.18em;
-      box-shadow:0 14px 30px rgba(190,161,126,.2);
-    }
-    .submit:disabled{opacity:.6}
-    .error{
-      display:none;
-      margin:12px 0;
-      padding:12px;
-      border-radius:14px;
-      background:#fff3ee;
-      color:#a06e5a;
-      font-size:11px;
-    }
-    .success{
-      display:none;
-      padding:64px 20px;
-      text-align:center;
-      background:
-        radial-gradient(circle at top, rgba(255,255,255,.78), transparent 30%),
-        linear-gradient(180deg, #fffefb 0%, #faf3ec 100%);
-    }
-    .successBox{
-      padding:42px 26px;
-      border:1px solid rgba(216,189,141,.18);
-      border-radius:32px;
-      background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(250,242,234,.96));
-      box-shadow:var(--shadow);
-    }
-    .check{
-      width:66px;
-      height:66px;
-      margin:0 auto 16px;
-      border-radius:50%;
-      display:grid;
-      place-items:center;
-      font-size:32px;
-      color:#8c6b45;
-      background:linear-gradient(180deg, #fffdf9, #ecd5ae);
-    }
-    .success h3{
-      margin:0;
-      font-family:"Cormorant Garamond","Noto Serif TC",serif;
-      font-size:32px;
-      font-weight:500;
-      color:#735947;
-    }
-    .successText{
-      font-size:13px;
-      line-height:2;
-      color:#92766b;
-    }
-    .footer{
-      padding:56px 20px 64px;
-      background:linear-gradient(180deg, #fffefb 0%, #f8f0e8 100%);
-      color:#715957;
-      text-align:center;
-    }
-    .footer .names{font-size:34px}
-    .footerNote{
-      margin:18px auto 0;
-      max-width:260px;
-      font-size:12px;
-      line-height:1.9;
-      color:#947b72;
-    }
-    .honeypot{
-      position:absolute!important;
-      left:-9999px!important;
-      width:1px!important;
-      height:1px!important;
-      opacity:0!important;
-    }
-
-    @media (min-width:500px){
-      body{padding:28px 0}
-      .phone{border-radius:30px;min-height:calc(100vh - 56px)}
-    }
-    @media (max-width:380px){
-      .gallerySlide{
-        flex-basis:82%;
-      }
-      .heroPortraitShell{
-        width:min(270px, 78vw);
-      }
-      .mapActions{
-        flex-direction:column;
-        align-items:stretch;
-      }
-      .mapLink{
-        width:100%;
-      }
-    }
-  </style>
+.fx .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+.fx .reveal.in{opacity:1;transform:none}
+@media (max-width:360px){.invite{font-size:13px}.links{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.fx .reveal{opacity:1;transform:none;transition:none}.intro.open .door{transition:none;transform:none}}
+</style>
 </head>
-<body>
-  <div class="phone">
-    <div class="grain"></div>
-    <div class="petals"></div>
-    <div class="opening" id="opening">
-      <button class="invitation" id="openBtn" aria-label="開啟喜帖">
-        <div class="eyebrow">WEDDING INVITATION</div>
-        <div class="crest">♡</div>
-        <div class="names">Cyrus<span class="accent">&</span>Sherlyn</div>
-        <div class="rule"></div>
-        <div class="date">2027 · 03 · 21</div>
-        <div class="hint">輕觸開啟，走進我們的幸福時刻</div>
-      </button>
+<body class="locked">
+<div class="intro" id="intro" aria-label="喜帖開場">
+  <div class="introLight"></div>
+  <div class="door l" id="doorL"><i class="studs"></i><i class="ring"></i><span class="seal" aria-hidden="true">囍</span></div>
+  <div class="door r" id="doorR"><i class="studs"></i><i class="ring"></i><span class="seal" aria-hidden="true">囍</span></div>
+  <div class="flies" id="flies" aria-hidden="true"></div>
+  <i class="sealBurst" aria-hidden="true"></i>  <div class="introText"><b>囍事將啟</b><button class="introOpen" id="openBtn" type="button">輕觸或左右推，開啟囍門</button></div>
+  <button class="introSkip" id="skipBtn" type="button">跳過</button>
+</div>
+
+<button class="music" id="musicBtn" type="button" aria-label="播放背景音樂" hidden>♩</button>
+<audio id="bgm" loop preload="metadata"><source src="wedding-music.mp3" type="audio/mpeg"></audio>
+
+<div class="phone">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="bro" width="82.8" height="82.8" patternUnits="userSpaceOnUse"><g transform="scale(1.725)"><path d="M24 0A24 24 0 0 1 48 24A24 24 0 0 1 24 48A24 24 0 0 1 0 24A24 24 0 0 1 24 0M0 0A24 24 0 0 1 24 24A24 24 0 0 1 0 48M48 0A24 24 0 0 0 24 24A24 24 0 0 0 48 48M24 19L29 24L24 29L19 24Z" fill="none" stroke="#f0c97f" stroke-width="1" opacity=".17"/></g></pattern><clipPath id="xc"><circle cx="50" cy="48" r="48"/></clipPath><symbol id="fret" viewBox="0 0 40 40"><path d="M1 39V1H39M7 33V7H33V27H13V13H27V21H19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></symbol><symbol id="xi" viewBox="0 0 100 96"><g clip-path="url(#xc)"><path d="M22 0h7v12h19v7H29v9h17v7H6v-7h16v-9H3v-7h19zM8 40h36v15H8zm7 5v5h22v-5zM0 60h50v7H0zM9 73h35v19H9zm7 6v7h21v-7z" fill-rule="evenodd"/><g transform="translate(100 0) scale(-1 1)"><path d="M22 0h7v12h19v7H29v9h17v7H6v-7h16v-9H3v-7h19zM8 40h36v15H8zm7 5v5h22v-5zM0 60h50v7H0zM9 73h35v19H9zm7 6v7h21v-7z" fill-rule="evenodd"/></g></g></symbol></defs></svg>
+  <header class="cover">
+    <img class="cvPhoto" src="images/IMG_5439.jpg" alt="新人穿著紅色中式禮服，手牽紅綢並肩而立" width="1200" height="1714" fetchpriority="high">
+    <svg class="cvThreads" viewBox="0 0 430 764" preserveAspectRatio="none" aria-hidden="true">
+      <path class="thin" d="M-10 30C80 110 150 20 215 70S350 120 440 36"/>
+      <path class="base" d="M-10 448C90 408 170 498 260 458S400 408 440 438"/>
+      <path class="thin" d="M-10 462C95 425 165 515 262 474S400 425 440 455"/>
+      <path class="base" d="M-10 640C110 626 200 652 300 636S410 630 440 640"/>
+      <path class="glint" d="M-10 448C90 408 170 498 260 458S400 408 440 438"/>
+      <path class="glint b" d="M-10 640C110 626 200 652 300 636S410 630 440 640"/>
+    </svg>
+    <div class="cvFrame" aria-hidden="true">
+      <svg class="cvCorner tl" viewBox="0 0 40 40"><use href="#fret"/></svg>
+      <svg class="cvCorner tr" viewBox="0 0 40 40"><use href="#fret"/></svg>
+      <svg class="cvCorner bl" viewBox="0 0 40 40"><use href="#fret"/></svg>
+      <svg class="cvCorner br" viewBox="0 0 40 40"><use href="#fret"/></svg>
     </div>
+    <p class="cvTag l" aria-hidden="true">永結同心</p>
+    <p class="cvTag r" aria-hidden="true">天作之合</p>
+    <img class="cvXi" src="images/xi-gold.png" alt="" width="780" height="788">
+    <div class="cvText">
+      <p class="greet" id="greet" hidden></p>
+      <h1 class="cvNames"><span>柏晟</span><i>&amp;</i><span>昕璇</span></h1>
+      <p class="cvEn">CYRUS &amp; SHERLYN</p>
+      <p class="cvSub">婚宴 暨 綺芮 &amp; 綺宸 雙寶周歲宴</p>
+      <p class="cvDate">2027 年 3 月 21 日<i>·</i>星期日</p>
+      <div class="cvCd" role="timer" aria-label="距離婚宴倒數"><p><b id="cvD">0</b>天</p><p><b id="cvH">00</b>時</p><p><b id="cvM">00</b>分</p><p><b id="cvS">00</b>秒</p></div>
+    </div>
+  </header>
 
-    <button class="music" id="musicBtn" aria-label="背景音樂">♫</button>
-    <audio id="bgm" loop preload="auto">
-      <source src="wedding.mp3" type="audio/mpeg" />
-    </audio>
-
-    <section class="hero">
-      <div class="petalRain" id="petalRain" aria-hidden="true"></div>
-      <div class="heroCard">
-        <h1>
-          <span class="heroTitleMain">Cyrus <span class="accent">&</span> Sherlyn<br>Wedding Celebration</span>
-          <span class="heroTitleSub">暨 Audrey <span class="accent">&</span> Catherine 雙寶周歲宴</span>
-        </h1>
-        <div class="date heroDate">2027.03.21 · SUNDAY</div>
-        <p class="heroLead">
-          <span>我們已攜手走進人生的新篇章，<br>也迎來了兩位最珍貴的小寶貝。</span>
-          <span>這場宴會不只是婚禮的延續，<br>更是 Audrey 與 Catherine 的周歲紀念。</span>
-          <span>誠摯邀請您與我們一起相聚，<br>見證愛情、家庭與成長交織而成的幸福時刻。</span>
-        </p>
+  <main>
+    <section class="env">
+      <div class="paper">
+        <h2>婚禮資訊</h2>
+        <div class="reveal">
+          <div class="parents"><p><small>男方主婚人</small><b>蔡忠賓</b><b>呂麗珠</b></p><span class="and">暨</span><p><small>女方主婚人</small><b>林建在</b><b>張玉霖</b></p></div>
+          <p class="respect">敬邀</p>
+        </div>
+        <div class="reveal">
+          <p class="names"><span>柏晟</span><i>&amp;</i><span>昕璇</span></p>
+          <p class="event">婚宴暨雙寶周歲宴</p>
+        </div>
+        <i class="rule" aria-hidden="true"></i>
+        <div class="reveal">
+          <p class="place"><small>宴客地點</small><a href="#mapSec"><span aria-hidden="true">📍</span>台北南港漢來大飯店<span class="go" aria-hidden="true">›</span></a></p>
+          <p class="bigDate"><b>21</b><span>3月<br>2027</span></p>
+          <p class="lunar">星期日（農曆丁未年二月十四）</p>
+        </div>
+        <i class="rule" aria-hidden="true"></i>
+        <div class="reveal">
+          <p class="times"><span><i aria-hidden="true">🥂</i><small>賓客迎接</small>11:30</span><span class="dots" aria-hidden="true"></span><span><i aria-hidden="true">🍽️</i><small>開席</small>12:30</span></p>
+        </div>
+        <div class="cal reveal" aria-hidden="true"><b>2027年3月</b><div class="days" id="cal"></div></div>
+        <p class="links">添加到日曆：<a target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Cyrus%20%26%20Sherlyn%20%E5%A9%9A%E5%AE%B4&amp;dates=20270321T033000Z/20270321T070000Z&amp;location=%E5%8F%B0%E5%8C%97%E5%8D%97%E6%B8%AF%E6%BC%A2%E4%BE%86%E5%A4%A7%E9%A3%AF%E5%BA%97">Google</a><button id="ics" type="button">Apple</button></p>
+        <a class="join" href="#rsvpSec">💌 確認參加</a>
+        <svg class="emb" viewBox="0 0 100 96" aria-hidden="true"><use href="#xi"/></svg>
       </div>
-      <div class="down">⌄</div>
+      <svg class="pocket" viewBox="0 0 742 400" aria-hidden="true"><path class="pk" d="M0 0C35 30 40 75 60 105C85 145 130 140 160 160C205 185 205 245 250 268C290 285 345 275 371 325C397 275 452 285 492 268C537 245 537 185 582 160C612 140 657 145 682 105C702 75 707 30 742 0V420H0Z"/><path d="M0 0C35 30 40 75 60 105C85 145 130 140 160 160C205 185 205 245 250 268C290 285 345 275 371 325C397 275 452 285 492 268C537 245 537 185 582 160C612 140 657 145 682 105C702 75 707 30 742 0" fill="none" stroke="#c2a36b" stroke-width="3"/></svg>
+    </section>
+    <section class="sec album" id="photoSec">
+      <svg class="flora f1" viewBox="-190 -190 380 380" aria-hidden="true"><g fill="none" stroke="#f3c7a6" stroke-width="1.2"><g transform="rotate(0)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(72)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(144)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(216)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(288)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><circle r="8"/><g transform="translate(96 112) scale(.55)"><g transform="rotate(0)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(72)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(144)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(216)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(288)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><circle r="8"/></g><path d="M-40-60C-80-100-95-130-92-180M-70-98C-105-100-130-120-140-150C-105-152-80-132-70-98M-91-140C-70-150-58-165-58-186C-82-182-94-165-91-140M60 40C110 20 140-10 160-60M118 16C125-15 118-36 100-52C88-28 95-2 118 16M146-24C165-22 178-34 186-52C165-56 150-44 146-24M-20 75C-30 120-60 150-110 170M-42 126C-72 108-100 110-118 124C-98 142-70 146-42 126"/></g></svg><svg class="flora f2" viewBox="-190 -190 380 380" aria-hidden="true"><g fill="none" stroke="#f3c7a6" stroke-width="1.2"><g transform="rotate(0)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(72)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(144)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(216)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(288)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><circle r="8"/><g transform="translate(96 112) scale(.55)"><g transform="rotate(0)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(72)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(144)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(216)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(288)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><circle r="8"/></g><path d="M-40-60C-80-100-95-130-92-180M-70-98C-105-100-130-120-140-150C-105-152-80-132-70-98M-91-140C-70-150-58-165-58-186C-82-182-94-165-91-140M60 40C110 20 140-10 160-60M118 16C125-15 118-36 100-52C88-28 95-2 118 16M146-24C165-22 178-34 186-52C165-56 150-44 146-24M-20 75C-30 120-60 150-110 170M-42 126C-72 108-100 110-118 124C-98 142-70 146-42 126"/></g></svg>
+      <span class="mark" aria-hidden="true">囍</span><h2>婚紗時刻</h2>
+      <p class="lead">左右滑動欣賞，點照片可以放大</p>
+      <div class="ring3d" tabindex="0" role="group" aria-label="婚紗相簿，可用左右鍵切換，按 Enter 放大">
+        <img src="images/wedding/IMG_5433.jpg" alt="中式婚紗照 1" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A9790.jpg" alt="中式婚紗照 2" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/IMG_5477.jpg" alt="中式婚紗照 3" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A9784.jpg" alt="中式婚紗照 4" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/IMG_5371.jpg" alt="中式婚紗照 5" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/IMG_5435.jpg" alt="中式婚紗照 6" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A9717.jpg" alt="中式婚紗照 7" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A9788.jpg" alt="中式婚紗照 8" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A9754.jpg" alt="中式婚紗照 9" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A9773-w.jpg" alt="中式婚紗照 10" width="1400" height="933" style="object-position:43% 50%" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A9785-w.jpg" alt="中式婚紗照 11" width="1400" height="933" style="object-position:55% 50%" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A9792-w.jpg" alt="中式婚紗照 12" width="1400" height="933" style="object-position:42% 50%" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A0208-w.jpg" alt="婚紗照 13" width="1400" height="933" style="object-position:100% 50%" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A0249-w.jpg" alt="婚紗照 14" width="1400" height="933" style="object-position:45% 50%" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A0250.jpg" alt="婚紗照 15" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A9455-w.jpg" alt="婚紗照 16" width="1400" height="933" style="object-position:58% 50%" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A9467.jpg" alt="婚紗照 17" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A9493-w.jpg" alt="婚紗照 18" width="1400" height="933" style="object-position:80% 50%" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A9498.jpg" alt="婚紗照 19" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A9520.jpg" alt="婚紗照 20" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A9533.jpg" alt="婚紗照 21" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A9814-w.jpg" alt="婚紗照 22" width="1400" height="933" style="object-position:46% 50%" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A9870-w.jpg" alt="婚紗照 23" width="1400" height="933" style="object-position:41% 50%" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A9891.jpg" alt="婚紗照 24" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/G38A9973-w.jpg" alt="婚紗照 25" width="1400" height="933" style="object-position:55% 50%" loading="lazy" draggable="false">
+        <img src="images/wedding/IMG_4973.jpg" alt="婚紗照 26" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/IMG_4983.jpg" alt="婚紗照 27" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/IMG_5004-w.jpg" alt="婚紗照 28" width="1400" height="933" style="object-position:36% 50%" loading="lazy" draggable="false">
+        <img src="images/wedding/IMG_5023-w.jpg" alt="婚紗照 29" width="1400" height="933" style="object-position:40% 50%" loading="lazy" draggable="false">
+        <img src="images/wedding/IMG_5028-w.jpg" alt="婚紗照 30" width="1400" height="933" style="object-position:50% 50%" loading="lazy" draggable="false">
+        <img src="images/wedding/IMG_5055.jpg" alt="婚紗照 31" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/IMG_5063.jpg" alt="婚紗照 32" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/IMG_5086.jpg" alt="婚紗照 33" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/IMG_5173.jpg" alt="婚紗照 34" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/IMG_5184.jpg" alt="婚紗照 35" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="images/wedding/IMG_5186-w.jpg" alt="婚紗照 36" width="1400" height="933" style="object-position:92% 50%" loading="lazy" draggable="false">
+        <img src="images/wedding/IMG_5195-w.jpg" alt="婚紗照 37" width="1400" height="933" style="object-position:56% 50%" loading="lazy" draggable="false">
+        <img src="images/wedding/IMG_5210.jpg" alt="婚紗照 38" width="933" height="1400" loading="lazy" draggable="false">
+      <button type="button" class="aPrev" aria-label="上一張">‹</button><button type="button" class="aNext" aria-label="下一張">›</button>
+      </div>
+      <p class="aBar"><span class="aPage"></span><button type="button" class="aPlay"></button></p>
+    </section>
+    <section class="sec album" id="babySec">
+      <svg class="flora f1" viewBox="-190 -190 380 380" aria-hidden="true"><g fill="none" stroke="#f3c7a6" stroke-width="1.2"><g transform="rotate(0)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(72)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(144)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(216)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(288)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><circle r="8"/><g transform="translate(96 112) scale(.55)"><g transform="rotate(0)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(72)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(144)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(216)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(288)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><circle r="8"/></g><path d="M-40-60C-80-100-95-130-92-180M-70-98C-105-100-130-120-140-150C-105-152-80-132-70-98M-91-140C-70-150-58-165-58-186C-82-182-94-165-91-140M60 40C110 20 140-10 160-60M118 16C125-15 118-36 100-52C88-28 95-2 118 16M146-24C165-22 178-34 186-52C165-56 150-44 146-24M-20 75C-30 120-60 150-110 170M-42 126C-72 108-100 110-118 124C-98 142-70 146-42 126"/></g></svg><svg class="flora f2" viewBox="-190 -190 380 380" aria-hidden="true"><g fill="none" stroke="#f3c7a6" stroke-width="1.2"><g transform="rotate(0)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(72)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(144)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(216)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(288)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><circle r="8"/><g transform="translate(96 112) scale(.55)"><g transform="rotate(0)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(72)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(144)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(216)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(288)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><circle r="8"/></g><path d="M-40-60C-80-100-95-130-92-180M-70-98C-105-100-130-120-140-150C-105-152-80-132-70-98M-91-140C-70-150-58-165-58-186C-82-182-94-165-91-140M60 40C110 20 140-10 160-60M118 16C125-15 118-36 100-52C88-28 95-2 118 16M146-24C165-22 178-34 186-52C165-56 150-44 146-24M-20 75C-30 120-60 150-110 170M-42 126C-72 108-100 110-118 124C-98 142-70 146-42 126"/></g></svg>
+      <span class="mark" aria-hidden="true">影</span><h2>周歲小雙寶</h2>
+      <p class="lead">左右滑動欣賞，點照片可以放大</p>
+      <div class="ring3d" tabindex="0" role="group" aria-label="寶寶相簿，可用左右鍵切換，按 Enter 放大">
+        <img src="images/072106-0184.jpg" alt="爸爸抱著兩位寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Double Happiness" data-text="兩份幸福，一次抱滿懷。">
+        <img src="images/072106-0021.jpg" alt="寶寶穿著白色蓬紗洋裝坐在椅子上" width="1067" height="1600" loading="lazy" draggable="false" data-title="Little Wonder" data-text="睜著圓圓的大眼睛，好奇地望向這個世界。">
+        <img src="images/072106-0027.jpg" alt="寶寶坐在粉色椅子上開心大笑" width="1067" height="1600" loading="lazy" draggable="false" data-title="Pure Joy" data-text="妳一笑，我們的每一天都成了晴天。">
+        <img src="images/072106-0115.jpg" alt="寶寶穿著粉色洋裝坐在禮物旁" width="933" height="1400" loading="lazy" draggable="false" data-title="Sweet Gift" data-text="妳們是我們收過最好的禮物。">
+        <img src="images/072106-0186.jpg" alt="媽媽抱著兩位寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Side by Side" data-text="有妳有我，一起長大。">
+        <img src="images/072106-0038.jpg" alt="寶寶和兔子玩偶" width="933" height="1400" loading="lazy" draggable="false" data-title="Best Friend" data-text="抱著小兔子，一起拍張照。">
+        <img src="images/072106-0018.jpg" alt="爸爸媽媽和兩位寶寶的合照" width="933" height="1400" loading="lazy" draggable="false" data-title="Our Family" data-text="一家四口，剛剛好的幸福。">
+        <img src="images/072106-0076.jpg" alt="寶寶靠在紅色毛毯旁" width="933" height="1400" loading="lazy" draggable="false" data-title="Bright Eyes" data-text="小小的妳，眼裡有光。">
+        <img src="images/072106-0178.jpg" alt="爸爸媽媽各抱著一位寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Happy Together" data-text="牽著小手，慢慢長大。">
+        <img src="images/072106-0035.jpg" alt="寶寶坐在粉色椅子上微笑" width="933" height="1400" loading="lazy" draggable="false" data-title="Sunshine" data-text="甜甜的笑，是家裡的小太陽。">
+        <img src="images/072106-0218.jpg" alt="一家四口和玩偶合照" width="933" height="1400" loading="lazy" draggable="false" data-title="Playtime" data-text="有玩具，也有滿滿的愛。">
+        <img src="images/072106-0058.jpg" alt="爸爸媽媽溫柔看著懷裡的寶寶" width="1067" height="1600" loading="lazy" draggable="false" data-title="Wrapped in Love" data-text="從兩個人的約定，到一家人的幸福。">
+        <img src="images/072106-0005-w.jpg" alt="一家四口坐在沙發上的合照" width="1400" height="933" style="object-position:40% 50%" loading="lazy" draggable="false" data-title="Little Family" data-text="小小的沙發，裝滿四倍的愛。">
+        <img src="images/072106-0010.jpg" alt="媽媽抱著穿白紗裙的寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Mommy's Girl" data-text="媽媽的懷抱，是全世界最安心的地方。">
+        <img src="images/072106-0026-w.jpg" alt="兩位寶寶穿著白色蓬蓬裙" width="1400" height="933" style="object-position:80% 50%" loading="lazy" draggable="false" data-title="Twin Tutus" data-text="一樣的蓬蓬裙，兩種不一樣的可愛。">
+        <img src="images/072106-0063-w.jpg" alt="爸爸媽媽抱著寶寶站在小黑板旁" width="1400" height="933" style="object-position:45% 50%" loading="lazy" draggable="false" data-title="Hello, One" data-text="寫下名字，記住一歲的模樣。">
+        <img src="images/072106-0082.jpg" alt="爸爸媽媽穿著婚紗西裝坐在花旁" width="933" height="1400" loading="lazy" draggable="false" data-title="Where It Began" data-text="先有了我們，才有了妳們。">
+        <img src="images/072106-0102-w.jpg" alt="一家四口在聖誕樹前" width="1400" height="933" style="object-position:50% 50%" loading="lazy" draggable="false" data-title="Merry Little Days" data-text="聖誕樹下，最好的禮物是彼此。">
+        <img src="images/072106-0118-w.jpg" alt="爸爸媽媽抱著兩位寶寶窩在沙發上" width="1400" height="933" style="object-position:55% 50%" loading="lazy" draggable="false" data-title="Cozy Together" data-text="窩在一起，就是冬天裡的暖。">
+        <img src="images/072106-0179.jpg" alt="爸爸媽媽和穿藍色碎花洋裝的寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Blue Bloom" data-text="小碎花洋裝，開出一家人的春天。">
+        <img src="images/072106-0181.jpg" alt="寶寶伸手找爸爸，笑得好開心" width="933" height="1400" loading="lazy" draggable="false" data-title="Giggles" data-text="停不下來的笑聲，是我們家的日常。">
+        <img src="images/072106-0189.jpg" alt="爸爸戴著墨鏡坐在椅子上" width="933" height="1400" loading="lazy" draggable="false" data-title="Cool Daddy" data-text="戴上墨鏡，爸爸今天也要帥帥的。">
+        <img src="images/072106-0193.jpg" alt="媽媽戴著墨鏡抱著寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Cool Mommy" data-text="最酷的媽媽，抱著最甜的寶貝。">
+        <img src="images/072106-0194.jpg" alt="爸爸戴著墨鏡抱著寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Daddy &amp; Me" data-text="跟著爸爸，酷酷地長大。">
+        <img src="images/072106-0210-w.jpg" alt="兩位寶寶和玩偶們坐在一起" width="1400" height="933" style="object-position:50% 50%" loading="lazy" draggable="false" data-title="Toy Party" data-text="玩偶們都到齊了，派對開始囉！">
+        <img src="images/072106-0221-w.jpg" alt="一家四口坐在床邊的合照" width="1400" height="933" style="object-position:42% 50%" loading="lazy" draggable="false" data-title="Home Sweet Home" data-text="有你們在的地方，就是家。">
+      <button type="button" class="aPrev" aria-label="上一張">‹</button><button type="button" class="aNext" aria-label="下一張">›</button>
+      </div>
+      <p class="aCap"><b></b><span></span></p>
+      <p class="aBar"><span class="aPage"></span><button type="button" class="aPlay"></button></p>
+    </section>
+    <section class="sec note" id="mapSec">
+      <span class="mark" aria-hidden="true">喜</span><h2>台北南港漢來大飯店</h2>
+      <iframe class="map" title="婚宴地點地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%E5%8F%B0%E5%8C%97%E5%8D%97%E6%B8%AF%E6%BC%A2%E4%BE%86%E5%A4%A7%E9%A3%AF%E5%BA%97&amp;output=embed"></iframe>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%8D%97%E6%B8%AF%E6%BC%A2%E4%BE%86%E5%A4%A7%E9%A3%AF%E5%BA%97">開啟導航</a></div>
+      <p class="lead"><b>歡迎提早抵達</b><br>拍照留念、交換近況，共享這份喜悅</p>
     </section>
 
-    <section class="section countdown">
-      <div class="sectionHeader">
-        <div class="eyebrow">COUNTING DOWN TO OUR DAY</div>
-        <h2 class="title">距離幸福這一天還有</h2>
-      </div>
-      <div class="countGrid">
-        <div class="count"><div class="num" id="days">00</div><div class="label">DAYS</div></div>
-        <div class="count"><div class="num" id="hours">00</div><div class="label">HOURS</div></div>
-        <div class="count"><div class="num" id="minutes">00</div><div class="label">MINS</div></div>
-        <div class="count"><div class="num" id="seconds">00</div><div class="label">SECS</div></div>
-      </div>
+    <section class="sec note">
+      <span class="mark" aria-hidden="true">裳</span><h2>優雅暖色系</h2>
+      <p class="lead">一起讓畫面更溫柔</p>
+      <div class="swatches"><span><i style="background:#f8f1e3"></i>米白</span><span><i style="background:#e9c8bb"></i>裸粉</span><span><i style="background:#d3bd9a"></i>燕麥色</span></div>
     </section>
 
-    <section class="section gallerySec" id="gallerySec">
-      <div class="sectionHeader">
-        <div class="eyebrow">OUR GALLERY</div>
-        <h2 class="title">相簿時刻</h2>
-        <p class="sub">左右滑動就能觀賞每一張畫面，也能點擊按鈕切換到下一張幸福片刻。</p>
-      </div>
-      <div class="galleryShell">
-        <div class="galleryTrack" id="galleryTrack" aria-label="婚禮相簿">
-          <article class="gallerySlide">
-            <div class="galleryVisual" aria-label="相片 01 初見時的怦然心動"></div>
-            <div class="galleryMeta">
-              <strong>First Look</strong>
-              <span>可替換成你們第一次約會、牽手或正式合照的照片。</span>
-            </div>
-          </article>
-          <article class="gallerySlide">
-            <div class="galleryVisual visualTwo" aria-label="相片 02 被溫柔收藏的日常"></div>
-            <div class="galleryMeta">
-              <strong>Everyday Love</strong>
-              <span>適合放旅行、散步、咖啡廳或任何屬於你們的生活片段。</span>
-            </div>
-          </article>
-          <article class="gallerySlide">
-            <div class="galleryVisual visualThree" aria-label="相片 03 走向未來的約定"></div>
-            <div class="galleryMeta">
-              <strong>Forever Promise</strong>
-              <span>可替換成婚紗照、求婚照，或你最喜歡的一張主視覺照片。</span>
-            </div>
-          </article>
-        </div>
-        <div class="galleryControls">
-          <button type="button" class="galleryArrow" id="galleryPrev" aria-label="上一張">‹</button>
-          <div class="galleryDots" id="galleryDots" aria-label="相簿分頁">
-            <button type="button" class="galleryDot active" data-index="0" aria-label="第 1 張"></button>
-            <button type="button" class="galleryDot" data-index="1" aria-label="第 2 張"></button>
-            <button type="button" class="galleryDot" data-index="2" aria-label="第 3 張"></button>
-          </div>
-          <button type="button" class="galleryArrow" id="galleryNext" aria-label="下一張">›</button>
-        </div>
-      </div>
+    <section class="sec note">
+      <span class="mark" aria-hidden="true">密</span><h2>悄悄話</h2>
+      <p class="lead">用手指左右刮開金箔</p>
+      <div class="scratch" id="scratch"><p class="invite">我們已攜手走進人生的新篇章，<br>也迎來了兩位最珍貴的小寶貝。<br>這場宴會不只是婚禮的延續，<br>更是綺芮與綺宸的周歲紀念。<br>誠摯邀請您與我們一起相聚，<br>見證愛情、家庭與成長<br>交織而成的幸福時刻。</p><canvas id="foil" aria-hidden="true"></canvas></div>
+      <button class="textBtn" id="unfoil" type="button">直接打開</button>
     </section>
 
-    <section class="section infoSec">
-      <div class="sectionHeader">
-        <div class="eyebrow">WEDDING DAY</div>
-        <h2 class="title">婚宴資訊</h2>
-        <p class="sub">誠摯邀請你與我們共度這場溫柔而隆重的相聚，分享愛、笑容與祝福。</p>
-      </div>
-
-      <div class="cards">
-        <div class="card">
-          <div class="icon">◷</div>
-          <div>
-            <div class="small">日期</div>
-            <div class="value">2027 年 3 月 21 日｜星期日</div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="icon">◴</div>
-          <div>
-            <div class="small">時間</div>
-            <div class="value">11:30 迎賓入席｜12:30 溫馨開宴</div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="icon">⌖</div>
-          <div>
-            <div class="small">地點</div>
-            <div class="value">台北南港漢來大飯店</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mapCard">
-        <div class="mapFrame">
-          <iframe
-            title="婚宴地點地圖"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=%E5%8F%B0%E5%8C%97%E5%8D%97%E6%B8%AF%E6%BC%A2%E4%BE%86%E5%A4%A7%E9%A3%AF%E5%BA%97&output=embed"></iframe>
-        </div>
-        <div class="mapActions">
-          <div class="mapText">
-            <span class="small">MAP</span>
-            <div class="mapNote">可直接查看婚宴地點位置，也能一鍵開啟 Google 地圖導航。</div>
-          </div>
-          <a
-            class="mapLink"
-            href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%8D%97%E6%B8%AF%E6%BC%A2%E4%BE%86%E5%A4%A7%E9%A3%AF%E5%BA%97"
-            target="_blank"
-            rel="noopener noreferrer">開啟 Google 地圖</a>
-        </div>
-      </div>
-
-      <div class="highlightGrid">
-        <div class="highlight">
-          <div class="small">DRESS CODE</div>
-          <strong>優雅暖色系</strong>
-          <span>米白、裸粉、燕麥色<br />一起讓畫面更溫柔</span>
-        </div>
-        <div class="highlight">
-          <div class="small">WITH LOVE</div>
-          <strong>歡迎提早抵達</strong>
-          <span>拍照留念、交換近況<br />共享這份喜悅</span>
-        </div>
-      </div>
+    <section class="sec note" id="guessSec">
+      <span class="mark" aria-hidden="true">抓</span><h2>抓周抽獎</h2>
+      <p class="lead">婚宴當天，綺芮與綺宸將在現場抓周，<br>同時舉辦抽獎活動，玩法當天揭曉！</p>
+      <div class="prize"><span class="prizeTag">抽獎大獎</span><b>旅遊贊助金</b><small>✈️ 帶著好運去旅行</small></div>
+      <p class="baby">抓周物品搶先看</p>
+      <p class="tapHint">點點看，每樣都藏著一句祝福 ✨</p>
+      <ul class="picks" id="picks"></ul>
+      <p class="pickMeaning" id="pickMeaning" aria-live="polite">👶 綺芮和綺宸會抓到哪一樣呢？</p>
+      <p class="lead">猜猜兩位小寶寶會抓什麼呢？<br>敬請期待婚宴當天揭曉。</p>
     </section>
 
-    <section class="section story">
-      <div class="sectionHeader">
-        <div class="eyebrow">A LITTLE NOTE</div>
-        <h2 class="title">給親愛的你</h2>
-      </div>
-      <div class="quoteBox">
-        <div class="quote">我們已攜手走進人生的新篇章，也迎來了兩位最珍貴的小寶貝。這場宴會不只是婚禮的延續，更是 Audrey 與 Catherine 的周歲紀念。誠摯邀請您與我們一起相聚，見證愛情、家庭與成長交織而成的幸福時刻。</div>
-        <div class="quoteNote">THANK YOU FOR CELEBRATING WITH US</div>
-      </div>
-    </section>
-
-    <section class="section rsvp" id="rsvpSec">
-      <div class="sectionHeader">
-        <div class="centerMark">✦</div>
-        <div class="eyebrow" style="margin-top:18px">RSVP</div>
-        <h2 class="title">期待與你相見</h2>
-        <p class="sub">請於 2027 年 2 月 15 日前回覆，讓我們為你預留幸福的一席。</p>
-      </div>
-
-      <form id="rsvpForm">
-        <input class="honeypot" id="website" name="website" tabindex="-1" autocomplete="off" />
-
-        <div class="field">
-          <label for="name">您的姓名</label>
-          <input class="input" id="name" maxlength="50" required placeholder="請輸入姓名" />
-        </div>
-
-        <div class="field">
-          <label>是否出席</label>
-          <div class="choices">
-            <button type="button" class="choice active" data-group="attending" data-value="yes">欣然出席 ♡</button>
-            <button type="button" class="choice" data-group="attending" data-value="no">不克出席</button>
-          </div>
-        </div>
-
-        <div id="attendingFields">
-          <div class="field">
-            <label>是否攜伴</label>
-            <div class="choices">
-              <button type="button" class="choice active" data-group="companion" data-value="no">單獨出席</button>
-              <button type="button" class="choice" data-group="companion" data-value="yes">我要攜伴</button>
-            </div>
-          </div>
-
-          <div class="field" id="companionCountField" style="display:none">
-            <label for="companionCount">攜伴人數</label>
-            <select class="input" id="companionCount">
-              <option value="1">1 位</option>
-              <option value="2">2 位</option>
-              <option value="3">3 位</option>
-              <option value="4">4 位</option>
-              <option value="5">5 位</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="childSeats">兒童椅需求</label>
-            <select class="input" id="childSeats">
-              <option value="0">不需要</option>
-              <option value="1">需要 1 張</option>
-              <option value="2">需要 2 張</option>
-              <option value="3">需要 3 張</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="parking">停車位需求</label>
-            <select class="input" id="parking">
-              <option value="0">不需要</option>
-              <option value="1">需要 1 個</option>
-              <option value="2">需要 2 個</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="message">想對新人說的話</label>
-          <textarea class="input" id="message" maxlength="500" rows="4" placeholder="留下你的祝福吧 ♡"></textarea>
-        </div>
-
-        <div class="error" id="error"></div>
-        <button class="submit" id="submitBtn" type="submit">送出出席回覆 ♡</button>
+    <section class="sec rsvp" id="rsvpSec">
+      <span class="mark" aria-hidden="true">覆</span><h2>期待與你相見</h2>
+      <p class="lead">請於 2027 年 2 月 15 日前回覆，<br>讓我們為你預留幸福的一席。</p>
+      <form id="rsvpForm" novalidate>
+        <input class="honeypot" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="field"><label for="name">您的姓名</label><input class="input" id="name" maxlength="50" autocomplete="name" placeholder="請輸入姓名"></div>
+        <fieldset class="field"><legend>是否出席</legend><div class="choices"><button type="button" class="choice" data-v="yes" aria-pressed="true">欣然出席</button><button type="button" class="choice" data-v="no" aria-pressed="false">不克出席</button></div><p class="hint">請寫下您的全名讓我們為您安排座位，若攜伴也請填寫姓名喔 :)</p></fieldset>
+        <div class="field"><label for="message">想對新人說的話</label><textarea class="input" id="message" maxlength="440" rows="4" placeholder="留下你的祝福吧"></textarea></div>
+        <p class="error" id="error" role="alert" hidden></p>
+        <button class="btn submit" id="submitBtn" type="submit">送出回覆</button>
       </form>
+      <div class="done" id="done" tabindex="-1" hidden><span class="stamp" aria-hidden="true">囍</span><h3>回覆已送出</h3><p id="doneText"></p><button class="btn ghost" id="againBtn" type="button">重新填寫</button></div>
     </section>
+  </main>
 
-    <section class="success" id="successSec">
-      <div class="successBox">
-        <div class="check">✓</div>
-        <h3>回覆已送出</h3>
-        <p id="successText" class="successText"></p>
-        <button class="choice ghostButton" id="againBtn">重新填寫</button>
-      </div>
-    </section>
+  <footer class="footer">
+    <p id="lampText" role="status">喜宴將啟，替我們添一盞燈吧</p>
+    <button class="lantern" id="lantern" type="button" aria-label="按住不放，點亮燈籠"><span class="body"><span>賀</span></span></button>
+    <p id="lampHint">按住不放，燈會緩緩升起</p>
+    <p class="footXi" aria-hidden="true">囍</p>
+    <p class="footNames">Cyrus &amp; Sherlyn</p>
+    <p class="footEn">Thank you for being part of our story</p>
+  </footer>
+</div>
 
-    <footer class="footer">
-      <div class="names">Cyrus & Sherlyn</div>
-      <div class="eyebrow" style="margin-top:15px">THANK YOU FOR BEING PART OF OUR STORY</div>
-      <p class="footerNote">願這份邀請，為你帶來一點溫柔、一點期待，也帶來我們最真摯的感謝。</p>
-    </footer>
-  </div>
+<dialog class="viewer" id="viewer" aria-label="放大照片"><img id="vImg" alt=""><button class="vClose" id="vClose" type="button" aria-label="關閉">×</button><button class="vPrev" id="vPrev" type="button" aria-label="上一張">‹</button><button class="vNext" id="vNext" type="button" aria-label="下一張">›</button></dialog>
 
-  <script>
-    const WEDDING_DATE = new Date('2027-03-21T12:30:00+08:00');
-    const RSVP_API = 'https://script.google.com/macros/s/AKfycbwsFrN3Va0RhjIeQ5wQQf4233J4mSmbQUZrwFYTfbYQGF88VUk-f_WrTn1IX3ehWviSYw/exec';
-    const state = { attending: 'yes', companion: 'no' };
-    const $ = id => document.getElementById(id);
-    const bgm = $('bgm');
-    const musicBtn = $('musicBtn');
-    const galleryTrack = $('galleryTrack');
-    const gallerySlides = Array.from(document.querySelectorAll('.gallerySlide'));
-    const galleryDots = Array.from(document.querySelectorAll('.galleryDot'));
-    const petalRain = $('petalRain');
-    const heroSection = document.querySelector('.hero');
-    let petalTimer = null;
-    let invitationOpened = false;
+<script>
+const $ = id => document.getElementById(id);
+const WEDDING_DATE = new Date('2027-03-21T12:30:00+08:00');
+const RSVP_API = 'https://script.google.com/macros/s/AKfycbyIbnAvsIt5yEmOW-bVr4IxgZw-jhHjWcwdSmtFdxHT_Deuy6nJmfYzde4_uU1uwWPN-A/exec';
+const params = new URLSearchParams(location.search);
 
-    function burstPetals() {
-      if (!petalRain) return;
-      const petalCount = 5;
-      const fragment = document.createDocumentFragment();
+/* 賓客冠名：網址加上 ?to=名字 */
+const guest = (params.get('to') || '').trim().slice(0, 20);
+if (guest) {
+  const tag = document.createElement('span');
+  tag.className = 'tag';
+  tag.textContent = '送呈 ' + guest + ' 台啟';
+  $('doorR').appendChild(tag);
+  $('greet').textContent = guest + '，誠摯邀請您';
+  $('greet').hidden = false;
+  $('name').value = guest;
+}
 
-      for (let i = 0; i < petalCount; i++) {
-        const petal = document.createElement('span');
-        petal.className = 'petal';
-        const direction = Math.random() < 0.5 ? -1 : 1;
-        const driftValue = direction * (55 + Math.random() * 80);
-        const sway = direction * (12 + Math.random() * 22);
-        const drift = `${driftValue.toFixed(2)}px`;
-        const duration = `${(14 + Math.random() * 7).toFixed(2)}s`;
-        const delay = `${(Math.random() * 2.4).toFixed(2)}s`;
-        const left = `${(((i + 0.5) / petalCount) * 100 + (Math.random() * 8 - 4)).toFixed(2)}%`;
-        const scale = `${(0.65 + Math.random() * 0.65).toFixed(2)}`;
-        petal.style.left = left;
-        petal.style.setProperty('--drift', drift);
-        petal.style.setProperty('--drift-a', `${(driftValue * 0.28 + sway).toFixed(2)}px`);
-        petal.style.setProperty('--drift-b', `${(driftValue * 0.56 - sway).toFixed(2)}px`);
-        petal.style.setProperty('--drift-c', `${(driftValue * 0.82 + sway * 0.55).toFixed(2)}px`);
-        petal.style.setProperty('--dur', duration);
-        petal.style.setProperty('--scale', scale);
-        petal.style.setProperty('--angle', `${(-35 + Math.random() * 70).toFixed(2)}deg`);
-        petal.style.animationDelay = delay;
-        petal.style.opacity = '0';
-        petal.addEventListener('animationend', () => petal.remove(), { once: true });
-        fragment.appendChild(petal);
-      }
+/* 音樂 */
+const bgm = $('bgm'), musicBtn = $('musicBtn');
+function showMusic() {
+  musicBtn.textContent = bgm.paused ? '♩' : '♫';
+  musicBtn.setAttribute('aria-label', bgm.paused ? '播放背景音樂' : '暫停背景音樂');
+}
+bgm.addEventListener('play', showMusic);
+bgm.addEventListener('pause', showMusic);
+function playMusic() { bgm.volume = .6; bgm.play().catch(showMusic); }
+musicBtn.addEventListener('click', () => bgm.paused ? playMusic() : bgm.pause());
 
-      petalRain.appendChild(fragment);
-    }
+/* 開門：點一下或左右推開 */
+const intro = $('intro');
+let opened = false, startX = null, startY = 0, progress = 0;
+const dragAmount = e => Math.abs(e.clientX - startX) / innerWidth;
+const setDoor = v => { progress = v; intro.style.setProperty('--o', v); };
+function finish() {
+  document.body.classList.remove('locked');
+  intro.classList.add('leaving');
+  musicBtn.hidden = false;
+  document.documentElement.classList.add('fx');
+  watchReveal();
+  setTimeout(() => intro.remove(), 460);
+}
+function openDoor(music, skip) {
+  if (opened) return;
+  opened = true;
+  if (music) playMusic();
+  if (skip) return finish();
+  intro.classList.add('open');
+  setDoor(1);
+  setTimeout(finish, 2300);
+}
+/* 點一下：囍字先閃金光，再開門（左右推則直接開） */
+let flashing = false;
+function flashOpen() {
+  if (opened || flashing) return;
+  flashing = true;
+  playMusic();                       /* 在點擊當下播放，手機才允許 */
+  intro.classList.add('flash');
+  setTimeout(() => openDoor(false), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 750);
+}
+/* 螢火蟲 */
+for (let i = 0; i < 40; i++) {
+  const f = document.createElement('i'), r = Math.random;
+  f.style.cssText = `--x:${(r() * 96 + 2).toFixed(1)}%;--s:${(r() * 4 + 4).toFixed(1)}px;--d:${(r() * 6 + 7).toFixed(1)}s;--w:${(-r() * 12).toFixed(1)}s`;
+  const b = document.createElement('b');
+  b.style.cssText = `--sw:${(r() * 2 + 2).toFixed(1)}s;--bl:${(r() * 1.2 + .6).toFixed(1)}s`;
+  f.appendChild(b); $('flies').appendChild(f);
+}
+intro.addEventListener('pointerdown', e => {
+  if (opened || flashing || e.target.closest('button')) return;
+  startX = e.clientX; startY = e.clientY;
+  try { intro.setPointerCapture(e.pointerId); } catch (_) {}
+});
+intro.addEventListener('pointermove', e => {
+  if (startX !== null && !opened) setDoor(Math.min(.8, Math.max(0, dragAmount(e))));
+});
+intro.addEventListener('pointerup', e => {
+  if (startX === null) return;
+  const moved = Math.hypot(e.clientX - startX, e.clientY - startY);
+  startX = null;
+  if (moved < 10) flashOpen(); else if (progress > .16) openDoor(true); else setDoor(0);
+});
+intro.addEventListener('pointercancel', () => { startX = null; if (!opened) setDoor(0); });
+$('openBtn').addEventListener('click', flashOpen);
+$('skipBtn').addEventListener('click', () => openDoor(false, true));
 
-    function startPetalRain() {
-      if (!petalRain || petalTimer) return;
-      burstPetals();
-      petalTimer = setInterval(() => {
-        burstPetals();
-      }, 3000);
-    }
+/* 捲動淡入 */
+function watchReveal() {
+  const items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) return items.forEach(x => x.classList.add('in'));
+  const io = new IntersectionObserver(list => list.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
+  items.forEach(x => io.observe(x));
+}
 
-    function stopPetalRain() {
-      if (petalTimer) {
-        clearInterval(petalTimer);
-        petalTimer = null;
-      }
-      if (petalRain) {
-        petalRain.innerHTML = '';
-      }
-    }
+/* 倒數 */
+function tick() {
+  const d = Math.max(0, WEDDING_DATE - Date.now());
+  const pad = n => String(Math.floor(n)).padStart(2, '0');
+  $('cvD').textContent = Math.floor(d / 864e5);
+  $('cvH').textContent = pad(d % 864e5 / 36e5);
+  $('cvM').textContent = pad(d % 36e5 / 6e4);
+  $('cvS').textContent = pad(d % 6e4 / 1e3);
+}
+tick(); setInterval(tick, 1000);
 
-    function handleHeroPetalTrigger() {
-      if (!heroSection || !invitationOpened) return;
-      const rect = heroSection.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) {
-        startPetalRain();
-      } else {
-        stopPetalRain();
-      }
-    }
+/* 月曆：2027/3/1 是星期一 */
+const cal = $('cal');
+function cell(text, cls) { const s = document.createElement('span'); s.textContent = text; s.className = cls || ''; cal.appendChild(s); }
+[...'一二三四五六日'].forEach(w => cell(w, 'wk'));
+for (let i = 1; i <= 31; i++) cell(i, i === 21 ? 'on' : '');
 
-    function syncGalleryDots(activeIndex) {
-      galleryDots.forEach((dot, index) => {
-        dot.classList.toggle('active', index === activeIndex);
-      });
-    }
+$('ics').addEventListener('click', () => {
+  const text = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wedding//TW','BEGIN:VEVENT','UID:wedding-20270321@invitation','DTSTAMP:20261202T000000Z','DTSTART:20270321T033000Z','DTEND:20270321T070000Z','SUMMARY:Cyrus & Sherlyn 婚宴','LOCATION:台北南港漢來大飯店','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = 'wedding.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+});
 
-    function scrollGalleryTo(index) {
-      const safeIndex = Math.max(0, Math.min(index, gallerySlides.length - 1));
-      const slide = gallerySlides[safeIndex];
-      const targetLeft = Math.max(0, slide.offsetLeft - ((galleryTrack.clientWidth - slide.clientWidth) / 2));
-      galleryTrack.scrollTo({ left: targetLeft, behavior: 'smooth' });
-      syncGalleryDots(safeIndex);
-    }
-
-    if (galleryTrack && gallerySlides.length) {
-      galleryTrack.addEventListener('scroll', () => {
-        const trackCenter = galleryTrack.scrollLeft + (galleryTrack.clientWidth / 2);
-        let activeIndex = 0;
-        let minDistance = Number.POSITIVE_INFINITY;
-
-        gallerySlides.forEach((slide, index) => {
-          const slideCenter = slide.offsetLeft + (slide.clientWidth / 2);
-          const distance = Math.abs(trackCenter - slideCenter);
-          if (distance < minDistance) {
-            minDistance = distance;
-            activeIndex = index;
-          }
-        });
-
-        syncGalleryDots(activeIndex);
-      }, { passive: true });
-
-      $('galleryPrev').addEventListener('click', () => {
-        const currentIndex = galleryDots.findIndex(dot => dot.classList.contains('active'));
-        scrollGalleryTo(currentIndex - 1);
-      });
-
-      $('galleryNext').addEventListener('click', () => {
-        const currentIndex = galleryDots.findIndex(dot => dot.classList.contains('active'));
-        scrollGalleryTo(currentIndex + 1);
-      });
-
-      galleryDots.forEach(dot => {
-        dot.addEventListener('click', () => {
-          scrollGalleryTo(Number(dot.dataset.index));
-        });
-      });
-    }
-
-    function setMusicButtonState(isPlaying) {
-      if (!musicBtn) return;
-      musicBtn.textContent = isPlaying ? '♫' : '♩';
-      musicBtn.title = isPlaying ? '點擊暫停背景音樂' : '點擊播放背景音樂';
-      musicBtn.setAttribute('aria-label', isPlaying ? '暫停背景音樂' : '播放背景音樂');
-    }
-
-    $('openBtn').addEventListener('click', async () => {
-      invitationOpened = true;
-
-      startPetalRain();
-      $('opening').classList.add('hide');
-      musicBtn.classList.add('show');
-      bgm.muted = false;
-      bgm.volume = 0.6;
-      try {
-      await bgm.play();
-      setMusicButtonState(true);
-    } catch (error) {
-    console.log('背景音樂播放失敗：', error);
-    setMusicButtonState(false);
-    }
+/* 立體相簿 */
+const viewer = $('viewer');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let viewing = null;
+const mod = (a, b) => ((a % b) + b) % b;
+document.querySelectorAll('.album').forEach(sec => {
+  const ring = sec.querySelector('.ring3d'), q = s => sec.querySelector(s);
+  const photos = [...ring.querySelectorAll('img')], total = photos.length;
+  const cards = [...photos];
+  while (cards.length < 8) photos.forEach(p => {            /* 張數少時補複本，圍成完整一圈 */
+    const copy = p.cloneNode(); copy.alt = '';
+    ring.insertBefore(copy, q('.aPrev')); cards.push(copy);
   });
-
-    window.addEventListener('scroll', handleHeroPetalTrigger, { passive: true });
-
-    musicBtn.addEventListener('click', async () => {
-      if (bgm.paused) {
-        try {
-          await bgm.play();
-          setMusicButtonState(true);
-        } catch (error) {
-          setMusicButtonState(false);
-        }
-      } else {
-        bgm.pause();
-        setMusicButtonState(false);
-      }
+  const n = cards.length, STEP = 45;
+  let cur = 0, target = 0, raf = 0, drag = null, paused = reduceMotion, inView = false, last = Date.now();
+  function draw() {
+    const R = cards[0].offsetWidth * .86;
+    cards.forEach((c, i) => {
+      const d = mod(i - cur + n / 2, n) - n / 2, far = Math.abs(d), a = d * STEP;
+      c.style.transform = `translateZ(${-R}px) rotateY(${a}deg) translateZ(${R}px)`;
+      c.style.opacity = far <= 1 ? 1 - far * .6 : Math.max(0, .4 - (far - 1) * .3);   /* 正面清楚，左右兩側淡出 */
+      c.style.filter = 'brightness(' + (1 - Math.min(far, 1) * .25) + ')';
+      c.style.zIndex = Math.round(100 + Math.cos(a * Math.PI / 180) * 90);
+      c.style.visibility = far > 2.3 ? 'hidden' : 'visible';
     });
+  }
+  function frame() {
+    cur += (target - cur) * .12;
+    if (Math.abs(target - cur) < .002) { cur = target; raf = 0; } else raf = requestAnimationFrame(frame);
+    draw();
+  }
+  function label() {
+    const i = mod(Math.round(target), total), p = photos[i];
+    q('.aPage').textContent = (i + 1) + ' / ' + total;
+    if (q('.aCap')) { q('.aCap b').textContent = p.dataset.title; q('.aCap span').textContent = p.dataset.text; }
+  }
+  function go(to) {
+    target = to; label();
+    if (reduceMotion) { cur = to; draw(); } else if (!raf) raf = requestAnimationFrame(frame);
+  }
+  function step(d) { last = Date.now(); go(Math.round(target) + d); }
+  function enlarge() {
+    viewing = { photos, i: mod(Math.round(target), total), done(i) { last = Date.now(); const diff = mod(i - Math.round(target) + total / 2, total) - total / 2; go(Math.round(target) + Math.round(diff)); } };
+    showShot(0); viewer.showModal();
+  }
+  ring.addEventListener('pointerdown', e => {
+    if (e.button || e.target.closest('button')) return;
+    drag = { id: e.pointerId, x: e.clientX, from: cur, moved: false };
+  });
+  addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) > 7) { drag.moved = true; ring.classList.add('drag'); }
+    if (drag.moved) { cancelAnimationFrame(raf); raf = 0; cur = target = drag.from - dx / (cards[0].offsetWidth * .7); draw(); label(); }
+  });
+  function end(e, cancelled) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, { moved, from } = drag;
+    drag = null; last = Date.now(); ring.classList.remove('drag');
+    if (moved) {
+      let to = Math.round(cur);
+      if (!cancelled && to === Math.round(from) && Math.abs(dx) > 30) to += dx < 0 ? 1 : -1;
+      return go(to);
+    }
+    if (cancelled) return;
+    const el = document.elementFromPoint(e.clientX, e.clientY), i = cards.indexOf(el);
+    if (i < 0) return;
+    const d = Math.round(mod(i - target + n / 2, n) - n / 2);
+    d === 0 ? enlarge() : step(d);
+  }
+  addEventListener('pointerup', e => end(e, false));
+  addEventListener('pointercancel', e => end(e, true));
+  ring.addEventListener('dragstart', e => e.preventDefault());
+  ring.addEventListener('keydown', e => {
+    if (e.target !== ring) return;
+    if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'Enter') enlarge();
+  });
+  q('.aPrev').addEventListener('click', () => step(-1));
+  q('.aNext').addEventListener('click', () => step(1));
+  function showPlay() { q('.aPlay').textContent = paused ? '▶' : '❚❚'; q('.aPlay').setAttribute('aria-label', paused ? '開始輪播' : '暫停輪播'); }
+  q('.aPlay').addEventListener('click', () => { paused = !paused; last = Date.now(); showPlay(); });
+  new IntersectionObserver(l => { inView = l[0].isIntersecting; }, { threshold: .4 }).observe(ring);
+  setInterval(() => {
+    if (paused || drag || !inView || document.hidden || viewer.open || document.body.classList.contains('locked')) return;
+    if (Date.now() - last >= 2500) step(1);
+  }, 250);
+  addEventListener('resize', draw);
+  showPlay(); label(); draw();
+});
 
-    document.querySelectorAll('.choice[data-group]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const group = btn.dataset.group;
-        state[group] = btn.dataset.value;
-        document.querySelectorAll(`[data-group="${group}"]`).forEach(choice => {
-          choice.classList.toggle('active', choice === btn);
-        });
-        if (group === 'attending') {
-          $('attendingFields').style.display = state.attending === 'yes' ? 'block' : 'none';
-        }
-        if (group === 'companion') {
-          $('companionCountField').style.display = state.companion === 'yes' ? 'block' : 'none';
-        }
-      });
+/* 照片放大 */
+function showShot(d) {
+  viewing.i = mod(viewing.i + d, viewing.photos.length);
+  const p = viewing.photos[viewing.i];
+  $('vImg').src = p.src; $('vImg').alt = p.alt;
+}
+viewer.addEventListener('close', () => viewing.done(viewing.i));
+$('vClose').addEventListener('click', () => viewer.close());
+$('vPrev').addEventListener('click', () => showShot(-1));
+$('vNext').addEventListener('click', () => showShot(1));
+viewer.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showShot(-1); if (e.key === 'ArrowRight') showShot(1); });
+let swipeX = null;
+$('vImg').addEventListener('touchstart', e => { swipeX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+$('vImg').addEventListener('touchend', e => { if (swipeX === null) return; const dx = e.changedTouches[0].clientX - swipeX; swipeX = null; if (Math.abs(dx) > 50) showShot(dx < 0 ? 1 : -1); });
+/* 刮刮樂 */
+const foil = $('foil'), g = foil.getContext('2d');
+let scratching = false, foilDone = false, last = null;
+const hit = new Set();
+function drawFoil() {
+  const w = foil.clientWidth, h = foil.clientHeight;
+  foil.width = w; foil.height = h;
+  const grad = g.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, '#b39763'); grad.addColorStop(.5, '#dccaa4'); grad.addColorStop(1, '#a98c58');
+  g.fillStyle = grad; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#541018'; g.font = '400 48px "Noto Serif TC",serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('囍', w / 2, h / 2);
+}
+function unfoil() { foilDone = true; foil.classList.add('done'); $('unfoil').hidden = true; }
+function rub(e) {
+  const r = foil.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  g.globalCompositeOperation = 'destination-out';
+  g.lineWidth = 44; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(last ? last.x : x, last ? last.y : y); g.lineTo(x + .1, y); g.stroke();
+  last = { x, y };
+  hit.add(Math.floor(x / r.width * 8) + ',' + Math.floor(y / r.height * 4));
+  if (hit.size >= 14) unfoil();
+}
+foil.addEventListener('pointerdown', e => { scratching = true; last = null; try { foil.setPointerCapture(e.pointerId); } catch (_) {} rub(e); });
+foil.addEventListener('pointermove', e => { if (scratching && !foilDone) rub(e); });
+['pointerup', 'pointercancel'].forEach(n => foil.addEventListener(n, () => { scratching = false; }));
+$('unfoil').addEventListener('click', unfoil);
+drawFoil();
+let foilWidth = foil.clientWidth;
+addEventListener('resize', () => { if (!foilDone && foil.clientWidth !== foilWidth) { foilWidth = foil.clientWidth; hit.clear(); g.globalCompositeOperation = 'source-over'; drawFoil(); } });
+
+/* 抓周物品預告：要增減物品，改這份清單就好 */
+const GUESS_ITEMS = [
+  ['🖌️','毛筆','文采飛揚，未來的書法家'], ['📚','書本','學富五車，愛讀書的小學霸'], ['🧮','算盤','精打細算，天生的生意頭腦'],
+  ['💰','錢幣','財源滾滾，一輩子不愁吃穿'], ['🩺','聽診器','懸壺濟世，溫暖的小醫師'], ['🎤','麥克風','能言善道，閃閃發光的明星'],
+  ['🎨','調色盤','創意滿滿，小小藝術家'], ['⚽','球','活力十足，運動健將'], ['✈️','飛機','勇敢探索，環遊世界']];
+GUESS_ITEMS.forEach(([icon, label, wish], n) => {
+  const li = document.createElement('li'), b = document.createElement('button'), i = document.createElement('i');
+  b.type = 'button'; b.className = 'pick'; b.style.setProperty('--i', n);
+  i.textContent = icon; i.setAttribute('aria-hidden', 'true');
+  b.append(i, label);
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.pick.on').forEach(x => x.classList.remove('on'));
+    void b.offsetWidth; b.classList.add('on');
+    const m = $('pickMeaning'), tag = document.createElement('b');
+    tag.textContent = icon + ' ' + label;
+    m.replaceChildren(tag, wish);
+  });
+  li.appendChild(b);
+  $('picks').appendChild(li);
+});
+
+/* 回覆 */
+let attending = 'yes';
+const choices = document.querySelectorAll('.choice');
+choices.forEach(b => b.addEventListener('click', () => {
+  attending = b.dataset.v;
+  choices.forEach(c => c.setAttribute('aria-pressed', c === b));
+}));
+function showError(t) { $('error').textContent = t; $('error').hidden = !t; }
+function resetSubmit() { $('submitBtn').disabled = false; $('submitBtn').textContent = '送出回覆'; }
+$('rsvpForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = $('name').value.trim();
+  if (!name) { showError('請填寫姓名'); $('name').focus(); return; }
+  showError('');
+  const message = $('message').value.trim();
+  $('submitBtn').disabled = true;
+  $('submitBtn').textContent = '送出中…';
+  try {
+    await fetch(RSVP_API, {
+      method: 'POST', mode: 'no-cors', credentials: 'omit',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({ name, attending, message, website: $('website').value })
     });
+    $('doneText').textContent = '謝謝 ' + name + ' 的回覆與祝福。' + (attending === 'yes' ? '期待婚禮當天與你相見！' : '謝謝你把祝福送給我們！');
+    $('rsvpForm').hidden = true;
+    $('done').hidden = false;
+    $('rsvpSec').scrollIntoView({ behavior: 'smooth' });
+    $('done').focus({ preventScroll: true });
+  } catch (_) {
+    showError('送出失敗，請確認網路後再試一次。');
+  }
+  resetSubmit();
+});
+$('againBtn').addEventListener('click', () => { $('done').hidden = true; $('rsvpForm').hidden = false; $('name').focus(); });
 
-    function updateCountdown() {
-      const diff = Math.max(0, WEDDING_DATE - Date.now());
-      $('days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-      $('hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-      $('minutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-      $('seconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-    }
-
-    function showError(message) {
-      $('error').textContent = message;
-      $('error').style.display = 'block';
-    }
-
-    function hideError() {
-      $('error').style.display = 'none';
-    }
-
-    function escapeHtml(text) {
-      return text.replace(/[&<>'"]/g, char => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        "'": '&#39;',
-        '"': '&quot;'
-      }[char]));
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-    $('attendingFields').style.display = 'block';
-
-    $('rsvpForm').addEventListener('submit', async event => {
-      event.preventDefault();
-      const name = $('name').value.trim();
-
-      if (!name) {
-        showError('請填寫姓名');
-        return;
-      }
-
-      const submitButton = $('submitBtn');
-      submitButton.disabled = true;
-      submitButton.textContent = '送出中...';
-      hideError();
-
-      const payload = {
-        name,
-        attending: state.attending,
-        companion: state.attending === 'yes' ? state.companion : 'no',
-        companionCount:
-          state.attending === 'yes' && state.companion === 'yes'
-            ? $('companionCount').value
-            : '0',
-        childSeats: state.attending === 'yes' ? $('childSeats').value : '0',
-        parking: state.attending === 'yes' ? $('parking').value : '0',
-        message: $('message').value.trim(),
-        website: $('website').value
-      };
-
-      try {
-        await fetch(RSVP_API, {
-          method: 'POST',
-          mode: 'no-cors',
-          credentials: 'omit',
-          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-          body: JSON.stringify(payload)
-        });
-
-        $('rsvpSec').style.display = 'none';
-        $('successSec').style.display = 'block';
-        $('successText').innerHTML =
-          `謝謝 ${escapeHtml(name)} 的回覆與祝福。<br>` +
-          `${state.attending === 'yes' ? '期待婚禮當天與你相見 ♡' : '謝謝你把祝福送給我們 ♡'}`;
-        $('successSec').scrollIntoView({ behavior: 'smooth' });
-      } catch (error) {
-        showError('送出失敗，請確認網路及 Apps Script 部署權限後再試。');
-        submitButton.disabled = false;
-        submitButton.textContent = '送出出席回覆 ♡';
-      }
-    });
-
-    $('againBtn').addEventListener('click', () => {
-      $('successSec').style.display = 'none';
-      $('rsvpSec').style.display = 'block';
-      $('submitBtn').disabled = false;
-      $('submitBtn').textContent = '送出出席回覆 ♡';
-      $('rsvpSec').scrollIntoView({ behavior: 'smooth' });
-    });
-  </script>
+/* 點燈 */
+const lamp = $('lantern');
+let lit = false, holding = false, power = 0, prevTime = 0;
+function lampFrame(t) {
+  const dt = Math.min(50, t - prevTime); prevTime = t;
+  power = Math.max(0, Math.min(1, power + (holding ? dt / 1600 : -dt / 600)));
+  lamp.style.setProperty('--p', power);
+  if (power >= 1) {
+    lit = true;
+    $('lampText').textContent = (guest ? guest + '，' : '') + '燈已點亮，謝謝你的祝福';
+    $('lampHint').hidden = true;
+    lamp.setAttribute('aria-label', '燈籠已點亮');
+    return;
+  }
+  if (holding || power > 0) requestAnimationFrame(lampFrame);
+}
+function hold() { if (lit || holding) return; holding = true; prevTime = performance.now(); requestAnimationFrame(lampFrame); }
+function release() { holding = false; }
+lamp.addEventListener('pointerdown', hold);
+['pointerup', 'pointercancel', 'pointerleave', 'blur', 'keyup'].forEach(n => lamp.addEventListener(n, release));
+lamp.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); hold(); } });
+lamp.addEventListener('contextmenu', e => e.preventDefault());
+</script>
 </body>
 </html>
