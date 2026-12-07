@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#541018">
+<meta name="theme-color" content="#7d1420">
 <title>Cyrus & Sherlyn 婚禮邀請 暨 雙寶周歲宴</title>
 <meta name="description" content="誠摯邀請您 2027.03.21 與我們一起相聚。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,15 +11,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=LXGW+WenKai+TC&family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --red:#5f131c; --red-deep:#430c13; --red-ink:#541018;
-  --gold:#c2a36b; --gold-light:#e9dcc0; --gold-ink:#8a6226;
+  --red:#8c1a25; --red-deep:#640f1a; --red-ink:#7d1420;
+  --gold:#d6ae5c; --gold-light:#f5e3b5; --gold-ink:#8a6226;
   --paper:#fdf8f0; --paper-2:#f7ecdc; --ink:#3d2723; --muted:#775c50;
   --serif:"Noto Serif TC","Microsoft JhengHei",serif;
   --latin:"Cormorant Garamond","Noto Serif TC",serif;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#330910;color:var(--ink);font-family:var(--serif);line-height:1.9}
+body{margin:0;background:#4a0b13;color:var(--ink);font-family:var(--serif);line-height:1.9}
 body.locked{overflow:hidden}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -33,7 +33,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 .intro.leaving{opacity:0;pointer-events:none}
 .introLight{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff6dc,#f3cf87 45%,#a8371f);opacity:calc(1 - var(--o)*var(--o))}
 .door{position:absolute;top:0;bottom:0;width:50.1%;overflow:hidden;backface-visibility:hidden;
-  background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 18% 82%,rgba(0,0,0,.22)),repeating-linear-gradient(90deg,transparent 0 62px,rgba(0,0,0,.12) 62px 63px),linear-gradient(180deg,#651520,#541018 55%,#430c13)}
+  background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 18% 82%,rgba(0,0,0,.22)),repeating-linear-gradient(90deg,transparent 0 62px,rgba(0,0,0,.12) 62px 63px),linear-gradient(180deg,#961c28,#7d1420 55%,#640f1a)}
 .intro.open .door{transition:transform 2.6s cubic-bezier(.4,0,.2,1)}
 .door.l{left:0;transform-origin:0 50%;transform:rotateY(calc(var(--o)*-100deg));border-right:1px solid #4a060a}
 .door.r{right:0;transform-origin:100% 50%;transform:rotateY(calc(var(--o)*100deg));border-left:1px solid #4a060a}
@@ -42,9 +42,9 @@ h1,h2,h3,p,dl,dd{margin:0}
 .ring{position:absolute;top:calc(50% + 100px);width:48px;height:48px;border-radius:50%;background:radial-gradient(circle,#fff0c4 0 4px,#b98a3c 14px,#7a521c 24px)}
 .ring::after{content:"";position:absolute;left:4px;top:22px;width:40px;height:40px;border:5px solid #dcb469;border-radius:50%;box-shadow:0 3px 6px rgba(0,0,0,.4)}
 .l .ring{right:22px}.r .ring{left:22px}
-.seal{position:absolute;top:50%;width:132px;height:132px;transform:translateY(-50%);display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;background:#541018;box-shadow:inset 0 0 0 6px #541018,inset 0 0 0 7px var(--gold),0 6px 24px rgba(0,0,0,.4);color:var(--gold-light);font-size:86px;font-weight:900;line-height:1}
+.seal{position:absolute;top:50%;width:132px;height:132px;transform:translateY(-50%);display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;background:#7d1420;box-shadow:inset 0 0 0 6px #7d1420,inset 0 0 0 7px var(--gold),0 6px 24px rgba(0,0,0,.4);color:var(--gold-light);font-size:86px;font-weight:900;line-height:1}
 .l .seal{right:-66px}.r .seal{left:-66px}
-.tag{position:absolute;top:14%;left:50%;transform:translateX(-50%);writing-mode:vertical-rl;padding:14px 8px;max-height:30%;border:1px solid var(--gold);background:#430c13;color:var(--gold-light);letter-spacing:.15em;line-height:1.5;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.tag{position:absolute;top:14%;left:50%;transform:translateX(-50%);writing-mode:vertical-rl;padding:14px 8px;max-height:30%;border:1px solid var(--gold);background:#640f1a;color:var(--gold-light);letter-spacing:.15em;line-height:1.5;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .introText{position:absolute;left:0;right:0;bottom:max(40px,7vh);text-align:center;color:var(--gold-light);transition:opacity .25s;opacity:calc(1 - var(--o)*3)}
 .introText b{display:block;font-size:22px;letter-spacing:.35em;margin-right:-.35em;text-shadow:0 2px 6px #400}
 .introOpen{border:1px solid var(--gold);border-radius:99px;background:rgba(74,6,10,.8);color:var(--gold-light);padding:8px 20px;margin-top:10px;font-size:14px;letter-spacing:.08em}
@@ -59,8 +59,8 @@ h1,h2,h3,p,dl,dd{margin:0}
 .intro.flash .seal{animation:sealFlash .8s ease-out forwards}
 @keyframes sealFlash{
   0%{color:var(--gold-light);text-shadow:none}
-  30%{color:#fffbe8;border-color:#fff3c8;text-shadow:0 0 10px #fff4c4,0 0 26px #f6d277,0 0 48px #e7b24c;box-shadow:inset 0 0 0 6px #541018,inset 0 0 0 7px #fff0c0,0 0 34px 12px rgba(255,214,120,.85)}
-  100%{color:#fff1c8;border-color:#f3d590;text-shadow:0 0 8px #f6d277,0 0 22px #e7b24c;box-shadow:inset 0 0 0 6px #541018,inset 0 0 0 7px #f3d590,0 0 26px 8px rgba(255,214,120,.6)}}
+  30%{color:#fffbe8;border-color:#fff3c8;text-shadow:0 0 10px #fff4c4,0 0 26px #f6d277,0 0 48px #e7b24c;box-shadow:inset 0 0 0 6px #7d1420,inset 0 0 0 7px #fff0c0,0 0 34px 12px rgba(255,214,120,.85)}
+  100%{color:#fff1c8;border-color:#f3d590;text-shadow:0 0 8px #f6d277,0 0 22px #e7b24c;box-shadow:inset 0 0 0 6px #7d1420,inset 0 0 0 7px #f3d590,0 0 26px 8px rgba(255,214,120,.6)}}
 .sealBurst{position:absolute;z-index:4;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;pointer-events:none;opacity:0;
   background:radial-gradient(circle,rgba(255,240,190,0) 0 36%,rgba(255,240,190,.75) 44%,rgba(246,210,119,.4) 54%,rgba(231,178,76,0) 70%)}
 .intro.flash .sealBurst{animation:burst .85s ease-out forwards}
@@ -71,12 +71,12 @@ h1,h2,h3,p,dl,dd{margin:0}
 .music{position:fixed;z-index:40;right:max(16px,calc(50% - 199px));bottom:64px;width:46px;height:46px;border:1px solid var(--gold);border-radius:50%;background:rgba(109,13,19,.92);color:var(--gold-light);font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 
 /* 封面：封套設計 */
-.phone{background:#541018}
+.phone{background:#7d1420}
 /* 金絲線 */
 :root{
-  --thread:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='430' height='900' fill='none' stroke='%23d9b46e' stroke-linecap='round'%3E%3Cstyle%3E.w{animation:w 9s ease-in-out infinite alternate}.v{animation:w 12s ease-in-out infinite alternate-reverse}@keyframes w{from{transform:translateY(-6px)}to{transform:translateY(6px)}}.g{stroke:%23ffe6a8;stroke-width:1.5;stroke-dasharray:70 1100;animation:f 8s linear infinite}.d1{animation-delay:-2s}.d2{animation-delay:-4.5s}.d3{animation-delay:-6.5s}@keyframes f{from{stroke-dashoffset:1170}to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){*{animation:none!important}.g{display:none}}%3C/style%3E%3Cg class='w'%3E%3Cg stroke-width='.9' opacity='.6'%3E%3Cpath d='M-20 130C90 60 190 230 300 150S420 70 450 130'/%3E%3Cpath d='M-20 520C80 610 220 420 330 515S430 610 450 570'/%3E%3C/g%3E%3Cg stroke-width='.7' opacity='.5'%3E%3Cpath d='M300 150c18-14 40-8 38 10s-26 18-30 4'/%3E%3Cpath d='M330 515c-16 14-12 38 6 38s20-24 6-30'/%3E%3C/g%3E%3Cpath class='g' d='M-20 130C90 60 190 230 300 150S420 70 450 130'/%3E%3Cpath class='g d2' d='M-20 520C80 610 220 420 330 515S430 610 450 570'/%3E%3C/g%3E%3Cg class='v'%3E%3Cg stroke-width='.6' opacity='.4'%3E%3Cpath d='M-20 148C95 85 185 250 300 172S418 98 450 152'/%3E%3Cpath d='M-20 540C85 630 215 445 330 538S428 632 450 592'/%3E%3Cpath d='M40 330C130 290 170 370 240 340S330 290 400 320'/%3E%3Cpath d='M-20 780C100 720 200 840 300 770S420 740 450 760'/%3E%3C/g%3E%3Cpath d='M240 340c10-12 28-8 26 6s-18 12-20 2' stroke-width='.7' opacity='.5'/%3E%3Cpath class='g d1' d='M40 330C130 290 170 370 240 340S330 290 400 320' opacity='.8'/%3E%3Cpath class='g d3' d='M-20 780C100 720 200 840 300 770S420 740 450 760'/%3E%3C/g%3E%3C/svg%3E");
+  --thread:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='430' height='900' fill='none' stroke='%23ebc265' stroke-linecap='round'%3E%3Cstyle%3E.w{animation:w 9s ease-in-out infinite alternate}.v{animation:w 12s ease-in-out infinite alternate-reverse}@keyframes w{from{transform:translateY(-6px)}to{transform:translateY(6px)}}.g{stroke:%23ffe6a8;stroke-width:1.5;stroke-dasharray:70 1100;animation:f 8s linear infinite}.d1{animation-delay:-2s}.d2{animation-delay:-4.5s}.d3{animation-delay:-6.5s}@keyframes f{from{stroke-dashoffset:1170}to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){*{animation:none!important}.g{display:none}}%3C/style%3E%3Cg class='w'%3E%3Cg stroke-width='.9' opacity='.6'%3E%3Cpath d='M-20 130C90 60 190 230 300 150S420 70 450 130'/%3E%3Cpath d='M-20 520C80 610 220 420 330 515S430 610 450 570'/%3E%3C/g%3E%3Cg stroke-width='.7' opacity='.5'%3E%3Cpath d='M300 150c18-14 40-8 38 10s-26 18-30 4'/%3E%3Cpath d='M330 515c-16 14-12 38 6 38s20-24 6-30'/%3E%3C/g%3E%3Cpath class='g' d='M-20 130C90 60 190 230 300 150S420 70 450 130'/%3E%3Cpath class='g d2' d='M-20 520C80 610 220 420 330 515S430 610 450 570'/%3E%3C/g%3E%3Cg class='v'%3E%3Cg stroke-width='.6' opacity='.4'%3E%3Cpath d='M-20 148C95 85 185 250 300 172S418 98 450 152'/%3E%3Cpath d='M-20 540C85 630 215 445 330 538S428 632 450 592'/%3E%3Cpath d='M40 330C130 290 170 370 240 340S330 290 400 320'/%3E%3Cpath d='M-20 780C100 720 200 840 300 770S420 740 450 760'/%3E%3C/g%3E%3Cpath d='M240 340c10-12 28-8 26 6s-18 12-20 2' stroke-width='.7' opacity='.5'/%3E%3Cpath class='g d1' d='M40 330C130 290 170 370 240 340S330 290 400 320' opacity='.8'/%3E%3Cpath class='g d3' d='M-20 780C100 720 200 840 300 770S420 740 450 760'/%3E%3C/g%3E%3C/svg%3E");
 }
-.phone{background:var(--thread) 50% 0/430px 900px repeat-y,#541018}
+.phone{background:var(--thread) 50% 0/430px 900px repeat-y,#7d1420}
 .paper::after,.sec.note::after,.album::after,.rsvp::after{content:"";position:absolute;z-index:-1;inset:40px 26px;background:var(--thread) 50% 0/430px 900px repeat-y;pointer-events:none}
 .paper::after{inset:30px 14px 0;opacity:.45}
 .sec.note::after{opacity:.4}
@@ -89,14 +89,14 @@ h1,h2,h3,p,dl,dd{margin:0}
 .cvThreads .glint.b{animation-delay:-3s}
 @keyframes glint{from{stroke-dashoffset:940}to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.cvThreads .glint{animation:none;opacity:0}}
-.emb{display:block;width:44px;height:42px;margin:auto;fill:#541018}
+.emb{display:block;width:44px;height:42px;margin:auto;fill:#7d1420}
 /* 封面：滿版照片 + 金框 + 金囍 */
-.cover{position:relative;aspect-ratio:9/16;min-height:620px;overflow:hidden;background:#430c13;color:#fdf1dc;text-align:center}
-.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,4,8,.45),transparent 20% 46%,rgba(67,12,19,.55) 62%,rgba(52,7,13,.9) 82%,#3d0a11)}
+.cover{position:relative;aspect-ratio:9/16;min-height:620px;overflow:hidden;background:#640f1a;color:#fdf1dc;text-align:center}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,4,8,.45),transparent 20% 46%,rgba(67,12,19,.55) 62%,rgba(52,7,13,.9) 82%,#5a0e17)}
 .cvPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .cvFrame{position:absolute;z-index:2;inset:14px;border:1px solid rgba(214,177,108,.85);pointer-events:none}
 .cvFrame::before{content:"";position:absolute;inset:5px;border:1px solid rgba(214,177,108,.45)}
-.cvCorner{position:absolute;width:46px;height:46px;color:#d9b46e;background:#4a0d15;padding:4px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.cvCorner{position:absolute;width:46px;height:46px;color:#ebc265;background:#6e1420;padding:4px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
 .cvCorner.tl{left:-6px;top:-6px}.cvCorner.tr{right:-6px;top:-6px;transform:scaleX(-1)}
 .cvCorner.bl{left:-6px;bottom:-6px;transform:scaleY(-1)}.cvCorner.br{right:-6px;bottom:-6px;transform:scale(-1)}
 .cvTag{position:absolute;z-index:3;top:86px;writing-mode:vertical-rl;padding:10px 5px;border:1px solid rgba(214,177,108,.85);background:rgba(74,13,21,.82);color:#f4dfb0;font-size:17px;font-weight:500;letter-spacing:.22em;line-height:1.3;box-shadow:inset 0 0 0 3px rgba(74,13,21,.82),inset 0 0 0 4px rgba(214,177,108,.4)}
@@ -106,23 +106,23 @@ h1,h2,h3,p,dl,dd{margin:0}
 .cvText .greet{color:var(--gold-light);font-size:15px;letter-spacing:.08em}
 .cvNames{display:flex;justify-content:center;align-items:center;gap:.5em;font-family:var(--serif);font-size:clamp(46px,14vw,60px);font-weight:900;line-height:1.15;letter-spacing:.06em;color:#fbf1de;text-shadow:0 3px 14px rgba(30,0,4,.55)}
 .cvNames span{margin-right:-.06em}
-.cvNames i{font:400 .55em/1 "Great Vibes",var(--latin);letter-spacing:0;color:#d9b46e;text-shadow:none}
-.cvEn{margin-top:6px;font-family:var(--latin);font-size:15px;font-weight:500;letter-spacing:.32em;text-indent:.32em;color:#d9b46e}
+.cvNames i{font:400 .55em/1 "Great Vibes",var(--latin);letter-spacing:0;color:#ebc265;text-shadow:none}
+.cvEn{margin-top:6px;font-family:var(--latin);font-size:15px;font-weight:500;letter-spacing:.32em;text-indent:.32em;color:#ebc265}
 .cvSub{margin-top:8px;font-size:15px;letter-spacing:.12em;color:#f4e6cc;text-shadow:0 1px 6px rgba(30,0,4,.6)}
 .cvDate{margin-top:10px;font-size:18px;letter-spacing:.2em;color:#fbf1de;font-variant-numeric:lining-nums;text-shadow:0 1px 6px rgba(30,0,4,.6)}
-.cvDate i{font-style:normal;margin:0 .6em;color:#d9b46e}
+.cvDate i{font-style:normal;margin:0 .6em;color:#ebc265}
 .cvCd{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 8px 0;padding:4px 0}
 .cvCd p{font-size:14px;color:#fbf1de;line-height:1.6;letter-spacing:.1em}
 .cvCd p+p{border-left:1px solid rgba(214,177,108,.45)}
-.cvCd b{display:block;font-family:var(--latin);font-size:38px;font-weight:500;line-height:1.15;letter-spacing:0;color:#d9b46e;font-variant-numeric:lining-nums tabular-nums}
+.cvCd b{display:block;font-family:var(--latin);font-size:38px;font-weight:500;line-height:1.15;letter-spacing:0;color:#ebc265;font-variant-numeric:lining-nums tabular-nums}
 @media (max-width:370px){.cvTag{font-size:15px;top:76px}.cvEn{font-size:13px;letter-spacing:.24em}.cvDate{font-size:16px;letter-spacing:.14em}.cvCd b{font-size:32px}}
 .pocket{position:relative;display:block;width:100%;pointer-events:none;overflow:visible;z-index:2}
-.pk{fill:#541018;filter:drop-shadow(0 -5px 8px rgba(50,10,0,.4))}
+.pk{fill:#7d1420;filter:drop-shadow(0 -5px 8px rgba(50,10,0,.4))}
 .greet{margin-bottom:4px;font-weight:500}
 /* 封套卡片 */
-.env{position:relative;padding:24px 0 0;overflow:hidden;text-align:center;color:#541018}
+.env{position:relative;padding:24px 0 0;overflow:hidden;text-align:center;color:#7d1420}
 .paper{position:relative;width:82%;margin:auto;padding:46px 14px 0;isolation:isolate}
-.paper::before{content:"";position:absolute;z-index:-1;inset:0 0 -235px;border:72px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpath d='M1 190V40A39 39 0 0 0 40 1H140A39 39 0 0 0 179 40V190Z' fill='%23f9f5ed' stroke='%23c2a36b' stroke-width='1.4'/%3E%3Cpath d='M9 190V46A46 46 0 0 0 46 9H134A46 46 0 0 0 171 46V190Z' fill='none' stroke='%23c2a36b' stroke-width='.7'/%3E%3C/svg%3E") 72 fill / 72px stretch}
+.paper::before{content:"";position:absolute;z-index:-1;inset:0 0 -235px;border:72px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpath d='M1 190V40A39 39 0 0 0 40 1H140A39 39 0 0 0 179 40V190Z' fill='%23f9f5ed' stroke='%23d6ae5c' stroke-width='1.4'/%3E%3Cpath d='M9 190V46A46 46 0 0 0 46 9H134A46 46 0 0 0 171 46V190Z' fill='none' stroke='%23d6ae5c' stroke-width='.7'/%3E%3C/svg%3E") 72 fill / 72px stretch}
 .paper h2{font-size:22px;letter-spacing:.06em}
 .paper .emb{margin-top:26px}
 .env .pocket{margin-top:-29%}
@@ -133,24 +133,24 @@ h1,h2,h3,p,dl,dd{margin:0}
 .respect{margin-top:12px;font-size:13px;color:#8a6f45;letter-spacing:.6em;text-indent:.6em}
 .names{display:flex;justify-content:center;align-items:center;gap:.35em;margin-top:18px;font-family:"LXGW WenKai TC","DFKai-SB","BiauKai",var(--serif);font-size:34px;line-height:1.4;letter-spacing:.1em}
 .names i{font:26px/1 "Great Vibes",var(--latin);color:#b08a4a;letter-spacing:0}
-.event{margin-top:6px;font-size:16px;letter-spacing:.3em;text-indent:.3em;color:#541018}
-.rule{display:block;width:130px;height:9px;margin:26px auto 0;background:linear-gradient(#c79a4d,#c79a4d) 0 50%/52px 1px no-repeat,linear-gradient(#c79a4d,#c79a4d) 100% 50%/52px 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 9'%3E%3Cpath d='M9 0L13.5 4.5L9 9L4.5 4.5Z' fill='%23c79a4d'/%3E%3C/svg%3E") center/18px 9px no-repeat}
+.event{margin-top:6px;font-size:16px;letter-spacing:.3em;text-indent:.3em;color:#7d1420}
+.rule{display:block;width:130px;height:9px;margin:26px auto 0;background:linear-gradient(#d9a23f,#d9a23f) 0 50%/52px 1px no-repeat,linear-gradient(#d9a23f,#d9a23f) 100% 50%/52px 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 9'%3E%3Cpath d='M9 0L13.5 4.5L9 9L4.5 4.5Z' fill='%23d9a23f'/%3E%3C/svg%3E") center/18px 9px no-repeat}
 .invite{margin-top:20px;font-size:15px;line-height:2}
 .place{margin-top:20px;font-size:19px;letter-spacing:.1em;line-height:1.6}
 .place small{display:block;margin-bottom:2px;font-size:13px;color:#8a6f45;letter-spacing:.2em}
 .bigDate{display:flex;justify-content:center;align-items:center;margin-top:14px;font-family:var(--latin);text-align:left}
-.bigDate b{padding-right:12px;border-right:1px solid #541018;font-size:58px;font-weight:500;line-height:1;font-variant-numeric:lining-nums}
+.bigDate b{padding-right:12px;border-right:1px solid #7d1420;font-size:58px;font-weight:500;line-height:1;font-variant-numeric:lining-nums}
 .bigDate span{padding-left:12px;font-size:20px;line-height:1.2;font-variant-numeric:lining-nums}
 .lunar{margin-top:8px;font-size:13px}
 .times{display:flex;justify-content:center;gap:34px;margin-top:20px;font-size:22px;font-weight:700;line-height:1.4}
 .times small{display:block;font-size:13px;font-weight:400}
 .links{margin-top:22px;font-size:15px}
-.links a,.links button{display:inline-block;padding:8px 9px;border:0;background:none;color:#541018;text-decoration:underline;text-underline-offset:4px}
-.join{display:inline-block;margin-top:8px;padding:9px 24px;border-radius:6px;background:#541018;color:#fff3d8;text-decoration:none;font-weight:700}
+.links a,.links button{display:inline-block;padding:8px 9px;border:0;background:none;color:#7d1420;text-decoration:underline;text-underline-offset:4px}
+.join{display:inline-block;margin-top:8px;padding:9px 24px;border-radius:6px;background:#7d1420;color:#fff3d8;text-decoration:none;font-weight:700}
 /* 其他段落：缺角卡片 */
 .sec.note{padding:76px 46px 72px;isolation:isolate}
-.sec.note::before{content:"";position:absolute;z-index:-1;inset:20px 18px;border:72px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpath d='M1 40A39 39 0 0 0 40 1H140A39 39 0 0 0 179 40V140A39 39 0 0 0 140 179H40A39 39 0 0 0 1 140Z' fill='%23f9f5ed' stroke='%23c2a36b' stroke-width='1.4'/%3E%3Cpath d='M9 46A46 46 0 0 0 46 9H134A46 46 0 0 0 171 46V134A46 46 0 0 0 134 171H46A46 46 0 0 0 9 134Z' fill='none' stroke='%23c2a36b' stroke-width='.7'/%3E%3C/svg%3E") 72 fill / 72px stretch}
-.album,.rsvp{background:#541018!important}
+.sec.note::before{content:"";position:absolute;z-index:-1;inset:20px 18px;border:72px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpath d='M1 40A39 39 0 0 0 40 1H140A39 39 0 0 0 179 40V140A39 39 0 0 0 140 179H40A39 39 0 0 0 1 140Z' fill='%23f9f5ed' stroke='%23d6ae5c' stroke-width='1.4'/%3E%3Cpath d='M9 46A46 46 0 0 0 46 9H134A46 46 0 0 0 171 46V134A46 46 0 0 0 134 171H46A46 46 0 0 0 9 134Z' fill='none' stroke='%23d6ae5c' stroke-width='.7'/%3E%3C/svg%3E") 72 fill / 72px stretch}
+.album,.rsvp{background:#7d1420!important}
 .album+.album{border:0}
 
 
@@ -166,9 +166,9 @@ h1,h2,h3,p,dl,dd{margin:0}
 .cal{margin:24px auto 0;max-width:280px;border:1px solid #dcc3ac;border-radius:6px}
 .cal>b{display:block;padding:8px;font-size:21px;letter-spacing:.06em;border-bottom:1px solid #dcc3ac}
 .days{display:grid;grid-template-columns:repeat(7,1fr);padding-bottom:8px;font-size:14px;line-height:34px;color:#6d4a44}
-.days .wk{border-bottom:1px solid #541018;margin-bottom:4px}
+.days .wk{border-bottom:1px solid #7d1420;margin-bottom:4px}
 .days .on{position:relative;isolation:isolate;color:#fff;font-weight:700;font-size:13px}
-.days .on::before{content:"";position:absolute;z-index:-1;left:50%;top:1px;width:34px;height:34px;margin-left:-17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23541018' d='M12 22C5 16 1 12 1 8a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 4-4 8-11 14z'/%3E%3C/svg%3E")}
+.days .on::before{content:"";position:absolute;z-index:-1;left:50%;top:1px;width:34px;height:34px;margin-left:-17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%237d1420' d='M12 22C5 16 1 12 1 8a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 4-4 8-11 14z'/%3E%3C/svg%3E")}
 .info{margin-top:24px;text-align:left}
 .info div{display:flex;gap:18px;padding:14px 4px;border-bottom:1px solid rgba(217,179,108,.6)}
 .info dt{flex:none;color:var(--red);font-weight:700}
@@ -185,7 +185,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 .textBtn{min-height:44px;margin-top:8px;border:0;background:none;text-decoration:underline;color:var(--muted);font-size:14px}
 
 /* 立體相簿 */
-.album{padding-inline:0;background:#541018;color:#fbe9c8;overflow:hidden}
+.album{padding-inline:0;background:#7d1420;color:#fbe9c8;overflow:hidden}
 .album+.album{border-top:1px solid rgba(217,179,108,.5)}
 .album h2,.album .lead{color:var(--gold-light)}
 .album>*{position:relative}
@@ -209,9 +209,9 @@ h1,h2,h3,p,dl,dd{margin:0}
 .vClose{right:14px;top:14px}.vPrev{left:14px;bottom:24px}.vNext{right:14px;bottom:24px}
 
 /* 抓周抽獎 */
-.prize{position:relative;overflow:hidden;margin-top:26px;padding:22px 16px 18px;border:1px solid #d9b46e;border-radius:14px;background:radial-gradient(circle at 50% 0,#9b2331,#5f131c 70%);color:#fbe9c8;line-height:1.6;box-shadow:0 10px 24px rgba(84,16,24,.25),inset 0 0 0 4px #5f131c,inset 0 0 0 5px rgba(217,180,110,.6)}
+.prize{position:relative;overflow:hidden;margin-top:26px;padding:22px 16px 18px;border:1px solid #ebc265;border-radius:14px;background:radial-gradient(circle at 50% 0,#9b2331,#8c1a25 70%);color:#fbe9c8;line-height:1.6;box-shadow:0 10px 24px rgba(84,16,24,.25),inset 0 0 0 4px #8c1a25,inset 0 0 0 5px rgba(217,180,110,.6)}
 .prize::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,236,190,.28),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
-.prizeTag{display:inline-block;padding:2px 14px;border-radius:99px;background:#d9b46e;color:#541018;font-size:13px;letter-spacing:.2em;text-indent:.2em}
+.prizeTag{display:inline-block;padding:2px 14px;border-radius:99px;background:#ebc265;color:#7d1420;font-size:13px;letter-spacing:.2em;text-indent:.2em}
 .prize b{display:block;margin-top:6px;font-size:30px;font-weight:700;letter-spacing:.12em;color:#ffe7ad;text-shadow:0 2px 8px rgba(0,0,0,.3)}
 .prize small{display:block;font-size:13px;color:#f1d6a6;letter-spacing:.1em}
 .baby{margin:32px 0 2px;font-size:18px;letter-spacing:.2em;color:var(--red-ink)}
@@ -219,9 +219,9 @@ h1,h2,h3,p,dl,dd{margin:0}
 .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin:16px 0 0;padding:0;list-style:none}
 .pick{display:grid;place-content:center;width:100%;aspect-ratio:1;max-width:96px;margin:auto;padding:0;border:1px solid #e0c28a;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,#fdf3e3 55%,#f5dfc0);color:var(--red-ink);font-size:14px;line-height:1.3;box-shadow:0 6px 14px rgba(120,60,20,.14),inset 0 0 0 4px #fffaf1,inset 0 0 0 5px rgba(217,180,110,.45);animation:bob 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.37s);transition:background .25s,color .25s}
 .pick i{display:block;font-style:normal;font-size:30px;line-height:1.2}
-.pick.on{background:radial-gradient(circle at 35% 28%,#a52a36,#5f131c);color:#ffe7ad;border-color:#d9b46e;animation:wiggle .6s ease}
+.pick.on{background:radial-gradient(circle at 35% 28%,#a52a36,#8c1a25);color:#ffe7ad;border-color:#ebc265;animation:wiggle .6s ease}
 .pickMeaning{min-height:56px;margin-top:20px;font-size:16px;line-height:1.7;color:var(--red-ink)}
-.pickMeaning b{display:inline-block;margin-right:6px;padding:0 10px;border-radius:99px;background:#541018;color:#ffe7ad;font-size:14px;font-weight:500}
+.pickMeaning b{display:inline-block;margin-right:6px;padding:0 10px;border-radius:99px;background:#7d1420;color:#ffe7ad;font-size:14px;font-weight:500}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes wiggle{0%{transform:scale(1)}30%{transform:scale(1.12) rotate(-8deg)}60%{transform:scale(1.08) rotate(6deg)}100%{transform:scale(1)}}
 @keyframes shine{0%,55%{left:-60%}100%{left:130%}}
@@ -231,12 +231,12 @@ h1,h2,h3,p,dl,dd{margin:0}
 .place a{display:inline-flex;align-items:center;gap:4px;padding:4px 14px 4px 10px;border:1px solid #e0c28a;border-radius:99px;background:#fffaf0;color:var(--red-ink);text-decoration:none;box-shadow:0 3px 10px rgba(120,60,20,.1)}
 .place a span:first-child{display:inline-block;animation:hop 2.4s ease-in-out infinite}
 .place .go{color:#b08a4a;font-size:20px;line-height:1}
-.bigDate b{background:linear-gradient(110deg,#541018 35%,#c79a4d 50%,#541018 65%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldSweep 5s ease-in-out infinite}
+.bigDate b{background:linear-gradient(110deg,#7d1420 35%,#d9a23f 50%,#7d1420 65%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldSweep 5s ease-in-out infinite}
 .times{align-items:flex-end;gap:14px}
 .times>span:not(.dots){display:grid;justify-items:center;min-width:96px;padding:12px 8px 8px;border-radius:16px;background:linear-gradient(180deg,#fffaf1,#f8ead2);box-shadow:0 6px 14px rgba(120,60,20,.12),inset 0 0 0 1px #ecd5a8}
 .times i{font-style:normal;font-size:26px;line-height:1.2;animation:hop 3s ease-in-out infinite}
 .times span:last-child i{animation-delay:-1.5s}
-.times .dots{align-self:center;width:30px;height:2px;background:radial-gradient(circle,#c79a4d 1px,transparent 1.5px) 0 0/6px 2px}
+.times .dots{align-self:center;width:30px;height:2px;background:radial-gradient(circle,#d9a23f 1px,transparent 1.5px) 0 0/6px 2px}
 .days .on::before{animation:beat 1.6s ease-in-out infinite}
 .join{animation:glow 2.6s ease-in-out infinite}
 .fx .reveal{transition-delay:.1s}
@@ -266,7 +266,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 .honeypot{position:absolute!important;left:-9999px!important;opacity:0!important}
 
 /* 頁尾、點燈 */
-.footer{padding:72px 26px 96px;text-align:center;background:#330910;color:#fbe9c8}
+.footer{padding:72px 26px 96px;text-align:center;background:#4a0b13;color:#fbe9c8}
 .lantern{--p:0;position:relative;display:block;width:120px;height:184px;margin:74px auto 10px;padding:0;border:0;background:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transform:translateY(calc(var(--p)*-46px))}
 .body{position:absolute;left:4px;right:4px;top:14px;height:104px;border-radius:50%/46%;display:grid;place-items:center;background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 1px,transparent 1px 16px),radial-gradient(circle,#c9262e,#7a0f15);color:var(--gold-light);font-size:40px;font-weight:700}
 .body::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle,#fff0b0,#ff9d3c 48%,#d4302a);opacity:calc(var(--p)*.85);box-shadow:0 0 60px 16px #ff9d3c}
@@ -280,7 +280,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 /* 中式奢華底框 */
 .album,.rsvp{padding:84px 40px 80px;isolation:isolate;background:none!important}
 .album{padding-inline:0}
-.album::before,.rsvp::before{content:"";position:absolute;z-index:-1;inset:16px 10px;border:72px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpath d='M1 40A39 39 0 0 0 40 1H140A39 39 0 0 0 179 40V140A39 39 0 0 0 140 179H40A39 39 0 0 0 1 140Z' fill='%23430c13' stroke='%23c2a36b' stroke-width='1.4'/%3E%3Cpath d='M9 46A46 46 0 0 0 46 9H134A46 46 0 0 0 171 46V134A46 46 0 0 0 134 171H46A46 46 0 0 0 9 134Z' fill='none' stroke='%23c2a36b' stroke-width='.7'/%3E%3C/svg%3E") 72 fill / 72px stretch;filter:drop-shadow(0 8px 16px rgba(30,0,0,.4))}
+.album::before,.rsvp::before{content:"";position:absolute;z-index:-1;inset:16px 10px;border:72px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpath d='M1 40A39 39 0 0 0 40 1H140A39 39 0 0 0 179 40V140A39 39 0 0 0 140 179H40A39 39 0 0 0 1 140Z' fill='%23640f1a' stroke='%23d6ae5c' stroke-width='1.4'/%3E%3Cpath d='M9 46A46 46 0 0 0 46 9H134A46 46 0 0 0 171 46V134A46 46 0 0 0 134 171H46A46 46 0 0 0 9 134Z' fill='none' stroke='%23d6ae5c' stroke-width='.7'/%3E%3C/svg%3E") 72 fill / 72px stretch;filter:drop-shadow(0 8px 16px rgba(30,0,0,.4))}
 .album .ring3d{margin-inline:27px;--w:min(50vw,214px)}
 .album .flora{opacity:.28}
 .album .f1{right:-60px}.album .f2{left:-60px}
@@ -288,8 +288,8 @@ h1,h2,h3,p,dl,dd{margin:0}
 .sec.note::before{inset:16px 10px;filter:drop-shadow(0 8px 16px rgba(30,0,0,.4))}
 .paper{width:90%;padding:60px 30px 0}
 .paper::before{filter:drop-shadow(0 8px 16px rgba(30,0,0,.4))}
-.sec h2::after{width:130px;height:13px;border:0;background:linear-gradient(#c79a4d,#c79a4d) 0 50%/48px 1px no-repeat,linear-gradient(#c79a4d,#c79a4d) 100% 50%/48px 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 13'%3E%3Cpath d='M13 1L18.5 6.5L13 12L7.5 6.5ZM3 4L5.5 6.5L3 9L.5 6.5ZM23 4L25.5 6.5L23 9L20.5 6.5Z' fill='%23d6a752'/%3E%3C/svg%3E") center/26px 13px no-repeat}
-.map,.swatches i{border-color:#c79a4d}
+.sec h2::after{width:130px;height:13px;border:0;background:linear-gradient(#d9a23f,#d9a23f) 0 50%/48px 1px no-repeat,linear-gradient(#d9a23f,#d9a23f) 100% 50%/48px 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 13'%3E%3Cpath d='M13 1L18.5 6.5L13 12L7.5 6.5ZM3 4L5.5 6.5L3 9L.5 6.5ZM23 4L25.5 6.5L23 9L20.5 6.5Z' fill='%23d6a752'/%3E%3C/svg%3E") center/26px 13px no-repeat}
+.map,.swatches i{border-color:#d9a23f}
 .map{border-width:3px}
 @media (max-width:370px){.paper{padding-inline:22px}.sec.note{padding-inline:38px}}
 
@@ -298,13 +298,13 @@ h1,h2,h3,p,dl,dd{margin:0}
 .seal{font-size:66px;font-weight:500}
 .introText b{font-weight:500;font-size:20px}
 .introOpen{background:transparent;border-color:rgba(194,163,107,.6)}
-.emb{width:34px;height:33px;fill:#c2a36b}
+.emb{width:34px;height:33px;fill:#d6ae5c}
 .pk{filter:drop-shadow(0 -4px 10px rgba(40,5,10,.28))}
 .paper::before,.sec.note::before,.album::before,.rsvp::before{filter:none}
 .sec.note::before,.album::before,.rsvp::before{inset:18px 16px}
 .sec h2,.paper h2{font-size:23px;font-weight:500;letter-spacing:.22em;text-indent:.22em}
-.sec h2::after{width:1px;height:30px;margin-top:16px;background:#c2a36b}
-.mark{width:auto;height:auto;background:none;box-shadow:none;color:#c2a36b;font-size:15px;font-weight:400}
+.sec h2::after{width:1px;height:30px;margin-top:16px;background:#d6ae5c}
+.mark{width:auto;height:auto;background:none;box-shadow:none;color:#d6ae5c;font-size:15px;font-weight:400}
 .mark::before,.mark::after{content:none}
 .sec.note,.album,.rsvp{padding-top:96px;padding-bottom:92px}
 .sec.note{padding-inline:50px}.rsvp{padding-inline:46px}
@@ -314,15 +314,15 @@ h1,h2,h3,p,dl,dd{margin:0}
 .ring3d button{background:rgba(30,5,9,.55);border:1px solid rgba(233,220,192,.4)}
 .times,.join,.parents b{font-weight:500}
 .lead,.invite{letter-spacing:.04em}
-.btn,.join{border-radius:0;background:#541018;border:1px solid #541018;letter-spacing:.2em;font-size:15px}
-.btn.ghost{background:transparent;color:#541018}
+.btn,.join{border-radius:0;background:#7d1420;border:1px solid #7d1420;letter-spacing:.2em;font-size:15px}
+.btn.ghost{background:transparent;color:#7d1420}
 .input,.choice,.cal{border-radius:0;border-color:#d9c9ac}
-.choice[aria-pressed=true]{background:#541018;border-color:#541018}
+.choice[aria-pressed=true]{background:#7d1420;border-color:#7d1420}
 .field>label,.field legend{font-weight:500}
-.map{border:1px solid #c2a36b;filter:saturate(.45)}
+.map{border:1px solid #d6ae5c;filter:saturate(.45)}
 .rsvp form,.done{background:#f9f5ed;border:0}
 .stamp{border-width:1px;border-radius:50%;font-size:44px;font-weight:400;transform:none}
-.body{background:radial-gradient(circle,#7a1a25,#430c13);font-weight:400}
+.body{background:radial-gradient(circle,#7a1a25,#640f1a);font-weight:400}
 .music{background:rgba(67,12,19,.85);border-color:rgba(194,163,107,.6)}
 .scratch{border-color:#d9c9ac}
 @media (max-width:370px){.sec.note,.rsvp{padding-inline:38px}}
@@ -349,7 +349,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 <div class="phone">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="bro" width="82.8" height="82.8" patternUnits="userSpaceOnUse"><g transform="scale(1.725)"><path d="M24 0A24 24 0 0 1 48 24A24 24 0 0 1 24 48A24 24 0 0 1 0 24A24 24 0 0 1 24 0M0 0A24 24 0 0 1 24 24A24 24 0 0 1 0 48M48 0A24 24 0 0 0 24 24A24 24 0 0 0 48 48M24 19L29 24L24 29L19 24Z" fill="none" stroke="#f0c97f" stroke-width="1" opacity=".17"/></g></pattern><clipPath id="xc"><circle cx="50" cy="48" r="48"/></clipPath><symbol id="fret" viewBox="0 0 40 40"><path d="M1 39V1H39M7 33V7H33V27H13V13H27V21H19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></symbol><symbol id="xi" viewBox="0 0 100 96"><g clip-path="url(#xc)"><path d="M22 0h7v12h19v7H29v9h17v7H6v-7h16v-9H3v-7h19zM8 40h36v15H8zm7 5v5h22v-5zM0 60h50v7H0zM9 73h35v19H9zm7 6v7h21v-7z" fill-rule="evenodd"/><g transform="translate(100 0) scale(-1 1)"><path d="M22 0h7v12h19v7H29v9h17v7H6v-7h16v-9H3v-7h19zM8 40h36v15H8zm7 5v5h22v-5zM0 60h50v7H0zM9 73h35v19H9zm7 6v7h21v-7z" fill-rule="evenodd"/></g></g></symbol></defs></svg>
   <header class="cover">
-    <img class="cvPhoto" src="images/IMG_5439.jpg" alt="新人穿著紅色中式禮服，手牽紅綢並肩而立" width="1200" height="1714" fetchpriority="high">
+    <img class="cvPhoto" src="webp/IMG_5439.webp" alt="新人穿著紅色中式禮服，手牽紅綢並肩而立" width="1200" height="1714" fetchpriority="high">
     <svg class="cvThreads" viewBox="0 0 430 764" preserveAspectRatio="none" aria-hidden="true">
       <path class="thin" d="M-10 30C80 110 150 20 215 70S350 120 440 36"/>
       <path class="base" d="M-10 448C90 408 170 498 260 458S400 408 440 438"/>
@@ -366,7 +366,7 @@ h1,h2,h3,p,dl,dd{margin:0}
     </div>
     <p class="cvTag l" aria-hidden="true">永結同心</p>
     <p class="cvTag r" aria-hidden="true">天作之合</p>
-    <img class="cvXi" src="images/xi-gold.png" alt="" width="780" height="788">
+    <img class="cvXi" src="webp/xi-gold.webp" alt="" width="780" height="788">
     <div class="cvText">
       <p class="greet" id="greet" hidden></p>
       <h1 class="cvNames"><span>柏晟</span><i>&amp;</i><span>昕璇</span></h1>
@@ -404,51 +404,51 @@ h1,h2,h3,p,dl,dd{margin:0}
         <a class="join" href="#rsvpSec">💌 確認參加</a>
         <svg class="emb" viewBox="0 0 100 96" aria-hidden="true"><use href="#xi"/></svg>
       </div>
-      <svg class="pocket" viewBox="0 0 742 400" aria-hidden="true"><path class="pk" d="M0 0C35 30 40 75 60 105C85 145 130 140 160 160C205 185 205 245 250 268C290 285 345 275 371 325C397 275 452 285 492 268C537 245 537 185 582 160C612 140 657 145 682 105C702 75 707 30 742 0V420H0Z"/><path d="M0 0C35 30 40 75 60 105C85 145 130 140 160 160C205 185 205 245 250 268C290 285 345 275 371 325C397 275 452 285 492 268C537 245 537 185 582 160C612 140 657 145 682 105C702 75 707 30 742 0" fill="none" stroke="#c2a36b" stroke-width="3"/></svg>
+      <svg class="pocket" viewBox="0 0 742 400" aria-hidden="true"><path class="pk" d="M0 0C35 30 40 75 60 105C85 145 130 140 160 160C205 185 205 245 250 268C290 285 345 275 371 325C397 275 452 285 492 268C537 245 537 185 582 160C612 140 657 145 682 105C702 75 707 30 742 0V420H0Z"/><path d="M0 0C35 30 40 75 60 105C85 145 130 140 160 160C205 185 205 245 250 268C290 285 345 275 371 325C397 275 452 285 492 268C537 245 537 185 582 160C612 140 657 145 682 105C702 75 707 30 742 0" fill="none" stroke="#d6ae5c" stroke-width="3"/></svg>
     </section>
     <section class="sec album" id="photoSec">
       <svg class="flora f1" viewBox="-190 -190 380 380" aria-hidden="true"><g fill="none" stroke="#f3c7a6" stroke-width="1.2"><g transform="rotate(0)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(72)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(144)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(216)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(288)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><circle r="8"/><g transform="translate(96 112) scale(.55)"><g transform="rotate(0)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(72)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(144)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(216)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(288)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><circle r="8"/></g><path d="M-40-60C-80-100-95-130-92-180M-70-98C-105-100-130-120-140-150C-105-152-80-132-70-98M-91-140C-70-150-58-165-58-186C-82-182-94-165-91-140M60 40C110 20 140-10 160-60M118 16C125-15 118-36 100-52C88-28 95-2 118 16M146-24C165-22 178-34 186-52C165-56 150-44 146-24M-20 75C-30 120-60 150-110 170M-42 126C-72 108-100 110-118 124C-98 142-70 146-42 126"/></g></svg><svg class="flora f2" viewBox="-190 -190 380 380" aria-hidden="true"><g fill="none" stroke="#f3c7a6" stroke-width="1.2"><g transform="rotate(0)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(72)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(144)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(216)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(288)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><circle r="8"/><g transform="translate(96 112) scale(.55)"><g transform="rotate(0)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(72)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(144)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(216)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(288)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><circle r="8"/></g><path d="M-40-60C-80-100-95-130-92-180M-70-98C-105-100-130-120-140-150C-105-152-80-132-70-98M-91-140C-70-150-58-165-58-186C-82-182-94-165-91-140M60 40C110 20 140-10 160-60M118 16C125-15 118-36 100-52C88-28 95-2 118 16M146-24C165-22 178-34 186-52C165-56 150-44 146-24M-20 75C-30 120-60 150-110 170M-42 126C-72 108-100 110-118 124C-98 142-70 146-42 126"/></g></svg>
       <span class="mark" aria-hidden="true">囍</span><h2>婚紗時刻</h2>
       <p class="lead">左右滑動欣賞，點照片可以放大</p>
       <div class="ring3d" tabindex="0" role="group" aria-label="婚紗相簿，可用左右鍵切換，按 Enter 放大">
-        <img src="images/wedding/IMG_5433.jpg" alt="中式婚紗照 1" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A9790.jpg" alt="中式婚紗照 2" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/IMG_5477.jpg" alt="中式婚紗照 3" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A9784.jpg" alt="中式婚紗照 4" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/IMG_5371.jpg" alt="中式婚紗照 5" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/IMG_5435.jpg" alt="中式婚紗照 6" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A9717.jpg" alt="中式婚紗照 7" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A9788.jpg" alt="中式婚紗照 8" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A9754.jpg" alt="中式婚紗照 9" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A9773-w.jpg" alt="中式婚紗照 10" width="1400" height="933" style="object-position:43% 50%" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A9785-w.jpg" alt="中式婚紗照 11" width="1400" height="933" style="object-position:55% 50%" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A9792-w.jpg" alt="中式婚紗照 12" width="1400" height="933" style="object-position:42% 50%" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A0208-w.jpg" alt="婚紗照 13" width="1400" height="933" style="object-position:100% 50%" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A0249-w.jpg" alt="婚紗照 14" width="1400" height="933" style="object-position:45% 50%" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A0250.jpg" alt="婚紗照 15" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A9455-w.jpg" alt="婚紗照 16" width="1400" height="933" style="object-position:58% 50%" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A9467.jpg" alt="婚紗照 17" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A9493-w.jpg" alt="婚紗照 18" width="1400" height="933" style="object-position:80% 50%" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A9498.jpg" alt="婚紗照 19" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A9520.jpg" alt="婚紗照 20" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A9533.jpg" alt="婚紗照 21" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A9814-w.jpg" alt="婚紗照 22" width="1400" height="933" style="object-position:46% 50%" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A9870-w.jpg" alt="婚紗照 23" width="1400" height="933" style="object-position:41% 50%" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A9891.jpg" alt="婚紗照 24" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/G38A9973-w.jpg" alt="婚紗照 25" width="1400" height="933" style="object-position:55% 50%" loading="lazy" draggable="false">
-        <img src="images/wedding/IMG_4973.jpg" alt="婚紗照 26" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/IMG_4983.jpg" alt="婚紗照 27" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/IMG_5004-w.jpg" alt="婚紗照 28" width="1400" height="933" style="object-position:36% 50%" loading="lazy" draggable="false">
-        <img src="images/wedding/IMG_5023-w.jpg" alt="婚紗照 29" width="1400" height="933" style="object-position:40% 50%" loading="lazy" draggable="false">
-        <img src="images/wedding/IMG_5028-w.jpg" alt="婚紗照 30" width="1400" height="933" style="object-position:50% 50%" loading="lazy" draggable="false">
-        <img src="images/wedding/IMG_5055.jpg" alt="婚紗照 31" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/IMG_5063.jpg" alt="婚紗照 32" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/IMG_5086.jpg" alt="婚紗照 33" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/IMG_5173.jpg" alt="婚紗照 34" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/IMG_5184.jpg" alt="婚紗照 35" width="933" height="1400" loading="lazy" draggable="false">
-        <img src="images/wedding/IMG_5186-w.jpg" alt="婚紗照 36" width="1400" height="933" style="object-position:92% 50%" loading="lazy" draggable="false">
-        <img src="images/wedding/IMG_5195-w.jpg" alt="婚紗照 37" width="1400" height="933" style="object-position:56% 50%" loading="lazy" draggable="false">
-        <img src="images/wedding/IMG_5210.jpg" alt="婚紗照 38" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/IMG_5433.webp" alt="中式婚紗照 1" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A9790.webp" alt="中式婚紗照 2" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/IMG_5477.webp" alt="中式婚紗照 3" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A9784.webp" alt="中式婚紗照 4" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/IMG_5371.webp" alt="中式婚紗照 5" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/IMG_5435.webp" alt="中式婚紗照 6" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A9717.webp" alt="中式婚紗照 7" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A9788.webp" alt="中式婚紗照 8" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A9754.webp" alt="中式婚紗照 9" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A9773-w.webp" alt="中式婚紗照 10" width="1400" height="933" style="object-position:43% 50%" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A9785-w.webp" alt="中式婚紗照 11" width="1400" height="933" style="object-position:55% 50%" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A9792-w.webp" alt="中式婚紗照 12" width="1400" height="933" style="object-position:42% 50%" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A0208-w.webp" alt="婚紗照 13" width="1400" height="933" style="object-position:100% 50%" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A0249-w.webp" alt="婚紗照 14" width="1400" height="933" style="object-position:45% 50%" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A0250.webp" alt="婚紗照 15" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A9455-w.webp" alt="婚紗照 16" width="1400" height="933" style="object-position:58% 50%" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A9467.webp" alt="婚紗照 17" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A9493-w.webp" alt="婚紗照 18" width="1400" height="933" style="object-position:80% 50%" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A9498.webp" alt="婚紗照 19" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A9520.webp" alt="婚紗照 20" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A9533.webp" alt="婚紗照 21" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A9814-w.webp" alt="婚紗照 22" width="1400" height="933" style="object-position:46% 50%" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A9870-w.webp" alt="婚紗照 23" width="1400" height="933" style="object-position:41% 50%" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A9891.webp" alt="婚紗照 24" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/G38A9973-w.webp" alt="婚紗照 25" width="1400" height="933" style="object-position:55% 50%" loading="lazy" draggable="false">
+        <img src="webp/wedding/IMG_4973.webp" alt="婚紗照 26" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/IMG_4983.webp" alt="婚紗照 27" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/IMG_5004-w.webp" alt="婚紗照 28" width="1400" height="933" style="object-position:36% 50%" loading="lazy" draggable="false">
+        <img src="webp/wedding/IMG_5023-w.webp" alt="婚紗照 29" width="1400" height="933" style="object-position:40% 50%" loading="lazy" draggable="false">
+        <img src="webp/wedding/IMG_5028-w.webp" alt="婚紗照 30" width="1400" height="933" style="object-position:50% 50%" loading="lazy" draggable="false">
+        <img src="webp/wedding/IMG_5055.webp" alt="婚紗照 31" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/IMG_5063.webp" alt="婚紗照 32" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/IMG_5086.webp" alt="婚紗照 33" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/IMG_5173.webp" alt="婚紗照 34" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/IMG_5184.webp" alt="婚紗照 35" width="933" height="1400" loading="lazy" draggable="false">
+        <img src="webp/wedding/IMG_5186-w.webp" alt="婚紗照 36" width="1400" height="933" style="object-position:92% 50%" loading="lazy" draggable="false">
+        <img src="webp/wedding/IMG_5195-w.webp" alt="婚紗照 37" width="1400" height="933" style="object-position:56% 50%" loading="lazy" draggable="false">
+        <img src="webp/wedding/IMG_5210.webp" alt="婚紗照 38" width="933" height="1400" loading="lazy" draggable="false">
       <button type="button" class="aPrev" aria-label="上一張">‹</button><button type="button" class="aNext" aria-label="下一張">›</button>
       </div>
       <p class="aBar"><span class="aPage"></span><button type="button" class="aPlay"></button></p>
@@ -458,32 +458,32 @@ h1,h2,h3,p,dl,dd{margin:0}
       <span class="mark" aria-hidden="true">影</span><h2>周歲小雙寶</h2>
       <p class="lead">左右滑動欣賞，點照片可以放大</p>
       <div class="ring3d" tabindex="0" role="group" aria-label="寶寶相簿，可用左右鍵切換，按 Enter 放大">
-        <img src="images/072106-0184.jpg" alt="爸爸抱著兩位寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Double Happiness" data-text="兩份幸福，一次抱滿懷。">
-        <img src="images/072106-0021.jpg" alt="寶寶穿著白色蓬紗洋裝坐在椅子上" width="1067" height="1600" loading="lazy" draggable="false" data-title="Little Wonder" data-text="睜著圓圓的大眼睛，好奇地望向這個世界。">
-        <img src="images/072106-0027.jpg" alt="寶寶坐在粉色椅子上開心大笑" width="1067" height="1600" loading="lazy" draggable="false" data-title="Pure Joy" data-text="妳一笑，我們的每一天都成了晴天。">
-        <img src="images/072106-0115.jpg" alt="寶寶穿著粉色洋裝坐在禮物旁" width="933" height="1400" loading="lazy" draggable="false" data-title="Sweet Gift" data-text="妳們是我們收過最好的禮物。">
-        <img src="images/072106-0186.jpg" alt="媽媽抱著兩位寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Side by Side" data-text="有妳有我，一起長大。">
-        <img src="images/072106-0038.jpg" alt="寶寶和兔子玩偶" width="933" height="1400" loading="lazy" draggable="false" data-title="Best Friend" data-text="抱著小兔子，一起拍張照。">
-        <img src="images/072106-0018.jpg" alt="爸爸媽媽和兩位寶寶的合照" width="933" height="1400" loading="lazy" draggable="false" data-title="Our Family" data-text="一家四口，剛剛好的幸福。">
-        <img src="images/072106-0076.jpg" alt="寶寶靠在紅色毛毯旁" width="933" height="1400" loading="lazy" draggable="false" data-title="Bright Eyes" data-text="小小的妳，眼裡有光。">
-        <img src="images/072106-0178.jpg" alt="爸爸媽媽各抱著一位寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Happy Together" data-text="牽著小手，慢慢長大。">
-        <img src="images/072106-0035.jpg" alt="寶寶坐在粉色椅子上微笑" width="933" height="1400" loading="lazy" draggable="false" data-title="Sunshine" data-text="甜甜的笑，是家裡的小太陽。">
-        <img src="images/072106-0218.jpg" alt="一家四口和玩偶合照" width="933" height="1400" loading="lazy" draggable="false" data-title="Playtime" data-text="有玩具，也有滿滿的愛。">
-        <img src="images/072106-0058.jpg" alt="爸爸媽媽溫柔看著懷裡的寶寶" width="1067" height="1600" loading="lazy" draggable="false" data-title="Wrapped in Love" data-text="從兩個人的約定，到一家人的幸福。">
-        <img src="images/072106-0005-w.jpg" alt="一家四口坐在沙發上的合照" width="1400" height="933" style="object-position:40% 50%" loading="lazy" draggable="false" data-title="Little Family" data-text="小小的沙發，裝滿四倍的愛。">
-        <img src="images/072106-0010.jpg" alt="媽媽抱著穿白紗裙的寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Mommy's Girl" data-text="媽媽的懷抱，是全世界最安心的地方。">
-        <img src="images/072106-0026-w.jpg" alt="兩位寶寶穿著白色蓬蓬裙" width="1400" height="933" style="object-position:80% 50%" loading="lazy" draggable="false" data-title="Twin Tutus" data-text="一樣的蓬蓬裙，兩種不一樣的可愛。">
-        <img src="images/072106-0063-w.jpg" alt="爸爸媽媽抱著寶寶站在小黑板旁" width="1400" height="933" style="object-position:45% 50%" loading="lazy" draggable="false" data-title="Hello, One" data-text="寫下名字，記住一歲的模樣。">
-        <img src="images/072106-0082.jpg" alt="爸爸媽媽穿著婚紗西裝坐在花旁" width="933" height="1400" loading="lazy" draggable="false" data-title="Where It Began" data-text="先有了我們，才有了妳們。">
-        <img src="images/072106-0102-w.jpg" alt="一家四口在聖誕樹前" width="1400" height="933" style="object-position:50% 50%" loading="lazy" draggable="false" data-title="Merry Little Days" data-text="聖誕樹下，最好的禮物是彼此。">
-        <img src="images/072106-0118-w.jpg" alt="爸爸媽媽抱著兩位寶寶窩在沙發上" width="1400" height="933" style="object-position:55% 50%" loading="lazy" draggable="false" data-title="Cozy Together" data-text="窩在一起，就是冬天裡的暖。">
-        <img src="images/072106-0179.jpg" alt="爸爸媽媽和穿藍色碎花洋裝的寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Blue Bloom" data-text="小碎花洋裝，開出一家人的春天。">
-        <img src="images/072106-0181.jpg" alt="寶寶伸手找爸爸，笑得好開心" width="933" height="1400" loading="lazy" draggable="false" data-title="Giggles" data-text="停不下來的笑聲，是我們家的日常。">
-        <img src="images/072106-0189.jpg" alt="爸爸戴著墨鏡坐在椅子上" width="933" height="1400" loading="lazy" draggable="false" data-title="Cool Daddy" data-text="戴上墨鏡，爸爸今天也要帥帥的。">
-        <img src="images/072106-0193.jpg" alt="媽媽戴著墨鏡抱著寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Cool Mommy" data-text="最酷的媽媽，抱著最甜的寶貝。">
-        <img src="images/072106-0194.jpg" alt="爸爸戴著墨鏡抱著寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Daddy &amp; Me" data-text="跟著爸爸，酷酷地長大。">
-        <img src="images/072106-0210-w.jpg" alt="兩位寶寶和玩偶們坐在一起" width="1400" height="933" style="object-position:50% 50%" loading="lazy" draggable="false" data-title="Toy Party" data-text="玩偶們都到齊了，派對開始囉！">
-        <img src="images/072106-0221-w.jpg" alt="一家四口坐在床邊的合照" width="1400" height="933" style="object-position:42% 50%" loading="lazy" draggable="false" data-title="Home Sweet Home" data-text="有你們在的地方，就是家。">
+        <img src="webp/072106-0184.webp" alt="爸爸抱著兩位寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Double Happiness" data-text="兩份幸福，一次抱滿懷。">
+        <img src="webp/072106-0021.webp" alt="寶寶穿著白色蓬紗洋裝坐在椅子上" width="1067" height="1600" loading="lazy" draggable="false" data-title="Little Wonder" data-text="睜著圓圓的大眼睛，好奇地望向這個世界。">
+        <img src="webp/072106-0027.webp" alt="寶寶坐在粉色椅子上開心大笑" width="1067" height="1600" loading="lazy" draggable="false" data-title="Pure Joy" data-text="妳一笑，我們的每一天都成了晴天。">
+        <img src="webp/072106-0115.webp" alt="寶寶穿著粉色洋裝坐在禮物旁" width="933" height="1400" loading="lazy" draggable="false" data-title="Sweet Gift" data-text="妳們是我們收過最好的禮物。">
+        <img src="webp/072106-0186.webp" alt="媽媽抱著兩位寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Side by Side" data-text="有妳有我，一起長大。">
+        <img src="webp/072106-0038.webp" alt="寶寶和兔子玩偶" width="933" height="1400" loading="lazy" draggable="false" data-title="Best Friend" data-text="抱著小兔子，一起拍張照。">
+        <img src="webp/072106-0018.webp" alt="爸爸媽媽和兩位寶寶的合照" width="933" height="1400" loading="lazy" draggable="false" data-title="Our Family" data-text="一家四口，剛剛好的幸福。">
+        <img src="webp/072106-0076.webp" alt="寶寶靠在紅色毛毯旁" width="933" height="1400" loading="lazy" draggable="false" data-title="Bright Eyes" data-text="小小的妳，眼裡有光。">
+        <img src="webp/072106-0178.webp" alt="爸爸媽媽各抱著一位寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Happy Together" data-text="牽著小手，慢慢長大。">
+        <img src="webp/072106-0035.webp" alt="寶寶坐在粉色椅子上微笑" width="933" height="1400" loading="lazy" draggable="false" data-title="Sunshine" data-text="甜甜的笑，是家裡的小太陽。">
+        <img src="webp/072106-0218.webp" alt="一家四口和玩偶合照" width="933" height="1400" loading="lazy" draggable="false" data-title="Playtime" data-text="有玩具，也有滿滿的愛。">
+        <img src="webp/072106-0058.webp" alt="爸爸媽媽溫柔看著懷裡的寶寶" width="1067" height="1600" loading="lazy" draggable="false" data-title="Wrapped in Love" data-text="從兩個人的約定，到一家人的幸福。">
+        <img src="webp/072106-0005-w.webp" alt="一家四口坐在沙發上的合照" width="1400" height="933" style="object-position:40% 50%" loading="lazy" draggable="false" data-title="Little Family" data-text="小小的沙發，裝滿四倍的愛。">
+        <img src="webp/072106-0010.webp" alt="媽媽抱著穿白紗裙的寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Mommy's Girl" data-text="媽媽的懷抱，是全世界最安心的地方。">
+        <img src="webp/072106-0026-w.webp" alt="兩位寶寶穿著白色蓬蓬裙" width="1400" height="933" style="object-position:80% 50%" loading="lazy" draggable="false" data-title="Twin Tutus" data-text="一樣的蓬蓬裙，兩種不一樣的可愛。">
+        <img src="webp/072106-0063-w.webp" alt="爸爸媽媽抱著寶寶站在小黑板旁" width="1400" height="933" style="object-position:45% 50%" loading="lazy" draggable="false" data-title="Hello, One" data-text="寫下名字，記住一歲的模樣。">
+        <img src="webp/072106-0082.webp" alt="爸爸媽媽穿著婚紗西裝坐在花旁" width="933" height="1400" loading="lazy" draggable="false" data-title="Where It Began" data-text="先有了我們，才有了妳們。">
+        <img src="webp/072106-0102-w.webp" alt="一家四口在聖誕樹前" width="1400" height="933" style="object-position:50% 50%" loading="lazy" draggable="false" data-title="Merry Little Days" data-text="聖誕樹下，最好的禮物是彼此。">
+        <img src="webp/072106-0118-w.webp" alt="爸爸媽媽抱著兩位寶寶窩在沙發上" width="1400" height="933" style="object-position:55% 50%" loading="lazy" draggable="false" data-title="Cozy Together" data-text="窩在一起，就是冬天裡的暖。">
+        <img src="webp/072106-0179.webp" alt="爸爸媽媽和穿藍色碎花洋裝的寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Blue Bloom" data-text="小碎花洋裝，開出一家人的春天。">
+        <img src="webp/072106-0181.webp" alt="寶寶伸手找爸爸，笑得好開心" width="933" height="1400" loading="lazy" draggable="false" data-title="Giggles" data-text="停不下來的笑聲，是我們家的日常。">
+        <img src="webp/072106-0189.webp" alt="爸爸戴著墨鏡坐在椅子上" width="933" height="1400" loading="lazy" draggable="false" data-title="Cool Daddy" data-text="戴上墨鏡，爸爸今天也要帥帥的。">
+        <img src="webp/072106-0193.webp" alt="媽媽戴著墨鏡抱著寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Cool Mommy" data-text="最酷的媽媽，抱著最甜的寶貝。">
+        <img src="webp/072106-0194.webp" alt="爸爸戴著墨鏡抱著寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Daddy &amp; Me" data-text="跟著爸爸，酷酷地長大。">
+        <img src="webp/072106-0210-w.webp" alt="兩位寶寶和玩偶們坐在一起" width="1400" height="933" style="object-position:50% 50%" loading="lazy" draggable="false" data-title="Toy Party" data-text="玩偶們都到齊了，派對開始囉！">
+        <img src="webp/072106-0221-w.webp" alt="一家四口坐在床邊的合照" width="1400" height="933" style="object-position:42% 50%" loading="lazy" draggable="false" data-title="Home Sweet Home" data-text="有你們在的地方，就是家。">
       <button type="button" class="aPrev" aria-label="上一張">‹</button><button type="button" class="aNext" aria-label="下一張">›</button>
       </div>
       <p class="aCap"><b></b><span></span></p>
@@ -781,9 +781,9 @@ function drawFoil() {
   const w = foil.clientWidth, h = foil.clientHeight;
   foil.width = w; foil.height = h;
   const grad = g.createLinearGradient(0, 0, w, h);
-  grad.addColorStop(0, '#b39763'); grad.addColorStop(.5, '#dccaa4'); grad.addColorStop(1, '#a98c58');
+  grad.addColorStop(0, '#c99a45'); grad.addColorStop(.5, '#f3dca2'); grad.addColorStop(1, '#b8873a');
   g.fillStyle = grad; g.fillRect(0, 0, w, h);
-  g.fillStyle = '#541018'; g.font = '400 48px "Noto Serif TC",serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#7d1420'; g.font = '400 48px "Noto Serif TC",serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText('囍', w / 2, h / 2);
 }
 function unfoil() { foilDone = true; foil.classList.add('done'); $('unfoil').hidden = true; }
