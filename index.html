@@ -256,6 +256,8 @@ h1,h2,h3,p,dl,dd{margin:0}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .choice{min-height:50px;border:1px solid #c9ab7c;border-radius:4px;background:#fff;font-size:16px}
 .choice[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff3d8}
+.plusOne{display:flex;align-items:center;gap:10px;margin-top:12px;min-height:44px;font-size:16px;cursor:pointer}
+.plusOne input{width:20px;height:20px;margin:0;accent-color:var(--red)}
 .hint{margin-top:8px;font-size:12px;line-height:1.7;color:var(--muted)}
 .submit{width:100%}.submit:disabled{opacity:.6}
 .error{margin-bottom:14px;padding:10px 12px;background:#fbe3df;color:#8d1218;font-size:15px}
@@ -381,10 +383,6 @@ h1,h2,h3,p,dl,dd{margin:0}
     <section class="env">
       <div class="paper">
         <h2>婚禮資訊</h2>
-        <div class="reveal">
-          <div class="parents"><p><small>男方主婚人</small><b>蔡忠賓</b><b>呂麗珠</b></p><span class="and">暨</span><p><small>女方主婚人</small><b>林建在</b><b>張玉霖</b></p></div>
-          <p class="respect">敬邀</p>
-        </div>
         <div class="reveal">
           <p class="names"><span>柏晟</span><i>&amp;</i><span>昕璇</span></p>
           <p class="event">婚宴暨雙寶周歲宴</p>
@@ -526,7 +524,8 @@ h1,h2,h3,p,dl,dd{margin:0}
       <form id="rsvpForm" novalidate>
         <input class="honeypot" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="field"><label for="name">您的姓名</label><input class="input" id="name" maxlength="50" autocomplete="name" placeholder="請輸入姓名"></div>
-        <fieldset class="field"><legend>是否出席</legend><div class="choices"><button type="button" class="choice" data-v="yes" aria-pressed="true">欣然出席</button><button type="button" class="choice" data-v="no" aria-pressed="false">不克出席</button></div><p class="hint">請寫下您的全名讓我們為您安排座位，若攜伴也請填寫姓名喔 :)</p></fieldset>
+        <fieldset class="field"><legend>是否出席</legend><div class="choices"><button type="button" class="choice" data-v="yes" aria-pressed="true">欣然出席</button><button type="button" class="choice" data-v="no" aria-pressed="false">不克出席</button></div><label class="plusOne" id="plusOneRow"><input type="checkbox" id="companion">攜伴一位</label><p class="hint">請寫下您的全名讓我們為您安排座位，若攜伴也請填寫姓名喔 :)</p></fieldset>
+        <div class="field" id="companionField" hidden><label for="companionName">攜伴姓名</label><input class="input" id="companionName" maxlength="50" autocomplete="off" placeholder="請輸入攜伴者姓名"></div>
         <div class="field"><label for="message">想對新人說的話</label><textarea class="input" id="message" maxlength="440" rows="4" placeholder="留下你的祝福吧"></textarea></div>
         <p class="error" id="error" role="alert" hidden></p>
         <button class="btn submit" id="submitBtn" type="submit">送出回覆</button>
@@ -550,7 +549,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 <script>
 const $ = id => document.getElementById(id);
 const WEDDING_DATE = new Date('2027-03-21T12:30:00+08:00');
-const RSVP_API = 'https://script.google.com/macros/s/AKfycbyIbnAvsIt5yEmOW-bVr4IxgZw-jhHjWcwdSmtFdxHT_Deuy6nJmfYzde4_uU1uwWPN-A/exec';
+const RSVP_API = 'https://script.google.com/macros/s/AKfycbyM1COxk3MK5Dxh7GzMVFHn6CrxsHOc5j1P1qwmTNxrsq3eIegKhULY1JT1ofIJq3QxTQ/exec';
 const params = new URLSearchParams(location.search);
 
 /* 賓客冠名：網址加上 ?to=名字 */
@@ -831,13 +830,25 @@ const choices = document.querySelectorAll('.choice');
 choices.forEach(b => b.addEventListener('click', () => {
   attending = b.dataset.v;
   choices.forEach(c => c.setAttribute('aria-pressed', c === b));
+  syncCompanion();
 }));
+function syncCompanion() {
+  $('plusOneRow').hidden = attending !== 'yes';
+  $('companionField').hidden = !(attending === 'yes' && $('companion').checked);
+}
+$('companion').addEventListener('change', () => {
+  syncCompanion();
+  if ($('companion').checked) $('companionName').focus();
+});
 function showError(t) { $('error').textContent = t; $('error').hidden = !t; }
 function resetSubmit() { $('submitBtn').disabled = false; $('submitBtn').textContent = '送出回覆'; }
 $('rsvpForm').addEventListener('submit', async e => {
   e.preventDefault();
   const name = $('name').value.trim();
   if (!name) { showError('請填寫姓名'); $('name').focus(); return; }
+  const companion = attending === 'yes' && $('companion').checked ? 'yes' : 'no';
+  const companionName = companion === 'yes' ? $('companionName').value.trim() : '';
+  if (companion === 'yes' && !companionName) { showError('請填寫攜伴姓名'); $('companionName').focus(); return; }
   showError('');
   const message = $('message').value.trim();
   $('submitBtn').disabled = true;
@@ -846,7 +857,7 @@ $('rsvpForm').addEventListener('submit', async e => {
     await fetch(RSVP_API, {
       method: 'POST', mode: 'no-cors', credentials: 'omit',
       headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-      body: JSON.stringify({ name, attending, message, website: $('website').value })
+      body: JSON.stringify({ name, attending, companion, companionName, message, website: $('website').value })
     });
     $('doneText').textContent = '謝謝 ' + name + ' 的回覆與祝福。' + (attending === 'yes' ? '期待婚禮當天與你相見！' : '謝謝你把祝福送給我們！');
     $('rsvpForm').hidden = true;
