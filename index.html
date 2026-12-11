@@ -398,7 +398,7 @@ h1,h2,h3,p,dl,dd{margin:0}
           <p class="times"><span><i aria-hidden="true">🥂</i><small>賓客迎接</small>11:30</span><span class="dots" aria-hidden="true"></span><span><i aria-hidden="true">🍽️</i><small>開席</small>12:30</span></p>
         </div>
         <div class="cal reveal" aria-hidden="true"><b>2027年3月</b><div class="days" id="cal"></div></div>
-        <p class="links">添加到日曆：<a target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Cyrus%20%26%20Sherlyn%20%E5%A9%9A%E5%AE%B4&amp;dates=20270321T033000Z/20270321T070000Z&amp;location=%E5%8F%B0%E5%8C%97%E5%8D%97%E6%B8%AF%E6%BC%A2%E4%BE%86%E5%A4%A7%E9%A3%AF%E5%BA%97">Google</a><button id="ics" type="button">Apple</button></p>
+        <p class="links">添加到日曆：<a target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Cyrus%20%26%20Sherlyn%20%E5%A9%9A%E5%AE%B4&amp;dates=20270321T033000Z/20270321T070000Z&amp;location=%E5%8F%B0%E5%8C%97%E5%8D%97%E6%B8%AF%E6%BC%A2%E4%BE%86%E5%A4%A7%E9%A3%AF%E5%BA%97">Google</a><a href="wedding.ics">Apple</a></p>
         <a class="join" href="#rsvpSec">💌 確認參加</a>
         <svg class="emb" viewBox="0 0 100 96" aria-hidden="true"><use href="#xi"/></svg>
       </div>
@@ -657,14 +657,6 @@ function cell(text, cls) { const s = document.createElement('span'); s.textConte
 [...'一二三四五六日'].forEach(w => cell(w, 'wk'));
 for (let i = 1; i <= 31; i++) cell(i, i === 21 ? 'on' : '');
 
-$('ics').addEventListener('click', () => {
-  const text = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wedding//TW','BEGIN:VEVENT','UID:wedding-20270321@invitation','DTSTAMP:20261202T000000Z','DTSTART:20270321T033000Z','DTEND:20270321T070000Z','SUMMARY:Cyrus & Sherlyn 婚宴','LOCATION:台北南港漢來大飯店','END:VEVENT','END:VCALENDAR'].join('\r\n');
-  const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
-  const a = document.createElement('a');
-  a.href = url; a.download = 'wedding.ics';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 5000);
-});
 
 /* 立體相簿 */
 const viewer = $('viewer');
