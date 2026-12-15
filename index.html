@@ -6,6 +6,16 @@
 <meta name="theme-color" content="#7d1420">
 <title>Cyrus & Sherlyn 婚禮邀請 暨 雙寶周歲宴</title>
 <meta name="description" content="誠摯邀請您 2027.03.21 與我們一起相聚。">
+<script>
+/* 在 LINE 內建瀏覽器開啟時，改用手機預設瀏覽器開啟 */
+(function () {
+  if (!/\bLine\//i.test(navigator.userAgent)) return;
+  var u = new URL(location.href);
+  if (u.searchParams.has('openExternalBrowser')) return;
+  u.searchParams.set('openExternalBrowser', '1');
+  location.replace(u.toString());
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=LXGW+WenKai+TC&family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -284,6 +294,47 @@ h1,h2,h3,p,dl,dd{margin:0}
 .album{padding-inline:0}
 .album::before,.rsvp::before{content:"";position:absolute;z-index:-1;inset:16px 10px;border:72px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpath d='M1 40A39 39 0 0 0 40 1H140A39 39 0 0 0 179 40V140A39 39 0 0 0 140 179H40A39 39 0 0 0 1 140Z' fill='%23640f1a' stroke='%23d6ae5c' stroke-width='1.4'/%3E%3Cpath d='M9 46A46 46 0 0 0 46 9H134A46 46 0 0 0 171 46V134A46 46 0 0 0 134 171H46A46 46 0 0 0 9 134Z' fill='none' stroke='%23d6ae5c' stroke-width='.7'/%3E%3C/svg%3E") 72 fill / 72px stretch;filter:drop-shadow(0 8px 16px rgba(30,0,0,.4))}
 .album .ring3d{margin-inline:27px;--w:min(50vw,214px)}
+/* 周歲小雙寶：翻書相簿（每個跨頁拆成左右兩頁） */
+.book{width:min(100% - 36px,400px);aspect-ratio:2/1;margin:30px auto 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
+.book:focus-visible{outline:2px solid var(--gold);outline-offset:8px}
+.bookInner{position:relative;width:100%;height:100%;perspective:1800px;transition:transform .7s ease}
+.bookInner.atStart{transform:translateX(-25%)}
+.bookInner.atEnd{transform:translateX(25%)}
+.bookInner{--cloth:#eee4d2;--foil:#b48a3e}
+/* 翻開時：精裝書殼從書頁四周露出一圈布面 */
+.bookInner::before{content:"";position:absolute;inset:-6px -6px -8px;border-radius:3px;background:repeating-linear-gradient(0deg,rgba(110,80,40,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(110,80,40,.06) 0 1px,transparent 1px 3px),var(--cloth);box-shadow:inset 0 0 0 1px rgba(180,138,62,.45),0 18px 36px rgba(20,0,4,.5);transition:opacity .4s ease}
+.bookInner.atStart::before,.bookInner.atEnd::before{opacity:0}
+/* 闔上時：右下露出一疊書頁側邊 */
+.bookInner.atStart .leaf:first-child .front{box-shadow:1px 1px 0 #faf6ef,2px 2px 0 #d9cdb8,3px 3px 0 #faf6ef,4px 4px 0 #d9cdb8,5px 5px 0 #faf6ef,6px 6px 0 #cdbfa6,10px 16px 26px rgba(20,0,4,.55)}
+.bookInner.atEnd .leaf:last-child .back{box-shadow:-1px 1px 0 #faf6ef,-2px 2px 0 #d9cdb8,-3px 3px 0 #faf6ef,-4px 4px 0 #d9cdb8,-5px 5px 0 #faf6ef,-6px 6px 0 #cdbfa6,-10px 16px 26px rgba(20,0,4,.55)}
+/* 封面、封底：布面 + 燙金框 + 照片窗 */
+.face.cvr{container-type:size;overflow:visible;border-radius:2px 4px 4px 2px;background:repeating-linear-gradient(0deg,rgba(110,80,40,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(110,80,40,.06) 0 1px,transparent 1px 3px),var(--cloth);color:var(--foil);text-align:center}
+.face.cvr.back{border-radius:4px 2px 2px 4px}
+.face.cvr::after{background:linear-gradient(90deg,rgba(60,35,10,.28),rgba(60,35,10,.08) 3%,transparent 6%,rgba(255,255,255,.35) 7.2%,rgba(60,35,10,.12) 8.4%,transparent 10%)}
+.face.cvr.back::after{background:linear-gradient(270deg,rgba(60,35,10,.28),rgba(60,35,10,.08) 3%,transparent 6%,rgba(255,255,255,.35) 7.2%,rgba(60,35,10,.12) 8.4%,transparent 10%)}
+.bcFrame{position:absolute;inset:7% 7% 7% 13%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5%;padding:5% 0;font-size:10px;font-size:5cqw;border:1px solid var(--foil);outline:1px solid var(--foil);outline-offset:-5px}
+.back .bcFrame{inset:7% 13% 7% 7%}
+.bcFrame::before,.bcFrame::after{content:"❦";position:absolute;left:50%;transform:translateX(-50%);padding:0 .4em;background:var(--cloth);font-size:1.1em;line-height:1}
+.bcFrame::before{top:-.55em}.bcFrame::after{bottom:-.55em;transform:translateX(-50%) rotate(180deg)}
+.bcTop{margin:0;font-family:"Great Vibes",cursive;font-size:1.9em;line-height:1;color:var(--foil)}
+.bcPic{flex:1 1 auto;min-height:0;width:86%;box-shadow:0 2px 6px rgba(60,35,10,.3)}
+.bcPic i{display:block;width:100%;height:100%;background:#e6dccb 50% 30%/cover no-repeat}
+.bcName{margin:0;font-family:var(--serif);font-size:1.45em;font-weight:700;letter-spacing:.12em;text-indent:.12em;line-height:1.2;color:#8a6428}
+.bcSub{margin:0;font-family:var(--latin);font-size:.95em;letter-spacing:.2em;text-indent:.2em;line-height:1;color:var(--foil);font-variant-numeric:lining-nums;white-space:nowrap}.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;background:#f4eee6 no-repeat;background-size:200% 100%;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
+.face.r{background-position:100% 0}.face.l{background-position:0 0}
+.face.cv{background-size:cover;background-position:center}
+.face.back{transform:rotateY(180deg)}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none}
+.face.r::after,.face.cv.front::after{background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,.06) 6%,transparent 14%)}
+.face.l::after,.face.cv.back::after{background:linear-gradient(270deg,rgba(0,0,0,.22),rgba(0,0,0,.06) 6%,transparent 14%)}
+.bookBar{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:22px;font-size:15px;color:var(--gold-light);font-variant-numeric:tabular-nums}
+.bookBar span{min-width:96px}
+.bookBtn{width:44px;height:44px;border:1px solid rgba(233,220,192,.4);border-radius:50%;background:rgba(30,5,9,.55);color:#fff;font-size:22px;line-height:1}
+.bookBtn:disabled{opacity:.3}
+.bookZoom{margin-top:10px;min-height:44px;padding:0 16px;border:0;background:none;color:var(--gold-light);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){.leaf,.bookInner,.bookInner::before{transition:none}}
 .album .flora{opacity:.28}
 .album .f1{right:-60px}.album .f2{left:-60px}
 .sec.note{padding:88px 46px 84px}
@@ -454,38 +505,39 @@ h1,h2,h3,p,dl,dd{margin:0}
     <section class="sec album" id="babySec">
       <svg class="flora f1" viewBox="-190 -190 380 380" aria-hidden="true"><g fill="none" stroke="#f3c7a6" stroke-width="1.2"><g transform="rotate(0)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(72)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(144)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(216)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(288)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><circle r="8"/><g transform="translate(96 112) scale(.55)"><g transform="rotate(0)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(72)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(144)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(216)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(288)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><circle r="8"/></g><path d="M-40-60C-80-100-95-130-92-180M-70-98C-105-100-130-120-140-150C-105-152-80-132-70-98M-91-140C-70-150-58-165-58-186C-82-182-94-165-91-140M60 40C110 20 140-10 160-60M118 16C125-15 118-36 100-52C88-28 95-2 118 16M146-24C165-22 178-34 186-52C165-56 150-44 146-24M-20 75C-30 120-60 150-110 170M-42 126C-72 108-100 110-118 124C-98 142-70 146-42 126"/></g></svg><svg class="flora f2" viewBox="-190 -190 380 380" aria-hidden="true"><g fill="none" stroke="#f3c7a6" stroke-width="1.2"><g transform="rotate(0)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(72)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(144)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(216)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(288)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><circle r="8"/><g transform="translate(96 112) scale(.55)"><g transform="rotate(0)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(72)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(144)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(216)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><g transform="rotate(288)"><path d="M0-9C-34-26-34-70-8-82C-3-77 3-77 8-82C34-70 34-26 0-9Z"/><path d="M0-14V-60M-5-16C-13-34-14-46-11-60M5-16C13-34 14-46 11-60" stroke-width=".7"/></g><circle r="8"/></g><path d="M-40-60C-80-100-95-130-92-180M-70-98C-105-100-130-120-140-150C-105-152-80-132-70-98M-91-140C-70-150-58-165-58-186C-82-182-94-165-91-140M60 40C110 20 140-10 160-60M118 16C125-15 118-36 100-52C88-28 95-2 118 16M146-24C165-22 178-34 186-52C165-56 150-44 146-24M-20 75C-30 120-60 150-110 170M-42 126C-72 108-100 110-118 124C-98 142-70 146-42 126"/></g></svg>
       <span class="mark" aria-hidden="true">影</span><h2>周歲小雙寶</h2>
-      <p class="lead">左右滑動欣賞，點照片可以放大</p>
-      <div class="ring3d" tabindex="0" role="group" aria-label="寶寶相簿，可用左右鍵切換，按 Enter 放大">
-        <img src="webp/072106-0184.webp" alt="爸爸抱著兩位寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Double Happiness" data-text="兩份幸福，一次抱滿懷。">
-        <img src="webp/072106-0021.webp" alt="寶寶穿著白色蓬紗洋裝坐在椅子上" width="1067" height="1600" loading="lazy" draggable="false" data-title="Little Wonder" data-text="睜著圓圓的大眼睛，好奇地望向這個世界。">
-        <img src="webp/072106-0027.webp" alt="寶寶坐在粉色椅子上開心大笑" width="1067" height="1600" loading="lazy" draggable="false" data-title="Pure Joy" data-text="妳一笑，我們的每一天都成了晴天。">
-        <img src="webp/072106-0115.webp" alt="寶寶穿著粉色洋裝坐在禮物旁" width="933" height="1400" loading="lazy" draggable="false" data-title="Sweet Gift" data-text="妳們是我們收過最好的禮物。">
-        <img src="webp/072106-0186.webp" alt="媽媽抱著兩位寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Side by Side" data-text="有妳有我，一起長大。">
-        <img src="webp/072106-0038.webp" alt="寶寶和兔子玩偶" width="933" height="1400" loading="lazy" draggable="false" data-title="Best Friend" data-text="抱著小兔子，一起拍張照。">
-        <img src="webp/072106-0018.webp" alt="爸爸媽媽和兩位寶寶的合照" width="933" height="1400" loading="lazy" draggable="false" data-title="Our Family" data-text="一家四口，剛剛好的幸福。">
-        <img src="webp/072106-0076.webp" alt="寶寶靠在紅色毛毯旁" width="933" height="1400" loading="lazy" draggable="false" data-title="Bright Eyes" data-text="小小的妳，眼裡有光。">
-        <img src="webp/072106-0178.webp" alt="爸爸媽媽各抱著一位寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Happy Together" data-text="牽著小手，慢慢長大。">
-        <img src="webp/072106-0035.webp" alt="寶寶坐在粉色椅子上微笑" width="933" height="1400" loading="lazy" draggable="false" data-title="Sunshine" data-text="甜甜的笑，是家裡的小太陽。">
-        <img src="webp/072106-0218.webp" alt="一家四口和玩偶合照" width="933" height="1400" loading="lazy" draggable="false" data-title="Playtime" data-text="有玩具，也有滿滿的愛。">
-        <img src="webp/072106-0058.webp" alt="爸爸媽媽溫柔看著懷裡的寶寶" width="1067" height="1600" loading="lazy" draggable="false" data-title="Wrapped in Love" data-text="從兩個人的約定，到一家人的幸福。">
-        <img src="webp/072106-0005-w.webp" alt="一家四口坐在沙發上的合照" width="1400" height="933" style="object-position:40% 50%" loading="lazy" draggable="false" data-title="Little Family" data-text="小小的沙發，裝滿四倍的愛。">
-        <img src="webp/072106-0010.webp" alt="媽媽抱著穿白紗裙的寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Mommy's Girl" data-text="媽媽的懷抱，是全世界最安心的地方。">
-        <img src="webp/072106-0026-w.webp" alt="兩位寶寶穿著白色蓬蓬裙" width="1400" height="933" style="object-position:80% 50%" loading="lazy" draggable="false" data-title="Twin Tutus" data-text="一樣的蓬蓬裙，兩種不一樣的可愛。">
-        <img src="webp/072106-0063-w.webp" alt="爸爸媽媽抱著寶寶站在小黑板旁" width="1400" height="933" style="object-position:45% 50%" loading="lazy" draggable="false" data-title="Hello, One" data-text="寫下名字，記住一歲的模樣。">
-        <img src="webp/072106-0082.webp" alt="爸爸媽媽穿著婚紗西裝坐在花旁" width="933" height="1400" loading="lazy" draggable="false" data-title="Where It Began" data-text="先有了我們，才有了妳們。">
-        <img src="webp/072106-0102-w.webp" alt="一家四口在聖誕樹前" width="1400" height="933" style="object-position:50% 50%" loading="lazy" draggable="false" data-title="Merry Little Days" data-text="聖誕樹下，最好的禮物是彼此。">
-        <img src="webp/072106-0118-w.webp" alt="爸爸媽媽抱著兩位寶寶窩在沙發上" width="1400" height="933" style="object-position:55% 50%" loading="lazy" draggable="false" data-title="Cozy Together" data-text="窩在一起，就是冬天裡的暖。">
-        <img src="webp/072106-0179.webp" alt="爸爸媽媽和穿藍色碎花洋裝的寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Blue Bloom" data-text="小碎花洋裝，開出一家人的春天。">
-        <img src="webp/072106-0181.webp" alt="寶寶伸手找爸爸，笑得好開心" width="933" height="1400" loading="lazy" draggable="false" data-title="Giggles" data-text="停不下來的笑聲，是我們家的日常。">
-        <img src="webp/072106-0189.webp" alt="爸爸戴著墨鏡坐在椅子上" width="933" height="1400" loading="lazy" draggable="false" data-title="Cool Daddy" data-text="戴上墨鏡，爸爸今天也要帥帥的。">
-        <img src="webp/072106-0193.webp" alt="媽媽戴著墨鏡抱著寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Cool Mommy" data-text="最酷的媽媽，抱著最甜的寶貝。">
-        <img src="webp/072106-0194.webp" alt="爸爸戴著墨鏡抱著寶寶" width="933" height="1400" loading="lazy" draggable="false" data-title="Daddy &amp; Me" data-text="跟著爸爸，酷酷地長大。">
-        <img src="webp/072106-0210-w.webp" alt="兩位寶寶和玩偶們坐在一起" width="1400" height="933" style="object-position:50% 50%" loading="lazy" draggable="false" data-title="Toy Party" data-text="玩偶們都到齊了，派對開始囉！">
-        <img src="webp/072106-0221-w.webp" alt="一家四口坐在床邊的合照" width="1400" height="933" style="object-position:42% 50%" loading="lazy" draggable="false" data-title="Home Sweet Home" data-text="有你們在的地方，就是家。">
-      <button type="button" class="aPrev" aria-label="上一張">‹</button><button type="button" class="aNext" aria-label="下一張">›</button>
+      <p class="lead">點右頁或往左滑，一頁一頁翻開</p>
+      <div class="book" id="book" tabindex="0" role="group" aria-roledescription="相簿" aria-label="寶寶相簿，可用左右鍵翻頁，按 Enter 放大">
+        <div class="bookInner" id="bookInner"></div>
       </div>
-      <p class="aCap"><b></b><span></span></p>
-      <p class="aBar"><span class="aPage"></span><button type="button" class="aPlay"></button></p>
+      <p class="bookBar"><button type="button" class="bookBtn" id="bookPrev" aria-label="上一頁">‹</button><span id="bookPage" aria-live="polite"></span><button type="button" class="bookBtn" id="bookNext" aria-label="下一頁">›</button></p>
+      <button type="button" class="bookZoom" id="bookZoom">🔍 放大這一頁</button>
+      <template id="bookPages">
+        <img src="album/cover-0064.jpg" alt="相簿封面：寶寶咬著手指看鏡頭" data-kind="cover">
+        <img src="album/01.jpg" alt="一家四口穿著白紗與西裝的合照" width="1600" height="800">
+        <img src="album/02.jpg" alt="媽媽抱著寶寶，以及一家四口的合照" width="1600" height="800">
+        <img src="album/03.jpg" alt="兩位寶寶戴著花冠坐在椅子上" width="1600" height="800">
+        <img src="album/04.jpg" alt="寶寶穿白色蓬紗裙坐在椅子上" width="1600" height="800">
+        <img src="album/05.jpg" alt="寶寶開心大笑，抱著兔子玩偶" width="1600" height="800">
+        <img src="album/06.jpg" alt="爸爸媽媽抱著寶寶的溫馨時刻" width="1600" height="800">
+        <img src="album/07.jpg" alt="爸爸和媽媽各抱著一位寶寶" width="1600" height="800">
+        <img src="album/08.jpg" alt="一家四口在梳妝台旁，拿著寫上名字的小黑板" width="1600" height="800">
+        <img src="album/09.jpg" alt="一家四口在暖色背景前的合照" width="1600" height="800">
+        <img src="album/10.jpg" alt="媽媽和穿粉色洋裝的寶寶在聖誕樹旁" width="1600" height="800">
+        <img src="album/11.jpg" alt="媽媽穿著婚紗的獨照與夫妻合照" width="1600" height="800">
+        <img src="album/12.jpg" alt="一家四口在聖誕壁爐前" width="1600" height="800">
+        <img src="album/13.jpg" alt="一家四口和兔子玩偶在聖誕樹前" width="1600" height="800">
+        <img src="album/14.jpg" alt="爸爸媽媽在聖誕佈置前的合照" width="1600" height="800">
+        <img src="album/15.jpg" alt="一家人抱著 LOVE 字母抱枕" width="1600" height="800">
+        <img src="album/16.jpg" alt="爸爸媽媽抱著穿粉紗裙的寶寶" width="1600" height="800">
+        <img src="album/17.jpg" alt="一家人在粉色花牆前" width="1600" height="800">
+        <img src="album/18.jpg" alt="一家四口穿黑白服裝，寶寶穿藍色碎花洋裝" width="1600" height="800">
+        <img src="album/19.jpg" alt="爸爸媽媽陪寶寶玩" width="1600" height="800">
+        <img src="album/20.jpg" alt="媽媽和戴墨鏡的爸爸獨照" width="1600" height="800">
+        <img src="album/21.jpg" alt="戴墨鏡的爸爸媽媽抱著寶寶" width="1600" height="800">
+        <img src="album/22.jpg" alt="兩位寶寶和玩偶們" width="1600" height="800">
+        <img src="album/23.jpg" alt="一家四口坐在床邊" width="1600" height="800">
+        <img src="album/cover-0076.jpg" alt="相簿封底：寶寶靠在紅色毛毯旁" data-kind="back">
+      </template>
     </section>
     <section class="sec note" id="mapSec">
       <span class="mark" aria-hidden="true">喜</span><h2>台北南港漢來大飯店</h2>
@@ -665,6 +717,7 @@ let viewing = null;
 const mod = (a, b) => ((a % b) + b) % b;
 document.querySelectorAll('.album').forEach(sec => {
   const ring = sec.querySelector('.ring3d'), q = s => sec.querySelector(s);
+  if (!ring) return;                                         /* 周歲小雙寶改用翻書，不走輪播 */
   const photos = [...ring.querySelectorAll('img')], total = photos.length;
   const cards = [...photos];
   while (cards.length < 8) photos.forEach(p => {            /* 張數少時補複本，圍成完整一圈 */
@@ -749,6 +802,98 @@ document.querySelectorAll('.album').forEach(sec => {
   addEventListener('resize', draw);
   showPlay(); label(); draw();
 });
+
+/* 翻書相簿：每個跨頁拆成左右兩頁，一張「紙」正面是右頁、背面是下一個跨頁的左頁 */
+(() => {
+  const book = $('book');
+  if (!book) return;
+  const inner = $('bookInner');
+  const items = [...$('bookPages').content.querySelectorAll('img')].map(im => ({ src: im.getAttribute('src'), alt: im.alt, kind: im.dataset.kind || '' }));
+  const cover = items.find(x => x.kind === 'cover'), backCover = items.find(x => x.kind === 'back');
+  const spreads = items.filter(x => !x.kind);
+  const pages = [cover, ...spreads, backCover];             /* 放大時依序瀏覽：封面、跨頁、封底 */
+  const N = spreads.length + 1;                              /* 紙張數 */
+  const face = (cls, img) => { const f = document.createElement('div'); f.className = 'face ' + cls; f.dataset.bg = img.src; f.setAttribute('aria-hidden', 'true'); return f; };
+  const coverFace = (side, img, top, name, sub) => {          /* 精裝封面：布面、燙金框、照片窗 */
+    const f = document.createElement('div');
+    f.className = 'face cvr ' + side; f.setAttribute('aria-hidden', 'true');
+    f.innerHTML = '<div class="bcFrame"><p class="bcTop"></p><div class="bcPic"><i></i></div><p class="bcName"></p><p class="bcSub"></p></div>';
+    f.querySelector('.bcTop').textContent = top;
+    f.querySelector('.bcName').textContent = name;
+    f.querySelector('.bcSub').textContent = sub;
+    f.querySelector('.bcPic i').dataset.bg = img.src;
+    return f;
+  };
+  const leaves = [];
+  for (let i = 0; i < N; i++) {
+    const leaf = document.createElement('div');
+    leaf.className = 'leaf';
+    leaf.append(
+      i === 0 ? coverFace('front', cover, 'Our First Year', '綺芮 & 綺宸', 'FIRST BIRTHDAY') : face('front r', spreads[i - 1]),
+      i === N - 1 ? coverFace('back', backCover, 'Thank you', '一歲快樂', 'HAPPY 1ST BIRTHDAY') : face('back l', spreads[i])
+    );
+    inner.appendChild(leaf); leaves.push(leaf);
+  }
+  let p = 0, lift = 0;                                       /* p = 已翻過的紙張數，0 = 封面，N = 封底 */
+  const restZ = i => (i < p ? i + 1 : N - i);
+  function load() {                                          /* 只載入目前附近幾頁，避免一次下載全部照片 */
+    for (let i = Math.max(0, p - 2); i <= Math.min(N - 1, p + 2); i++)
+      leaves[i].querySelectorAll('[data-bg]').forEach(f => { f.style.backgroundImage = `url("${f.dataset.bg}")`; delete f.dataset.bg; });
+  }
+  function render() {
+    inner.classList.toggle('atStart', p === 0);
+    inner.classList.toggle('atEnd', p === N);
+    $('bookPage').textContent = p === 0 ? '封面' : p === N ? '封底' : p + ' / ' + spreads.length;
+    $('bookPrev').disabled = p === 0;
+    $('bookNext').disabled = p === N;
+    book.setAttribute('aria-label', '寶寶相簿，' + $('bookPage').textContent + '：' + pages[p].alt + '。可用左右鍵翻頁，按 Enter 放大');
+    load();
+  }
+  function go(to, instant) {
+    to = Math.max(0, Math.min(N, to));
+    if (to === p) return;
+    const from = p; p = to;
+    const quick = instant || reduceMotion || Math.abs(to - from) > 1;
+    leaves.forEach((leaf, i) => {
+      const flip = i < p;
+      if (flip === leaf.classList.contains('flipped')) return;
+      if (quick) { leaf.style.transition = 'none'; leaf.classList.toggle('flipped', flip); leaf.style.zIndex = restZ(i); leaf.offsetWidth; leaf.style.transition = ''; return; }
+      leaf.style.zIndex = 1000 + (++lift);                   /* 翻動中的紙放最上層 */
+      leaf.classList.toggle('flipped', flip);
+    });
+    render();
+  }
+  leaves.forEach((leaf, i) => leaf.addEventListener('transitionend', e => { if (e.target === leaf) leaf.style.zIndex = restZ(i); }));
+  leaves.forEach((leaf, i) => { leaf.style.zIndex = restZ(i); });
+  const next = () => go(p + 1), prev = () => go(p - 1);
+  function enlarge() {
+    viewing = { photos: pages, i: p, done(i) { go(i, true); } };
+    showShot(0); viewer.showModal();
+  }
+  let start = null;
+  book.addEventListener('pointerdown', e => { if (e.button) return; start = { id: e.pointerId, x: e.clientX, y: e.clientY }; });
+  book.addEventListener('pointerup', e => {
+    if (!start || e.pointerId !== start.id) return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y; start = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) return dx < 0 ? next() : prev();
+    if (Math.abs(dx) > 10 || Math.abs(dy) > 10) return;
+    if (p === 0) return next();
+    if (p === N) return prev();
+    const r = book.getBoundingClientRect();
+    e.clientX > r.left + r.width / 2 ? next() : prev();
+  });
+  book.addEventListener('pointercancel', () => { start = null; });
+  book.addEventListener('dragstart', e => e.preventDefault());
+  book.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    else if (e.key === 'Enter') enlarge();
+  });
+  $('bookNext').addEventListener('click', next);
+  $('bookPrev').addEventListener('click', prev);
+  $('bookZoom').addEventListener('click', enlarge);
+  render();
+})();
 
 /* 照片放大 */
 function showShot(d) {
