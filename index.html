@@ -576,8 +576,11 @@ h1,h2,h3,p,dl,dd{margin:0}
       <form id="rsvpForm" novalidate>
         <input class="honeypot" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="field"><label for="name">您的姓名</label><input class="input" id="name" maxlength="50" autocomplete="name" placeholder="請輸入姓名"></div>
+        <div class="field"><label for="phone">電話</label><input class="input" id="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="例如 0912-345-678"></div>
+        <div class="field"><label for="email">Email</label><input class="input" id="email" type="email" inputmode="email" maxlength="100" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="example@gmail.com"></div>
         <fieldset class="field"><legend>是否出席</legend><div class="choices"><button type="button" class="choice" data-v="yes" aria-pressed="true">欣然出席</button><button type="button" class="choice" data-v="no" aria-pressed="false">不克出席</button></div><label class="plusOne" id="plusOneRow"><input type="checkbox" id="companion">攜伴一位</label></fieldset>
         <div class="field" id="companionField" hidden><label for="companionName">攜伴姓名</label><input class="input" id="companionName" maxlength="50" autocomplete="off" placeholder="請輸入攜伴者姓名"></div>
+        <div class="field" id="childSeatRow"><label class="plusOne" style="margin-top:0"><input type="checkbox" id="childSeat">需要兒童座椅</label></div>
         <div class="field"><label for="message">想對我們說的話</label><textarea class="input" id="message" maxlength="440" rows="4" placeholder="留下你的祝福吧"></textarea></div>
         <p class="error" id="error" role="alert" hidden></p>
         <button class="btn submit" id="submitBtn" type="submit">送出回覆</button>
@@ -601,7 +604,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 <script>
 const $ = id => document.getElementById(id);
 const WEDDING_DATE = new Date('2027-03-21T12:30:00+08:00');
-const RSVP_API = 'https://script.google.com/macros/s/AKfycbyM1COxk3MK5Dxh7GzMVFHn6CrxsHOc5j1P1qwmTNxrsq3eIegKhULY1JT1ofIJq3QxTQ/exec';
+const RSVP_API = 'https://script.google.com/macros/s/AKfycbxuOU6kpwoEfGxtpMg6r_fkOVSHh1WpWKNKfMpwdP6ECCuw4jqz98QnKiXet2ivYu588Q/exec';
 const params = new URLSearchParams(location.search);
 
 /* 賓客冠名：網址加上 ?to=名字 */
@@ -971,6 +974,7 @@ choices.forEach(b => b.addEventListener('click', () => {
 }));
 function syncCompanion() {
   $('plusOneRow').hidden = attending !== 'yes';
+  $('childSeatRow').hidden = attending !== 'yes';
   $('companionField').hidden = !(attending === 'yes' && $('companion').checked);
 }
 $('companion').addEventListener('change', () => {
@@ -983,6 +987,12 @@ $('rsvpForm').addEventListener('submit', async e => {
   e.preventDefault();
   const name = $('name').value.trim();
   if (!name) { showError('請填寫姓名'); $('name').focus(); return; }
+  const phone = $('phone').value.trim();
+  if (!phone) { showError('請填寫電話'); $('phone').focus(); return; }
+  if (!/^\+?[\d\s\-()]{8,20}$/.test(phone) || phone.replace(/\D/g, '').length < 8) { showError('電話格式好像不太對，請再確認一下'); $('phone').focus(); return; }
+  const email = $('email').value.trim();
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('Email 格式好像不太對，請再確認一下'); $('email').focus(); return; }
+  const childSeat = attending === 'yes' && $('childSeat').checked ? 'yes' : 'no';
   const companion = attending === 'yes' && $('companion').checked ? 'yes' : 'no';
   const companionName = companion === 'yes' ? $('companionName').value.trim() : '';
   if (companion === 'yes' && !companionName) { showError('請填寫攜伴姓名'); $('companionName').focus(); return; }
@@ -994,7 +1004,7 @@ $('rsvpForm').addEventListener('submit', async e => {
     await fetch(RSVP_API, {
       method: 'POST', mode: 'no-cors', credentials: 'omit',
       headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-      body: JSON.stringify({ name, attending, companion, companionName, message, website: $('website').value })
+      body: JSON.stringify({ name, phone, email, attending, companion, companionName, childSeat, message, website: $('website').value })
     });
     $('doneText').textContent = '謝謝 ' + name + ' 的回覆與祝福。' + (attending === 'yes' ? '期待婚禮當天與你相見！' : '謝謝你把祝福送給我們！');
     $('rsvpForm').hidden = true;
